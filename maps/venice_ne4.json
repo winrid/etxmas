@@ -79,7 +79,7 @@
   "extra_seeds": [
     [-3870, -926, -168],
     [-2196, 2498, -202],
-    [-1846, 2398, -212],
+    [-2102, 2358, -202],
     [226, 1329, -160],
     [2186, 998, -224],
     [2836, 848, -224],
@@ -94,7 +94,7 @@
 
     {"model": "models/mapobjects/xmasify/tree.md3", "origin": [-2196, 2498, -202], "angle": 300, "scale": 0.6},
     {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [-2130, 2470, -202], "angle": 80},
-    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [-1846, 2398, -212], "angle": 200},
+    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [-2102, 2358, -202], "angle": 200},
 
     {"model": "models/mapobjects/xmasify/tree_plain.md3", "origin": [2186, 998, -224], "angle": 45, "scale": 0.55},
     {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [2236, 1020, -224], "angle": 120},

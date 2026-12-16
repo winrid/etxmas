@@ -79,7 +79,7 @@
     {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [-439, 1619, 100], "angle": 20},
     {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [-1428, 668, 100], "angle": 70},
     {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [-1804, -469, 100], "angle": 0},
-    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [-2630, -445, 100], "angle": 90}
+    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [-2630, -397, 57], "angle": 90}
   ],
   "auto_props": [
     {"kind": "tree", "models": ["models/mapobjects/xmasify/tree_plain.md3"],

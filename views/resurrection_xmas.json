@@ -1,0 +1,11 @@
+[
+  {"name": "gate", "pos": [3407, 1289, -318], "yaw": 0, "pitch": 1,
+   "cmds": ["wait 600", "team s", "wait 300", "openlimbomenu", "wait 150"]},
+  {"name": "tree", "pos": [6509, 723, -311], "yaw": 330, "pitch": -6},
+  {"name": "tree2", "pos": [590, 1902, 562], "yaw": 270, "pitch": -9},
+  {"name": "tree_plain", "pos": [-1171, 1229, 514], "yaw": 240, "pitch": -3},
+  {"name": "tree3", "pos": [4295, 976, 191], "yaw": 330, "pitch": -5},
+  {"name": "tree4", "pos": [-1239, 526, 514], "yaw": 330, "pitch": -8},
+  {"name": "tree5", "pos": [6679, -526, -300], "yaw": 30, "pitch": -9},
+  {"name": "tree6", "pos": [-4626, -1541, 331], "yaw": 30, "pitch": -13}
+]

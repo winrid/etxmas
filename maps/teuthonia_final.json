@@ -69,13 +69,13 @@
     {"model": "models/mapobjects/xmasify/tree.md3", "origin": [2330, 2564, -320], "angle": 180, "scale": 0.7},
     {"model": "models/mapobjects/xmasify/tree_plain.md3", "origin": [-912, -818, 64], "angle": 90, "scale": 0.6},
 
-    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [1845, 1402, -256], "angle": 200},
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [1813, 1394, -256], "angle": 200},
     {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [1685, 1402, -256], "angle": 300},
 
-    {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [-1754, 1980, -138], "angle": 180},
-    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [2135, 3301, -308], "angle": 30},
-    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [1499, 3165, -299], "angle": 120},
-    {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [1120, 3209, -298], "angle": 225},
+    {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [-1762, 1852, -178], "angle": 180},
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [2175, 3317, -303], "angle": 30},
+    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [1539, 3205, -305], "angle": 120},
+    {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [1136, 3249, -298], "angle": 225},
     {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [1317, -882, 64], "angle": 0},
     {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [-964, 198, 64], "angle": 90},
     {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [557, -1274, 64], "angle": 45},

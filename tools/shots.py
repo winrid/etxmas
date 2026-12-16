@@ -1,7 +1,8 @@
 """Launch ET: Legacy in an isolated homepath, fly to camera spots, take screenshots.
 
 usage: shots.py <ethome> <mapname> <outdir> <views.json>
-views.json: [{"name": "gate", "pos": [x, y, z], "yaw": 90}, ...]
+views.json: [{"name": "gate", "pos": [x, y, z], "yaw": 90, "pitch": 10}, ...]
+"pitch" is optional (degrees, positive looks down; ET: Legacy's 7-argument setviewpos form).
 """
 import json
 import os
@@ -28,8 +29,12 @@ def main():
             lines += ["wait 250", "screenshotJPEG %s" % v["name"], "wait 20"]
             continue
         x, y, z = v["pos"]
+        if "pitch" in v:  # etl 2.76+: setviewpos x y z pitch yaw roll useViewHeight
+            setpos = "setviewpos %d %d %d %d %d 0 1" % (x, y, z, v["pitch"], v.get("yaw", 0))
+        else:
+            setpos = "setviewpos %d %d %d %d" % (x, y, z, v.get("yaw", 0))
         lines += [
-            "setviewpos %d %d %d %d" % (x, y, z, v.get("yaw", 0)),
+            setpos,
             "wait 250",
             "screenshotJPEG %s" % v["name"],
             "wait 20",

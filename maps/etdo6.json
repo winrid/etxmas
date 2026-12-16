@@ -86,11 +86,11 @@
   "props": [
     {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [-5880, -2200, 864], "angle": 30},
     {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [-6200, -2200, 864], "angle": 120},
-    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [-6340, -2750, 768], "angle": 0, "scale": 0.5},
-    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [-6340, -3000, 768], "angle": 0},
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [-6164, -2766, 768], "angle": 0, "scale": 0.5},
+    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [-6164, -2968, 768], "angle": 0},
 
     {"model": "models/mapobjects/xmasify/tree.md3", "origin": [-4700, -3960, 0], "angle": 270, "scale": 0.8},
-    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [-5100, -3950, 0], "angle": 300},
+    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [-5188, -3990, 0], "angle": 300},
     {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [-4750, -4100, 0], "angle": 200},
 
     {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [-3850, 150, 256], "angle": 250},

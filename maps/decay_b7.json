@@ -85,7 +85,6 @@
     {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [3744, 2521, 0], "angle": 180},
     {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [3744, 2649, 0], "angle": 90},
 
-    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [-944, 1547, 110], "angle": 180},
     {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [1614, -404, 40], "angle": 45}
   ],
   "auto_props": [

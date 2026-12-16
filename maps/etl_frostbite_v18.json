@@ -44,8 +44,8 @@
     {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [-2300, -450, -59], "angle": 90},
     {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [-3250, 2100, -162], "angle": 270},
 
-    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [-2380, -470, -44], "angle": 20},
-    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [-2200, 2100, -132], "angle": 60},
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [-2388, -406, -60], "angle": 20},
+    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [-2184, 2044, -144], "angle": 60},
     {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [-360, 1830, 256], "angle": 0, "drop": false},
 
     {"model": "models/mapobjects/xmasify/lights.md3", "origin": [771, 160, 542], "angle": 0, "drop": false},

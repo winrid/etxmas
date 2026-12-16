@@ -78,7 +78,7 @@
     [-2650, -1450, 0],
     [-2100, -900, 0],
     [-880, -1000, 0],
-    [-1960, -1640, 0],
+    [-2048, -1560, 0],
     [1240, -2000, 0],
     [-120, -2040, 0],
     [0, -680, 128],
@@ -107,7 +107,7 @@
     {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [-2600, 60, 0], "angle": 90},
 
     {"model": "models/mapobjects/xmasify/tree.md3", "origin": [-2650, -1450, 0], "angle": 135, "scale": 0.7},
-    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [-1960, -1640, 0], "angle": 90},
+    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [-2048, -1560, 0], "angle": 90},
     {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [-2100, -900, 0], "angle": 0},
     {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [-880, -1000, 0], "angle": 270},
 

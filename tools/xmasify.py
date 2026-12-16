@@ -194,9 +194,11 @@ class Placer:
         return p, sh
 
     def clear(self, p, radius, height):
-        """Room for a prop: no walls within radius at a few heights, nothing overhead."""
+        """Room for a prop: no walls within radius at a few heights, nothing overhead.
+        Rays every 20 degrees: at 45 a post or a doorframe slips between two rays and ends
+        up inside the tree."""
         for h in (16, height * 0.5, height * 0.95):
-            for a in range(0, 360, 45):
+            for a in range(0, 360, 20):
                 d = np.array([math.cos(math.radians(a)), math.sin(math.radians(a)), 0.0])
                 s = p + np.array([0, 0, h])
                 f, _, _, _ = self.bsp.trace(s, s + d * radius)
@@ -561,15 +563,24 @@ def run(cfg_path, out_path=None):
     # 2. copy / transform the map's own files
     shader_files = [n for n in names if n.startswith("scripts/") and n.endswith(".shader")]
     # a stock pak (pak0 holds every original map): take only this map's own files - every
-    # path containing its name, since those are exactly the paths the rename rewrites
-    stock_pak = sum(1 for n in names if n.lower().startswith("maps/") and n.lower().endswith(".bsp")) > 1
+    # path containing its name, since those are exactly the paths the rename rewrites.
+    # A custom pack with several maps (etdo_f2.pk3) is not stock: its shared shaders and
+    # textures must come along, only the other maps' bsps / scripts / levelshots stay behind
+    pk3_base = os.path.basename(cfg["source_pk3"]).lower()
+    stock_pak = re.match(r"pak\d+\.pk3$", pk3_base) is not None
+    other_maps = [os.path.basename(n)[:-4].lower() for n in names
+                  if n.lower().startswith("maps/") and n.lower().endswith(".bsp") and os.path.basename(n)[:-4].lower() != src.lower()]
     if stock_pak:
         print("stock pak: copying only files named after %s" % src)
+    elif other_maps:
+        print("multi-map pack: copying shared assets, skipping files of %s" % ", ".join(other_maps))
     for n in names:
         if n.endswith("/"):
             continue
         if stock_pak and src.lower() not in n.lower():
             continue
+        if not stock_pak and any(o in os.path.basename(n).lower() for o in other_maps) and src.lower() not in n.lower():
+            continue  # another map's bsp, script, lightmaps, levelshot, sound script
         try:
             data = zin.read(n)
         except zipfile.BadZipFile:

@@ -231,17 +231,23 @@ def outline_light_models(bsp, cfg, log=print):
         thin = {}
         for p in pts:
             thin.setdefault((int(p[0] // step), int(p[1] // step)), p)
-        for chain in _chains(list(thin.values()), step * 1.8):
-            if len(chain) < cfg.get("min_points", 5):
-                continue
-            cx, cy = chain[:, :2].mean(0)
-            if any(x0 <= cx <= x1 and y0 <= cy <= y1 for x0, y0, x1, y1 in exclude):
-                continue
-            for piece in _split_long(chain):
-                origin, meshes, b = _swag_string(piece, cfg.get("hook_every", 96.0), cfg.get("sag", 12.0),
-                                                 cfg.get("spacing", 14.0), kinds, rng=_rng_at(piece[0], 1))
-                pieces.append((origin, 0.0, meshes))
-                bulbs += b
+        # chains link edge points by XY distance only, so where a roof edge meets a lower
+        # wall top (buttresses, a porch, a stepped gable) one chain would run straight down
+        # the wall or across open air: cut it wherever neighbouring points differ in height
+        max_step = cfg.get("max_step", 64.0)
+        for whole in _chains(list(thin.values()), step * 1.8):
+            cuts = np.nonzero(np.abs(np.diff(whole[:, 2])) > max_step)[0] + 1
+            for chain in np.split(whole, cuts):
+                if len(chain) < cfg.get("min_points", 5):
+                    continue
+                cx, cy = chain[:, :2].mean(0)
+                if any(x0 <= cx <= x1 and y0 <= cy <= y1 for x0, y0, x1, y1 in exclude):
+                    continue
+                for piece in _split_long(chain):
+                    origin, meshes, b = _swag_string(piece, cfg.get("hook_every", 96.0), cfg.get("sag", 12.0),
+                                                     cfg.get("spacing", 14.0), kinds, rng=_rng_at(piece[0], 1))
+                    pieces.append((origin, 0.0, meshes))
+                    bulbs += b
     log("outline lights: %d strings (%d bulbs)" % (len(pieces), len(bulbs)))
     return pieces, bulbs
 

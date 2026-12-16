@@ -51,7 +51,7 @@
     {"match": {"targetname": "towerwallTOI"}, "set": {"track": "the gift-wrapped Tower Wall"}}
   ],
   "extra_seeds": [
-    [-456, -2864, -168],
+    [-448, -3120, -168],
     [16, -2004, -168],
     [1392, -1374, -168],
     [1080, -205, -210],
@@ -66,9 +66,9 @@
     {"model": "models/mapobjects/xmasify/tree.md3", "origin": [1080, -205, -210], "angle": 225, "scale": 0.7},
     {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [1150, -130, -199], "angle": 200},
 
-    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [-456, -2864, -168], "angle": 45, "scale": 0.55},
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [-448, -3120, -168], "angle": 45, "scale": 0.55},
     {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [-400, -2950, -168], "angle": 60},
-    {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [-456, -2950, -168], "angle": 120},
+    {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [-376, -2966, -168], "angle": 120},
 
     {"model": "models/mapobjects/xmasify/tree.md3", "origin": [-1880, 1650, 0], "angle": 315, "scale": 0.6},
     {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [-1830, 1690, 0], "angle": 30},

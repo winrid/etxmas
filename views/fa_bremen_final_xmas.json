@@ -1,0 +1,10 @@
+[
+  {"name": "gate", "pos": [-1369, 1375, 136], "yaw": 30, "pitch": -11},
+  {"name": "tree", "pos": [-1348, -2063, 144], "yaw": 210, "pitch": -7},
+  {"name": "tree_plain", "pos": [-2841, 718, 147], "yaw": 30, "pitch": -5},
+  {"name": "snowman", "pos": [-2263, 1247, 144], "yaw": 60, "pitch": 4},
+  {"name": "tree2", "pos": [-2993, 1519, 176], "yaw": 240, "pitch": -7},
+  {"name": "tree3", "pos": [-2247, -2158, 144], "yaw": 330, "pitch": -10},
+  {"name": "tree_plain2", "pos": [-555, -174, 144], "yaw": 270, "pitch": -8},
+  {"name": "tree_plain3", "pos": [-555, -924, 160], "yaw": 90, "pitch": -5}
+]

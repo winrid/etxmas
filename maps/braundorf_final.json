@@ -63,7 +63,7 @@
     {"model": "models/mapobjects/xmasify/tree_plain.md3", "origin": [600, -1100, 320], "angle": 315, "scale": 0.6},
     {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [2950, -1250, 160], "angle": 180},
     {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [2432, 1330, 30], "angle": 90},
-    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [2944, 1010, 30], "angle": 270},
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [2764, 1022, 0], "angle": 270},
     {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [1632, 910, 90], "angle": 45},
     {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [2112, 910, 90], "angle": 135},
     {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [5112, -364, 320], "angle": 180},

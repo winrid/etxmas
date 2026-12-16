@@ -60,7 +60,7 @@
     {"model": "models/mapobjects/xmasify/tree.md3", "origin": [-776, 608, 124], "angle": 315, "scale": 0.45},
     {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [-376, 576, 124], "angle": 200},
 
-    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [-288, 864, 444], "angle": 45, "scale": 0.42},
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [-232, 1064, 444], "angle": 45, "scale": 0.42},
     {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [-192, 992, 444], "angle": 110},
 
     {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [4380, -3868, 240], "angle": 90},
