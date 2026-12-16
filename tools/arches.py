@@ -206,12 +206,29 @@ def grid_seeds(placer, near, step=384.0, max_dist=3000.0, levels=3, headroom=72.
     return out
 
 
+def _same_opening(a, b, min_overlap=16.0):
+    """Two arches on the same wall face whose spans across it overlap: one opening lit twice.
+    Near-duplicates (origins < 96 apart) count too."""
+    if np.dot(a.normal, b.normal) <= 0.5:
+        return False
+    if np.linalg.norm(a.origin - b.origin) < 96:
+        return True
+    if np.dot(a.normal, b.normal) < 0.9 or abs(np.dot(b.origin - a.origin, a.normal)) > 32 \
+            or abs(a.floor_z - b.floor_z) > 64:
+        return False
+    across = np.array([-a.normal[1], a.normal[0], 0.0])
+    sa = np.dot(a.origin, across) + np.array([a.profile[0][0], a.profile[-1][0]])
+    b_across = np.array([-b.normal[1], b.normal[0], 0.0])
+    sb = np.dot(b.origin, across) + np.array([b.profile[0][0], b.profile[-1][0]]) * np.dot(b_across, across)
+    return min(sa.max(), sb.max()) - max(sa.min(), sb.min()) > min_overlap
+
+
 def find(placer, seeds, cfg, log=print):
     # 48 directions (7.5 deg): with 24, a ~190u opening a few hundred units away can fall
     # between two search rays. Grid seeds are dense, so a shorter reach is enough.
     dirs = cfg.get("directions", 48)
     step = 32
-    arches = []
+    arches = []  # every probe hit; overlapping ones are resolved at the end
     for si, s in enumerate(seeds):
         for k in range(dirs):
             ang = 2 * math.pi * k / dirs
@@ -230,14 +247,24 @@ def find(placer, seeds, cfg, log=print):
                 if low and (prev is None or prev > c + 96):
                     arch = _probe(placer, p, fq, d, cfg)
                     if arch is not None and not any(
-                            np.linalg.norm(arch.origin - o.origin) < 96 and np.dot(arch.normal, o.normal) > 0.5
+                            np.linalg.norm(arch.origin - o.origin) < 1 and np.dot(arch.normal, o.normal) > 0.99
                             for o in arches):
                         arches.append(arch)
                     break
                 prev, p = c, fq
         if si % 100 == 0:
-            log("  arch scan %d/%d seeds, %d arches" % (si, len(seeds), len(arches)))
-    return arches
+            log("  arch scan %d/%d seeds, %d candidates" % (si, len(seeds), len(arches)))
+    # One string per opening. A trim or eave over a plain wall also drops the ceiling, and a
+    # probe there measures from inside the wall brush (traces can't see the brush they start
+    # in), so it spans the pillars between real openings: two overlapping sets of lights.
+    # Narrowest first (found order among similar widths), skipping any that overlap one kept.
+    order = sorted(range(len(arches)), key=lambda i: (round(arches[i].width / 24.0), i))
+    kept = []
+    for i in order:
+        if not any(_same_opening(arches[i], arches[j]) for j in kept):
+            kept.append(i)
+    log("  arches: %d candidates -> %d openings" % (len(arches), len(kept)))
+    return [arches[i] for i in sorted(kept)]
 
 
 def _draped_path(arch, inset, swag_span=80.0, head_clearance=104.0):

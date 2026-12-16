@@ -25,6 +25,7 @@ import autosnow
 import bake
 import bsp as B
 import decor
+import lanterns
 import md3 as md3_mod
 import props
 import santa
@@ -174,6 +175,7 @@ class Placer:
             if np.linalg.norm(c) > 1 and size < 1200:
                 self.avoid.append((c, 160.0 + size / 2))
         self.placed = []
+        self.rejects = {}  # corner_ok rejection reasons, for the build log
         self.floor_shaders = [s.lower() for s in cfg.get("floor_shaders", [])]
 
     def visible(self, start, end):
@@ -251,15 +253,150 @@ class Placer:
             return None
         return center + d * (dists[0] - 3)
 
-    def place(self, kind, radius, height, spacing, seeds, limit, rng, mount_height=None, half_height=None):
+    def sky_exposed(self, p, radius):
+        """Open sky straight above the prop's footprint (centre and four points round it): the
+        first thing a vertical trace meets is a sky brush, and no patch / roof mesh hangs over it
+        either (brush traces can't see curved patches)."""
+        if getattr(self, "render", None) is None:
+            self.render = arches.RenderGeometry(self.bsp)
+        for dx, dy in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)):
+            q = p + np.array([dx, dy, 0.0]) * radius * 0.7 + [0, 0, 8]
+            if not autosnow._sky_exposed(self.bsp, q, {}) or self.render.ceiling(q, 8192) is not None:
+                return False
+        return True
+
+    def corner_spots(self, seed_point, standoff, reach=700, step=15):
+        """Inside corners near a seed: walk out to a wall, then slide along it (`standoff` off
+        it) until a second wall meets it square-on. Returns (spot, yaw, n1, n2) with the spot
+        `standoff` from both walls and yaw pointing out of the corner."""
+        out, seen = [], set()
+        base = seed_point + np.array([0, 0, 24.0])
+        for a in range(0, 360, step):
+            d = np.array([math.cos(math.radians(a)), math.sin(math.radians(a)), 0.0])
+            f, hit, n1, _ = self.visible(base, base + d * reach)
+            if f >= 1.0 or n1 is None or abs(n1[2]) > 0.3:
+                continue
+            n1 = np.array([n1[0], n1[1], 0.0]) / math.hypot(n1[0], n1[1])
+            rail = hit + n1 * standoff
+            for sgn in (1.0, -1.0):
+                t = np.array([-n1[1], n1[0], 0.0]) * sgn
+                f2, hit2, n2, _ = self.visible(rail, rail + t * reach)
+                if f2 >= 1.0 or n2 is None or abs(n2[2]) > 0.3:
+                    continue
+                n2 = np.array([n2[0], n2[1], 0.0]) / math.hypot(n2[0], n2[1])
+                if float(np.dot(n2, -t)) < 0.96:  # second wall within ~15 degrees of square
+                    continue
+                spot = hit2 - t * standoff
+                key = tuple(np.round(spot / 24).astype(int))
+                if key in seen:
+                    continue
+                seen.add(key)
+                b = n1 + n2
+                out.append((spot, math.degrees(math.atan2(b[1], b[0])), n1, n2))
+        return out
+
+    def corner_ok(self, spot, n1, n2, radius, open_min=176.0):
+        """A real floor corner: two tall, unbroken walls meeting square, a flat floor (no stairs,
+        slope or ledge) round the whole footprint, and plenty of room in front so the prop
+        isn't standing in a corridor or a doorway. Returns the floor point or None (the reason
+        is counted in self.rejects)."""
+        def no(why):
+            self.rejects[why] = self.rejects.get(why, 0) + 1
+            return None
+        f, p, n, _ = self.visible((spot[0], spot[1], spot[2] + 40), (spot[0], spot[1], spot[2] - 216))
+        if f >= 1.0 or n is None or n[2] < 0.97:
+            return no("floor")
+        off = radius + 8
+        # the walls were found from the seed's height; measure them again from this spot's own
+        # floor (waist high, above skirting) and sit the prop exactly `off` from both
+        for wall_n in (n1, n2, n1):
+            q = p + [0, 0, 32]
+            fw, _, nw, _ = self.visible(q, q - wall_n * (off + 96))
+            if fw >= 1.0 or nw is None or float(np.dot(nw[:2], wall_n[:2])) < 0.95:
+                return no("no corner at floor height")
+            p = p + wall_n * (off - fw * (off + 96))
+        f, p, n, _ = self.visible(p + [0, 0, 40], p - [0, 0, 40])
+        if f >= 1.0 or n is None or n[2] < 0.97:
+            return no("floor")
+        # level floor over the footprint and a margin out from the corner: a stair step (8u+),
+        # a ramp or a drop anywhere near rules it out. Tile borders and trim (~4u) are fine.
+        for u in (-0.7 * radius, 0.0, 0.7 * radius, radius + 40):
+            for v in (-0.7 * radius, 0.0, 0.7 * radius, radius + 40):
+                q = p + n1 * u + n2 * v
+                fq, pq, nq, _ = self.visible(q + [0, 0, 40], q - [0, 0, 40])
+                if fq >= 1.0 or nq is None:
+                    return no("ledge / drop")
+                if nq[2] < 0.97 or abs(pq[2] - p[2]) > 6:
+                    return no("stairs / slope / step")
+        # both walls solid along the prop and a bit beyond: no doorway or opening beside it
+        for wall_n, along in ((n1, n2), (n2, n1)):
+            for s in (0.0, radius + 8, radius + 40):
+                for h in (32.0, 56.0):
+                    q = p + along * s + [0, 0, h]
+                    fw, _, nw, _ = self.visible(q, q - wall_n * (off + 16))
+                    if fw >= 1.0 or nw is None or float(np.dot(nw[:2], wall_n[:2])) < 0.95:
+                        return no("wall gap / low wall")
+        # out of the walkway: open floor in front of the corner, in both wall directions and
+        # along the diagonal, so the room is far wider than the prop
+        diag = (n1 + n2) / np.linalg.norm(n1 + n2)
+        for d, need in ((n1, open_min), (n2, open_min), (diag, open_min * 1.2)):
+            for h in (24.0, 56.0):
+                q = p + [0, 0, h]
+                if self.bsp.trace(q, q + d * need)[0] < 1.0:
+                    return no("walkway (too narrow)")
+        # stairs or a drop a little further out mean a landing / stairwell, which players run
+        # straight through. Walk out across the open quadrant in 16u steps: a stair step or
+        # ledge is a sudden jump in floor height (gently rolling terrain is fine)
+        for t in (0.0, 0.25, 0.5, 0.75, 1.0):
+            d = n1 * (1 - t) + n2 * t
+            d = d / np.linalg.norm(d)
+            z_prev = p[2]
+            for k in range(1, int((radius + 144) / 16) + 1):
+                q = p + d * 16 * k
+                if self.visible(p + [0, 0, 24], q + [0, 0, 24])[0] < 1.0:
+                    break  # a wall or object: the room ends here
+                fq, pq, nq, _ = self.visible(q + [0, 0, 40], q - [0, 0, 64])
+                if fq >= 1.0 or nq is None or abs(pq[2] - z_prev) >= 8:
+                    return no("stairs / drop nearby")
+                z_prev = pq[2]
+        return p
+
+    def place(self, kind, radius, height, spacing, seeds, limit, rng, mount_height=None, half_height=None,
+              sky=False, corners=False, open_min=176.0, spawn_clear=0.0):
+        """sky: only where the footprint sees open sky (outdoors, where it snows).
+        corners: only in square floor corners off the walkways (see corner_ok).
+        spawn_clear: keep this far (XY) from every spawn point on the same level: spawn rooms
+        and the corridors / stairs out of them are the busiest walkways on a map."""
         results = []
         order = list(range(len(seeds)))
         rng.shuffle(order)
+        spawns = np.array(self.spawns).reshape(-1, 3)
+
+        def near_spawn(p):
+            if not spawn_clear or not len(spawns):
+                return False
+            d = spawns - p
+            return bool(np.any((np.hypot(d[:, 0], d[:, 1]) < spawn_clear) & (np.abs(d[:, 2]) < 200)))
         for si in order:
             if len(results) >= limit:
                 break
-            spots = self.wall_spots(seeds[si], standoff=radius + 8)
+            if corners:
+                spots = []
+                for spot, yaw, n1, n2 in self.corner_spots(seeds[si], radius + 8):
+                    if near_spawn(spot):
+                        continue
+                    p = self.corner_ok(spot, n1, n2, radius, open_min)
+                    if p is not None:
+                        spots.append((p, yaw))
+            else:
+                spots = self.wall_spots(seeds[si], standoff=radius + 8)
             rng.shuffle(spots)
+            if sky:
+                # the strip along a wall is often under a roof (cloisters, eaves, balconies):
+                # also try stepping out from the wall, back towards the seed, into the open
+                spots = [(s + np.array([math.cos(math.radians(yaw)), math.sin(math.radians(yaw)), 0.0]) * k, yaw)
+                         for s, yaw in spots
+                         for k in np.arange(0.0, np.linalg.norm((s - seeds[si])[:2]) + 1, 48.0)[:8]]
             for spot, yaw in spots:
                 if mount_height is not None:
                     org = self.wall_mount(spot, yaw, mount_height, radius, half_height or radius)
@@ -275,10 +412,52 @@ class Placer:
                     continue
                 if not self.ok_spacing(p, kind, spacing) or not self.clear(p, radius, height):
                     continue
+                if near_spawn(p) or (sky and not self.sky_exposed(p, radius)):
+                    continue
                 self.placed.append((p, kind))
                 results.append((p, yaw))
                 break
         return results
+
+
+def auto_seeds(placer, m, cfg, rng):
+    """Floor points auto placement starts from: spawns, objectives, extra_seeds, plus
+    `seed_jitter` random reachable points round each."""
+    seeds = [s for s in placer.spawns]
+    for e in m.entities:
+        if B.ent_get(e, "classname") in ("team_WOLF_objective", "trigger_objective_info", "team_WOLF_checkpoint") \
+                and B.ent_get(e, "origin"):
+            seeds.append(np.array(list(map(float, B.ent_get(e, "origin").split()))))
+    seeds += [np.array(s, float) for s in cfg.get("extra_seeds", [])]
+    seeds = [s for s in seeds if placer.floor(s[:2], s[2] + 32, 512)[0] is not None]
+    seeds = [placer.floor(s[:2], s[2] + 32, 512)[0] for s in seeds]
+    # extra seeds scattered around the real ones so props reach beyond spawn areas
+    extra = []
+    for s in seeds:
+        for _ in range(cfg.get("seed_jitter", 0)):
+            off = rng.uniform(-700, 700, 2)
+            start = s + np.array([off[0], off[1], 0.0])
+            # must be reachable-ish: no wall between the seed and the new point
+            if placer.visible(s + [0, 0, 32], start + [0, 0, 32])[0] < 1.0:
+                continue
+            fp, _ = placer.floor(start[:2], s[2] + 64, 256)
+            if fp is not None and abs(fp[2] - s[2]) < 96:
+                extra.append(fp)
+    return seeds + extra
+
+
+def place_auto(placer, auto, seeds, rng):
+    """One auto_props entry -> [(floor point or wall origin, yaw)]. Snowmen only go where it
+    snows (open sky overhead) and presents only into floor corners, and both stay out of the
+    spawn areas (presents also their exits), unless the entry says otherwise with
+    "require_sky" / "corners" / "spawn_clearance"."""
+    spawn_clear = {"snowman": 320.0, "presents": 512.0}.get(auto["kind"], 0.0)
+    return placer.place(auto["kind"], auto["radius"], auto["height"], auto["spacing"], seeds,
+                        auto["count"], rng, auto.get("mount_height"), auto.get("mount_half_height"),
+                        sky=auto.get("require_sky", auto["kind"] == "snowman"),
+                        corners=auto.get("corners", auto["kind"] == "presents"),
+                        open_min=auto.get("corner_open", 176.0),
+                        spawn_clear=auto.get("spawn_clearance", spawn_clear))
 
 
 def merge_generated(pieces, dst, out, bsp_map, cell=1024.0, scale=3.0):
@@ -634,6 +813,11 @@ def run(cfg_path, out_path=None):
         for i, e in enumerate(coronas):
             B.ent_set(e, "_color", palette[i % len(palette)])
         print("festive coronas: recoloured %d lamp glows" % len(coronas))
+    # chosen lanterns (model + glass surfaces + coronas + baked glow) alternate red / green
+    lantern_bulbs = []
+    if cfg.get("lantern_colors"):
+        text, lantern_bulbs = lanterns.recolour(m, lib, out, cfg["lantern_colors"], dst)
+        shader_out.append(text)
     # targeted entity edits: [{"match": {"scriptname": "crate1"}, "set": {"model2": "..."}}]
     spawn_renames = {}  # the script's setautospawn finds spawns by description, so follow renames
     for edit in cfg.get("entity_edits", []):
@@ -659,30 +843,10 @@ def run(cfg_path, out_path=None):
                 org = fp
         placer.placed.append((org, p["model"]))
         added.append(gamemodel(p["model"], org, p.get("angle", 0), p.get("scale", 1.0)))
-    seeds = [s for s in placer.spawns]
-    for e in m.entities:
-        if B.ent_get(e, "classname") in ("team_WOLF_objective", "trigger_objective_info", "team_WOLF_checkpoint") \
-                and B.ent_get(e, "origin"):
-            seeds.append(np.array(list(map(float, B.ent_get(e, "origin").split()))))
-    seeds += [np.array(s, float) for s in cfg.get("extra_seeds", [])]
-    seeds = [s for s in seeds if placer.floor(s[:2], s[2] + 32, 512)[0] is not None]
-    seeds = [placer.floor(s[:2], s[2] + 32, 512)[0] for s in seeds]
-    # extra seeds scattered around the real ones so props reach beyond spawn areas
-    extra = []
-    for s in seeds:
-        for _ in range(cfg.get("seed_jitter", 0)):
-            off = rng.uniform(-700, 700, 2)
-            start = s + np.array([off[0], off[1], 0.0])
-            # must be reachable-ish: no wall between the seed and the new point
-            if placer.visible(s + [0, 0, 32], start + [0, 0, 32])[0] < 1.0:
-                continue
-            fp, _ = placer.floor(start[:2], s[2] + 64, 256)
-            if fp is not None and abs(fp[2] - s[2]) < 96:
-                extra.append(fp)
-    seeds += extra
+    seeds = auto_seeds(placer, m, cfg, rng)
 
     # fairy lights fitted to every archway / doorway
-    bulbs = []
+    bulbs = list(lantern_bulbs)
     generated = []  # (world origin, yaw, meshes) for per-map models, merged per cell below
     arch_cfg = cfg.get("arches")
     if arch_cfg:
@@ -735,7 +899,7 @@ def run(cfg_path, out_path=None):
         pristine = B.BSP(tmp_in)
         if cfg.get("trunk_lights") is not None and cfg.get("trunk_lights") is not False:
             tl_cfg = cfg["trunk_lights"] if isinstance(cfg["trunk_lights"], dict) else {}
-            pieces, extra = decor.trunk_light_models(pristine, tl_cfg)
+            pieces, extra = decor.trunk_light_models(pristine, tl_cfg, lib)
             generated += pieces
             bulbs += extra
         if cfg.get("outline_lights"):
@@ -759,8 +923,7 @@ def run(cfg_path, out_path=None):
     added += merge_generated(generated, dst, out, m)
 
     for auto in cfg.get("auto_props", []):
-        got = placer.place(auto["kind"], auto["radius"], auto["height"], auto["spacing"], seeds,
-                           auto["count"], rng, auto.get("mount_height"), auto.get("mount_half_height"))
+        got = place_auto(placer, auto, seeds, rng)
         models = auto["models"]
         jitter = auto.get("yaw_jitter", 20)
         for i, (p, yaw) in enumerate(got):
@@ -768,6 +931,8 @@ def run(cfg_path, out_path=None):
             yaw += auto.get("yaw_offset", 0) + rng.uniform(-jitter, jitter)
             added.append(gamemodel(mdl, p, yaw, auto.get("scale", 1.0)))
         print("auto %-10s placed %d/%d" % (auto["kind"], len(got), auto["count"]))
+    if placer.rejects:
+        print("  corner candidates rejected: %s" % ", ".join("%s %d" % kv for kv in sorted(placer.rejects.items())))
     # the client never draws a static model whose origin is in a solid leaf: nudge such
     # origins up into open air, or drop the prop if there is none close by
     kept = []

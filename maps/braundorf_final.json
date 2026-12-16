@@ -57,8 +57,8 @@
   "props": [
     {"model": "models/mapobjects/xmasify/tree.md3", "origin": [2230, -5470, 360], "angle": 45, "scale": 0.65},
     {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [2320, -5520, 360], "angle": 20},
-    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [3880, -3900, 184], "angle": 200, "scale": 0.6},
-    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [3960, -3860, 184], "angle": 160},
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [3988, -3948, 184], "angle": 135, "scale": 0.6},
+    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [4040, -3840, 184], "angle": 160},
     {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [3800, -4000, 184], "angle": 250},
     {"model": "models/mapobjects/xmasify/tree_plain.md3", "origin": [600, -1100, 320], "angle": 315, "scale": 0.6},
     {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [2950, -1250, 160], "angle": 180},
@@ -71,7 +71,7 @@
   ],
   "auto_props": [
     {"kind": "tree", "models": ["models/mapobjects/xmasify/tree_plain.md3"],
-     "radius": 100, "height": 260, "scale": 0.6, "spacing": 1300, "count": 6},
+     "radius": 100, "height": 260, "scale": 0.6, "spacing": 1300, "count": 6, "corners": true},
     {"kind": "snowman", "models": ["models/mapobjects/xmasify/snowman.md3"],
      "radius": 48, "height": 150, "spacing": 1100, "count": 5},
     {"kind": "presents", "models": ["models/mapobjects/xmasify/presents1.md3",

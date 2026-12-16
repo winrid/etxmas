@@ -23,14 +23,16 @@ are edited directly, and all props / textures are generated procedurally.
 | `replace_models` | `{classname: md3}` e.g. objective carry item -> `models/mapobjects/xmasify/bauble.md3` |
 | `entity_edits` | `[{"match": {"scriptname": "x"}, "set": {"message": "Santa's Gold"}}]` change any entity keys |
 | `festive_coronas` | recolour the map's lamp glows red / green / gold / blue |
+| `lantern_colors` | `{"model":"bfp/gothl/", "glass":["textures/lights/light_c06_25000"], "regions":[[x0,y0,z0,x1,y1,z1],...], "colors":[[1,0.12,0.08],[0.15,1,0.22]], "glass_radius":24, "corona_radius":64, "glow":2.0}`: lanterns (misc_gamemodels whose path contains `model`, inside `regions`) alternate red / green, neighbours always differing (2-coloured spanning tree). Their glass faces (`glass` shaders within `glass_radius`) get tinted shader copies, nearby coronas take the colour, and `glow` bakes a coloured light at each lamp (0 = off). See `tools/lanterns.py` |
 | `frost_foliage`, `frost_amount` | frosted copies of see-through plant textures (default on when `auto_snow` is on) |
 | `path_clearance` | how far auto props keep from vehicle routes (path_corner / spline entities), default 260 |
 | `santa` | map-only reskins via `remapshader`: Santa helmets, snowball grenades, gift-wrapped health/ammo packs, covert-ops caps. Auto-fits ET's 32-slot shader table |
 | `arches` | `{"min_width","max_width","min_height","max_height"}` finds doorways/archways and drapes light swags across each |
 | `tower_lines` | `{"center":[x,y], "rings":[...], "sag":0.08, "clearance":180}` finds round towers and strings a big light line from each to the next wall inward |
+| `outline_lights` | `{"regions":[[x0,y0,x1,y1],...], "min_drop":150, "hook_every":96, "sag":12, "min_points":5, "exclude":[[x0,y0,x1,y1],...]}` strings lights along wall / roof top edges inside each region. `exclude` drops any string whose centre falls in one of the boxes, for example short straight runs across pointed wall tips |
 | `glow` | `{"radius":170, "strength":0.22}` bakes coloured bulb light into the lightmaps |
-| `props` | hand-placed: `[{"model","origin":[x,y,z],"angle","scale"}]` (z is dropped to the floor) |
-| `auto_props` | auto-placed along walls near spawns/objectives: `kind, models, radius, height, spacing, count, scale, yaw_offset`, and for wall-hung items `mount_height`, `mount_half_height` |
+| `props` | hand-placed: `[{"model","origin":[x,y,z],"angle","scale"}]` (z is dropped to the floor; `"drop": false` keeps it, for things hung on walls or bed ends) |
+| `auto_props` | auto-placed along walls near spawns/objectives: `kind, models, radius, height, spacing, count, scale, yaw_offset`, and for wall-hung items `mount_height`, `mount_half_height`. Per-kind rules, each overridable per entry: `require_sky` (default on for `snowman`: the whole footprint must see sky straight up, so they only stand outdoors where it snows), `corners` (default on for `presents`: only in square floor corners with level floor, no stairs or drop nearby and room in front; `corner_open`, default 176, is the free floor needed in front), `spawn_clearance` (default 320 for snowmen, 512 for presents: XY distance kept from every spawn point on the same level, which keeps them out of spawn rooms and their exits) |
 | `extra_seeds` | extra floor points `[x,y,z]` the auto placement / arch finder should start from |
 | `floor_shaders` | restrict floor props to these surfaces |
 | `arena`, `script_replace`, `levelshot` | longname / briefing / win texts, script text swaps, loading screen image |
@@ -39,7 +41,8 @@ are edited directly, and all props / textures are generated procedurally.
 
 `tree.md3` (decorated tree with presents, ~400u), `tree_plain.md3`, `presents1-3.md3`,
 `snowman.md3`, `candycane.md3` (150u, hook along +X), `wreath.md3` (wall, faces +X),
-`lights.md3` (192u wall garland, faces +X), `bauble.md3` (objective ornament).
+`lights.md3` (192u wall garland, faces +X), `bauble.md3` (objective ornament),
+`stocking.md3` / `stocking_green.md3` (38u, hangs from a loop at the origin, faces +X).
 
 ## Engine limits learned the hard way
 

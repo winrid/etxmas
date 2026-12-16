@@ -3,10 +3,12 @@
 trunk_lights: find tree trunks (palm trunks, bark) baked into the BSP and wind a
 spiral string of fairy lights up each one, following the trunk's lean.
 """
+import io
 import math
 import re
 
 import numpy as np
+from PIL import Image
 
 import md3
 import props
@@ -111,6 +113,9 @@ def _chains(points, link):
     return chains
 
 
+SLOPPY_CHANCE = 0.3  # share of short strings hung by their two ends only (see _swag_string)
+
+
 def _rng_at(p, salt=0):
     """Deterministic per-object random generator keyed on its position."""
     return np.random.default_rng([int(round(p[0])) & 0xffffffff, int(round(p[1])) & 0xffffffff, salt])
@@ -131,10 +136,13 @@ def _scheme(rng, kinds):
     return [k for k in themes[int(rng.integers(len(themes)))] if k in kinds] or kinds
 
 
-def _swag_string(points, hook_every, sag, bulb_spacing, kinds, light_size=20, bulb_r=1.8, rng=None):
+def _swag_string(points, hook_every, sag, bulb_spacing, kinds, light_size=20, bulb_r=1.8, rng=None,
+                 sloppy=SLOPPY_CHANCE, sloppy_max_len=300.0, max_droop=36.0):
     """A light string through `points` (world), sagging between hooks. Returns (origin, meshes, bulbs).
     Hooks are every `hook_every` units, or at each of `points` when it is None (draped over branches).
-    With `rng`, the colours, sag per swag and bulb spacing vary so strings don't look stamped out."""
+    With `rng`, the colours, sag per swag and bulb spacing vary so strings don't look stamped out,
+    and a short, fairly level run is now and then hung sloppily: only its two ends are hooked, one
+    a little lower than the other, and the whole run droops between them (up to `max_droop`)."""
     seg = np.linalg.norm(np.diff(points, axis=0), axis=1)
     cum = np.concatenate([[0], np.cumsum(seg)])
     total = cum[-1]
@@ -152,6 +160,16 @@ def _swag_string(points, hook_every, sag, bulb_spacing, kinds, light_size=20, bu
         kinds = _scheme(rng, kinds)
         bulb_spacing *= rng.uniform(0.85, 1.2)
         sag = sag * rng.uniform(0.6, 1.4, swag.max() + 1)[swag]
+        # drawn last so strings that stay neat come out exactly as before
+        if (hook_every is not None and total <= sloppy_max_len and np.ptp(points[:, 2]) < 24
+                and rng.random() < sloppy):
+            u = s / max(total, 1e-6)
+            z0, z1 = points[0, 2], points[-1, 2]
+            low = rng.uniform(5, 14)
+            z0, z1 = (z0 - low, z1) if rng.random() < 0.5 else (z0, z1 - low)
+            droop = min(max_droop, total * rng.uniform(0.12, 0.18))
+            path[:, 2] = z0 + (z1 - z0) * u - droop * 4 * u * (1 - u)
+            sag, t = 0.0, u
     path[:, 2] -= sag * span * 4 * t * (1 - t)
     origin = path.mean(0)
     local = path - origin
@@ -183,9 +201,12 @@ def _split_long(chain, max_len=700.0):
 
 def outline_light_models(bsp, cfg, log=print):
     """Light strings along the top edges of buildings / walls inside cfg['regions'].
-    An edge is where the top surface drops by more than min_drop to the next cell."""
+    An edge is where the top surface drops by more than min_drop to the next cell.
+    cfg['exclude'] is an optional list of [x0, y0, x1, y1] boxes: a string whose centre lies in
+    one is dropped (e.g. short straight runs across a pointed wall tip). Other strings are unchanged."""
     kinds = list(props.LIGHTS)
     step = cfg.get("step", 32.0)
+    exclude = cfg.get("exclude", [])
     pieces, bulbs = [], []
     for region in cfg["regions"]:
         xs, ys, H, S = _grid(bsp, region, step)
@@ -212,6 +233,9 @@ def outline_light_models(bsp, cfg, log=print):
             thin.setdefault((int(p[0] // step), int(p[1] // step)), p)
         for chain in _chains(list(thin.values()), step * 1.8):
             if len(chain) < cfg.get("min_points", 5):
+                continue
+            cx, cy = chain[:, :2].mean(0)
+            if any(x0 <= cx <= x1 and y0 <= cy <= y1 for x0, y0, x1, y1 in exclude):
                 continue
             for piece in _split_long(chain):
                 origin, meshes, b = _swag_string(piece, cfg.get("hook_every", 96.0), cfg.get("sag", 12.0),
@@ -429,18 +453,75 @@ def path_light_models(bsp, cfg, log=print):
         done.add((a, b))
         ends = np.array([posts[a] + tops[a] - [0, 0, 2], posts[b] + tops[b] - [0, 0, 2]])
         origin, meshes, bl = _swag_string(ends, d + 1, cfg.get("sag", 16.0), 16.0, kinds, 18, 1.5,
-                                          rng=_rng_at(posts[a] + posts[b], 4))
+                                          rng=_rng_at(posts[a] + posts[b], 4), max_droop=post_h * 0.5)
         pieces.append((origin, 0.0, meshes))
         bulbs += bl
     log("path lights: %d posts, %d strings, %d bulbs" % (len(posts), len(done), len(bulbs)))
     return pieces, bulbs
 
 
-def _tree_envelope(near, c, na=24):
-    """Smoothed outline of a tree's foliage from its sparse card vertices: (zs, R) where R[i, j]
-    is the radius at height zs[i] and angle 2*pi*j/na. Each cell takes a weighted 85th-percentile
-    radius over a wide kernel in height and angle (so no single stray vertex moves it), thin cells
-    lean on the all-round profile, and the grid is smoothed in both directions."""
+def _alpha_mask(lib, name, cache={}):
+    """(H, W) bool: where a shader's image is opaque (alpha >= 0.5). None without alpha / image."""
+    key = (id(lib), name)
+    if key not in cache:
+        mask = None
+        block = lib.blocks.get(name.lower(), "") if lib else ""
+        m = (re.search(r"implicit\w*\s+(\S+)", block, re.I) or
+             re.search(r"^\s*(?:map|clampmap)\s+(?!\$)(\S+)", block, re.I | re.M))
+        path = name if not m or m.group(1) == "-" else re.sub(r"\.(tga|jpg)$", "", m.group(1), flags=re.I)
+        data = lib.read(path) if lib else None
+        if data:
+            try:
+                im = Image.open(io.BytesIO(data))
+                if im.mode in ("RGBA", "LA", "PA") or "transparency" in im.info:
+                    mask = np.asarray(im.convert("RGBA"))[:, :, 3] >= 128
+            except Exception:
+                pass
+        cache[key] = mask
+    return cache[key]
+
+
+def _foliage_points(bsp, pattern, lib):
+    """Points over the visible leaves of every surface matching `pattern`, one (N,3) array per
+    surface: each triangle sampled in proportion to its area, keeping samples where the texture
+    is opaque. The vertices alone mislead: a deciduous crown is a few big cards whose see-through
+    corners reach well above and outside the leaves, so a string hung on them floats."""
+    rx = re.compile(pattern, re.I)
+    idx = np.frombuffer(bsp.raw["drawindexes"], "<i4")
+    bary, out = {}, []
+    for s in bsp.surfaces:
+        name = bsp.shaders[int(s["shader"])].name
+        if not rx.search(name) or s["numIndexes"] < 3:
+            continue
+        dv = bsp.drawverts[s["firstVert"]:s["firstVert"] + s["numVerts"]]
+        tri = idx[s["firstIndex"]:s["firstIndex"] + s["numIndexes"]].reshape(-1, 3)
+        xyz, st = dv["xyz"].astype(np.float64)[tri], dv["st"].astype(np.float64)[tri]
+        area = np.linalg.norm(np.cross(xyz[:, 1] - xyz[:, 0], xyz[:, 2] - xyz[:, 0]), axis=1) / 2
+        order = np.clip(np.sqrt(area) / 24, 0, 6).astype(int)
+        mask = _alpha_mask(lib, name)
+        pts = []
+        for k in np.unique(order):
+            if k not in bary:  # lattice strictly inside the triangle (never its corners)
+                ij = np.array([(i, j, k - i - j) for i in range(k + 1) for j in range(k + 1 - i)], float)
+                bary[k] = (ij + 1 / 3) / (k + 1)
+            sel = order == k
+            p = np.einsum("mk,tkd->tmd", bary[k], xyz[sel]).reshape(-1, 3)
+            if mask is not None:
+                uv = np.einsum("mk,tkd->tmd", bary[k], st[sel]).reshape(-1, 2)
+                h, w = mask.shape
+                p = p[mask[np.floor(uv[:, 1] * h).astype(int) % h, np.floor(uv[:, 0] * w).astype(int) % w]]
+            pts.append(p)
+        pts = np.vstack(pts)
+        if len(pts):
+            out.append(pts)
+    return out
+
+
+def _tree_envelope(near, c, na=24, q=0.95):
+    """Smoothed outline of a tree's foliage from sample points on its leaves: (zs, R) where R[i, j]
+    is the radius at height zs[i] and angle 2*pi*j/na. Each cell takes a weighted q-percentile
+    radius (the silhouette, less a few stray points) over a wide kernel in height and angle, thin
+    cells lean on the all-round profile, and the grid is smoothed in both directions."""
     rel = near[:, :2] - c
     ang, rad, z = np.arctan2(rel[:, 1], rel[:, 0]), np.linalg.norm(rel, axis=1), near[:, 2]
     z0, z1 = np.percentile(z, 3), np.percentile(z, 97)
@@ -452,7 +533,7 @@ def _tree_envelope(near, c, na=24):
     da = np.abs((ang[None] - angs[:, None] + math.pi) % (2 * math.pi) - math.pi)
     wa = np.exp(-((da / 0.55) ** 2))[:, order]
 
-    def wpct(w, q=0.85):
+    def wpct(w):
         cw = np.cumsum(w, -1)
         idx = np.argmax(cw / np.maximum(cw[..., -1:], 1e-9) >= q, axis=-1)
         return rs[idx], cw[..., -1]
@@ -479,7 +560,7 @@ def _branch_drapes(cl, branch, cfg, rng, kinds):
     near = branch[rad < min(cfg.get("radius", 360.0), np.percentile(rad, 90) * 1.6 + 1)]
     if len(near) < 20:
         return []
-    zs, R = _tree_envelope(near, c)
+    zs, R = _tree_envelope(near, c, q=cfg.get("percentile", 0.95))
     na = R.shape[1]
     Rz = R.mean(1)
     z_lo = zs[0] + (zs[-1] - zs[0]) * 0.06
@@ -519,8 +600,9 @@ def _branch_drapes(cl, branch, cfg, rng, kinds):
                          kinds, 22, 1.8, rng=rng)]
 
 
-def trunk_light_models(bsp, cfg, log=print):
-    """Returns ([(origin, yaw, meshes)], [bulb tuples]) for every trunk found."""
+def trunk_light_models(bsp, cfg, lib=None, log=print):
+    """Returns ([(origin, yaw, meshes)], [bulb tuples]) for every trunk found. `lib` (a
+    ShaderLibrary) lets the drape read the leaf textures' alpha to find the visible foliage."""
     trunks = find_trunks(bsp, cfg.get("pattern", TRUNK), cfg.get("min_height", 100.0))
     kinds = list(props.LIGHTS)
     pieces, bulbs = [], []
@@ -528,12 +610,25 @@ def trunk_light_models(bsp, cfg, log=print):
     lines = [cl for cl in (centerline(v) for v in trunks) if len(cl) >= 3]
     owner = branch = None
     if drape and lines:
-        parts = find_trunks(bsp, drape["pattern"], 0.0, merge_dist=0.0)
-        if parts:
-            # each branch vertex belongs to the nearest trunk, so loops never reach a neighbour's tree
-            branch = np.vstack(parts)
-            centres = np.array([cl[:, 1:3].mean(0) for cl in lines])
-            owner = np.argmin(np.linalg.norm(branch[:, None, :2] - centres[None], axis=2), axis=1)
+        centres = np.array([cl[:, 1:3].mean(0) for cl in lines])
+        mids = np.array([(cl[0, 0] + cl[-1, 0]) / 2 for cl in lines])
+        branch, owner = [], []
+        for p in _foliage_points(bsp, drape["pattern"], lib):
+            lo, hi = p.min(0), p.max(0)
+            mid = (lo[:2] + hi[:2]) / 2
+            t = np.argmin(np.linalg.norm(centres - mid, axis=1))
+            # a bush at the foot of a tree is the same leaf model, and a crown over some other kind
+            # of trunk has none of its own: foliage counts only with a trunk standing inside its
+            # footprint that it reaches the upper half of
+            if hi[2] < mids[t] or np.linalg.norm(centres[t] - mid) > np.linalg.norm(hi[:2] - lo[:2]) / 2:
+                continue
+            branch.append(p)
+            # each leaf point belongs to the nearest trunk, so loops never reach a neighbour's tree
+            owner.append(np.argmin(np.linalg.norm(p[:, None, :2] - centres[None], axis=2), axis=1))
+        if branch:
+            branch, owner = np.vstack(branch), np.concatenate(owner)
+        else:
+            branch = None
     per_100 = cfg.get("turns_per_100", 1.2)
     spacing = cfg.get("spacing", 12.0)
     wrapped = 0

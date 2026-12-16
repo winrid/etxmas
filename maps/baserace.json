@@ -18,7 +18,13 @@
       [-2150, -700, -1500, 250],
       [1740, 262, 2390, 1212]
     ],
-    "min_drop": 150, "hook_every": 96, "sag": 12
+    "min_drop": 150, "hook_every": 96, "sag": 12,
+    "exclude": [
+      [-480, 4360, -280, 4450],
+      [540, 4360, 750, 4450],
+      [-2020, -360, -1930, -150],
+      [2190, 650, 2280, 870]
+    ]
   },
   "path_lights": {"pattern": "cptnt_baseracefinal/ter_dirt", "post_spacing": 220, "sag": 16},
   "auto_snow": {
@@ -97,7 +103,12 @@
     {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [-1870, -2450, 0], "angle": 0},
     {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [2110, 2962, 0], "angle": 180},
     {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [-1890, 1000, 0], "angle": 0},
-    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [2130, -488, 0], "angle": 180}
+    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [2130, -488, 0], "angle": 180},
+
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [-224, -1962, 0], "angle": 90, "scale": 0.35},
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [352, -1962, 0], "angle": 90, "scale": 0.35},
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [464, 2474, 0], "angle": 270, "scale": 0.35},
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [-112, 2474, 0], "angle": 270, "scale": 0.35}
   ],
   "auto_props": [
     {"kind": "wreath", "models": ["models/mapobjects/xmasify/wreath.md3"],

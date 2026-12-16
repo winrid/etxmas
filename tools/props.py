@@ -32,6 +32,10 @@ ORNAMENTS = {
     "orn_blue": (0.10, 0.30, 0.85),
     "orn_silver": (0.85, 0.87, 0.92),
 }
+STOCKINGS = {
+    "stocking_red": (0.72, 0.05, 0.06),
+    "stocking_green": (0.06, 0.40, 0.15),
+}
 LIGHTS = {
     # name: (color, phase)
     "light_red": ((1.0, 0.15, 0.10), 0.0),
@@ -77,6 +81,12 @@ def build_textures(root):
     scarf = tg.candy_stripes(64, turns=0)
     tg.save(scarf, p(M + "/scarf.jpg"))
     tg.save(np.ones((16, 16, 3)) * np.array([0.30, 0.18, 0.08]), p(M + "/twig.jpg"))
+    # knitted stocking: felt colour with one white band per tile (bands run round the leg)
+    for name, c in STOCKINGS.items():
+        felt = tg.fbm(64, 10, 3, 31)[..., None]
+        img = np.ones((64, 64, 3)) * np.array(c) * (0.85 + 0.15 * felt)
+        img[26:36] = np.array([0.92, 0.92, 0.90]) * (0.9 + 0.1 * felt[26:36])
+        tg.save(img, p(M + "/%s.jpg" % name))
 
 
 def shader_text():
@@ -200,7 +210,7 @@ def shader_text():
 		blendFunc add
 		rgbGen const ( 0.6 0.5 0.2 )
 	}""")
-    for name in ("candy", "snowman", "coal", "carrot", "hat", "scarf", "twig"):
+    for name in ("candy", "snowman", "coal", "carrot", "hat", "scarf", "twig") + tuple(STOCKINGS):
         lit(name, M + "/%s.jpg" % name)
     return "".join(out)
 
@@ -578,6 +588,29 @@ def light_string(width=192.0, swags=3, sag=18.0, bulbs=None):
     return collect(parts)
 
 
+def stocking(felt="stocking_red"):
+    """Christmas stocking hung from a little gold loop at the origin, about 38u long. Like the
+    wreath it hangs flat in the YZ plane facing +X (toe towards +Y), and it is only ~7u deep so
+    it can sit against a bed end, a mantel or a wall."""
+    flat = (0.6, 1.0, 1.0)
+    parts = []
+    leg = [(0, 0, -5), (0, 0, -14), (0, 0, -23), (0, 1.5, -28.5), (0, 5, -31.5), (0, 10, -32.5), (0, 14, -32)]
+    parts.append(([md3.tube(_sh(felt), leg, 5.5, 10, 1 / 14.0)], transform(scale=flat)))
+    parts.append(([md3.sphere(_sh(felt), 5.5, 10, 6)], transform(scale=flat, offset=(0, 14, -32))))
+    # white fur cuff
+    cuff = md3.lathe(_sh("snowman"), [(6.6, -9), (7.0, -4.5), (6.6, 0)], 12, cap_top=True)
+    parts.append(([cuff], transform(scale=(0.62, 1.0, 1.0))))
+    loop = [(0, math.cos(a) * 2.5, 2.0 + math.sin(a) * 2.5) for a in np.linspace(-0.3, math.pi + 0.3, 8)]
+    parts.append(([md3.tube(_sh("orn_gold"), loop, 0.6, 5)], None))
+    # a sprig of holly on the cuff
+    for side in (-1, 1):
+        parts.append(([md3.sphere(_sh("needles"), 1.0, 6, 4)],
+                      transform(scale=(1.0, 3.2, 1.3), roll=side * 20, offset=(4.0, side * 3.4, -4.6))))
+    for x, y, z in ((4.6, -1.3, -4.0), (4.6, 1.3, -4.0), (4.6, 0.0, -2.6)):
+        parts.append(([md3.sphere(_sh("orn_red"), 1.3, 6, 4)], transform(offset=(x, y, z))))
+    return collect(parts)
+
+
 def bauble():
     """Replacement for the carried objective orb: a big glossy ornament."""
     parts = [([md3.sphere(_sh("orn_red"), 10, 16, 12, z0=0)], transform(offset=(0, 0, 10)))]
@@ -606,6 +639,8 @@ def build_models(root):
     md3.write_md3(os.path.join(d, "candycane.md3"), candy_cane())
     md3.write_md3(os.path.join(d, "bauble.md3"), bauble())
     md3.write_md3(os.path.join(d, "wreath.md3"), wreath())
+    md3.write_md3(os.path.join(d, "stocking.md3"), stocking("stocking_red"))
+    md3.write_md3(os.path.join(d, "stocking_green.md3"), stocking("stocking_green"))
     md3.write_md3(os.path.join(d, "lights.md3"), light_string(bulbs=bulbs[M + "/lights.md3"]))
     return bulbs
 
