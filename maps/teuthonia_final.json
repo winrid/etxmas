@@ -1,0 +1,121 @@
+{
+  "source_pk3": "~/Documents/ETLegacy/etmain/teuthonia_final.pk3",
+  "source_map": "teuthonia_final",
+  "target_map": "teuthonia_final_xmas",
+  "output": "~/Documents/ETLegacy/etmain/teuthonia_final_xmas.pk3",
+  "seed": 7,
+  "seed_jitter": 2,
+  "santa": true,
+  "festive_coronas": true,
+  "trunk_lights": {"drape": {"pattern": "leaves_temperate"}},
+  "lightmap_tint": [1.0, 1.0, 1.0],
+  "night": {"darken": 0.85, "tint": [0.88, 0.94, 1.18], "sky": true, "fog": [0.02, 0.03, 0.07, 14000]},
+  "winter_sky": false,
+  "atmosphere": "T=SNOW,B=5 10,C=0.5,G=0.3 2,BV=50 50,GV=200 200,W=1 2,D=2500",
+  "auto_snow": {
+    "min_up": 0.6,
+    "default_snow": 0.55,
+    "textures": {
+      "terrain_example/ter_rockmud": {"mode": "overlay", "snow": 0.65, "crevice_bias": 0.4},
+      "terrain_example/ter_dirtmud": {"mode": "overlay", "snow": 0.65, "crevice_bias": 0.4},
+      "terrain_example/rock_": {"mode": "overlay", "snow": 0.5, "crevice_bias": 0.8},
+      "egypt_floor_sd/sandy_dirt_01": {"mode": "overlay", "snow": 0.6, "crevice_bias": 0.4},
+      "egypt_floor_sd/sandy_dirt_02": {"mode": "overlay", "snow": 0.6, "crevice_bias": 0.4},
+      "egypt_floor_sd/sandygrass_b": {"mode": "overlay", "snow": 0.6},
+      "egypt_floor_sd/block-16sq": {"mode": "overlay", "snow": 0.45, "crevice_bias": 0.9},
+      "goldrush/pavement_quad": {"mode": "overlay", "snow": 0.65, "crevice_bias": 0.8},
+      "egypt_floor_sd/wood_c13": {"mode": "overlay", "snow": 0.4},
+      "chateau/wood_c05": {"mode": "overlay", "snow": 0.4},
+      "chat_wood/chwood_c04": {"mode": "overlay", "snow": 0.4},
+      "tobruk_roof_sd/tobruk_roof2": {"mode": "overlay", "snow": 0.8},
+      "town_roof/roof_c03a": {"mode": "overlay", "snow": 0.8},
+      "props/box_m04a_sd": {"mode": "overlay", "snow": 0.5},
+      "egypt_props_sd/siwa_carpet": {"mode": "skip"},
+      "egypt_props_sd/siwa_canvas": {"mode": "skip"},
+      "chat/carpet_c03": {"mode": "skip"},
+      "liquids_sd/siwa_water": {"mode": "skip"},
+      "props/sign_c18": {"mode": "skip"}
+    }
+  },
+  "arches": {"min_width": 56, "max_width": 480, "min_height": 96, "max_height": 512},
+  "glow": {"radius": 170, "strength": 0.22},
+  "outline_lights": {"regions": [[700, 1000, 2700, 3500]], "min_drop": 150},
+  "giftwrap": [
+    {"paper": "gift_red", "shader": "textures/chateau/door_c01", "models": ["*18"]},
+    {"paper": "gift_green", "shader": "textures/chateau/door_c01", "models": ["*63"]}
+  ],
+  "entity_edits": [
+    {"match": {"classname": "team_CTF_redflag"}, "set": {"message": "Santa's Gold"}},
+    {"match": {"scriptname": "goldbars_toi"}, "set": {"track": "Santa's Gold", "shortname": "Santa's Gold"}},
+    {"match": {"scriptname": "bankdoors_toi"}, "set": {"track": "the gift-wrapped Main Door"}},
+    {"match": {"scriptname": "bankdoor2_toi"}, "set": {"track": "the gift-wrapped Bank backdoor"}}
+  ],
+  "extra_seeds": [
+    [-2300, 3500, -184],
+    [-1860, 3180, -184],
+    [-912, -818, 64],
+    [-1050, 200, 64],
+    [650, -1250, 64],
+    [1280, -880, 64],
+    [2000, 600, 8],
+    [2100, 1300, 0],
+    [1250, 3170, -300],
+    [2250, 2550, -320],
+    [1630, 3560, -320],
+    [-1800, 1980, -150]
+  ],
+  "props": [
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [-2394, 3800, -184], "angle": 270, "scale": 0.7},
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [2330, 2564, -320], "angle": 180, "scale": 0.7},
+    {"model": "models/mapobjects/xmasify/tree_plain.md3", "origin": [-912, -818, 64], "angle": 90, "scale": 0.6},
+
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [1845, 1402, -256], "angle": 200},
+    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [1685, 1402, -256], "angle": 300},
+
+    {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [-1754, 1980, -138], "angle": 180},
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [2135, 3301, -308], "angle": 30},
+    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [1499, 3165, -299], "angle": 120},
+    {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [1120, 3209, -298], "angle": 225},
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [1317, -882, 64], "angle": 0},
+    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [-964, 198, 64], "angle": 90},
+    {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [557, -1274, 64], "angle": 45},
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [853, -1242, 64], "angle": 270},
+    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [-1183, -20, 64], "angle": 180},
+
+    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [-1860, 3180, -184], "angle": 225}
+  ],
+  "auto_props": [
+    {"kind": "tree", "models": ["models/mapobjects/xmasify/tree_plain.md3"],
+     "radius": 100, "height": 260, "scale": 0.6, "spacing": 1400, "count": 5},
+    {"kind": "snowman", "models": ["models/mapobjects/xmasify/snowman.md3"],
+     "radius": 48, "height": 150, "spacing": 1100, "count": 6},
+    {"kind": "presents", "models": ["models/mapobjects/xmasify/presents1.md3",
+                                    "models/mapobjects/xmasify/presents2.md3",
+                                    "models/mapobjects/xmasify/presents3.md3"],
+     "radius": 56, "height": 60, "spacing": 550, "count": 20},
+    {"kind": "candycane", "models": ["models/mapobjects/xmasify/candycane.md3"],
+     "radius": 30, "height": 160, "spacing": 750, "count": 10, "yaw_offset": 90},
+    {"kind": "wreath", "models": ["models/mapobjects/xmasify/wreath.md3"],
+     "radius": 34, "height": 0, "mount_height": 120, "spacing": 420, "count": 34, "yaw_jitter": 0},
+    {"kind": "lights", "models": ["models/mapobjects/xmasify/lights.md3"],
+     "radius": 100, "height": 0, "mount_height": 190, "mount_half_height": 20, "spacing": 380, "count": 40,
+     "yaw_jitter": 0}
+  ],
+  "arena": {
+    "longname": "^7Teuthonia ^1X^2m^1a^2s",
+    "briefing": "Snow has fallen on the desert town of Teuthonia.*The Axis have locked Santa's gold in the local bank and gift-wrapped its doors. The Allies must steal the Jagdpanther, blast the wrapping off the bank, grab Santa's gold and escape with it in the Truck.**Original Teuthonia - Christmas edition.",
+    "lmsbriefing": "Snow lies on the palms and rooftops of Teuthonia. Rumour says Santa's gold is hidden in the local bank.",
+    "axiswintext": "Santa's gold stays in the Teuthonia bank - the Allies get coal this year!**^1Merry ^2Christmas!",
+    "alliedwintext": "The Allies have escaped with Santa's gold - Christmas is saved!**^1Merry ^2Christmas!"
+  },
+  "script_replace": {
+    "accum 4 set 0 // have the Allies stolen the tank?": "accum 4 set 0 // have the Allies stolen the tank?\n\t\twm_announce \"^1Merry ^2Christmas ^7from Teuthonia! Santa's gold is in the bank vault.\"",
+    "wm_announce \"The Allied team made it out of the town\"": "wm_announce \"^1Ho ho ho! ^7The Allies made it out of town with Santa's gold!\"",
+    "wm_announce \"Uhh, Allied infiltrators have stolen the Tank!\"": "wm_announce \"Uhh, Allied infiltrators have stolen the Tank - Santa's sleigh is rolling!\"",
+    "wm_announce \"Allied team has destroyed the Bank Doors!\"": "wm_announce \"Allied team has unwrapped the Bank Doors!\"",
+    "wm_announce \"Uhh, the Allies are escaping with the Gold!\"": "wm_announce \"Uhh, the Allies are escaping with Santa's Gold!\"",
+    "wm_announce \"Allied team has secured the first Gold Crate!\"": "wm_announce \"Allied team has loaded the first crate of Santa's Gold!\"",
+    "wm_announce \"Allied team has secured the second Gold Crate!\"": "wm_announce \"Allied team has loaded the second crate of Santa's Gold!\"",
+    "wm_announce \"The Truck has been repaired!\"": "wm_announce \"The Truck has been repaired - the sleigh is ready!\""
+  }
+}

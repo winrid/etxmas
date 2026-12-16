@@ -1,0 +1,92 @@
+{
+  "source_pk3": "~/Documents/ETLegacy/etmain/dlcache/erdenberg_ga_v5.1.pk3",
+  "source_map": "erdenberg_ga",
+  "target_map": "erdenberg_ga_xmas",
+  "trunk_lights": {"pattern": "trunk_temperate", "wrap": false, "drape": {"pattern": "leaves_temperate"}},
+  "output": "~/Documents/ETLegacy/etmain/erdenberg_ga_xmas.pk3",
+  "seed": 5,
+  "seed_jitter": 2,
+  "santa": true,
+  "lightmap_tint": [0.92, 0.97, 1.08],
+  "fog": [0.80, 0.84, 0.91, 16000],
+  "winter_sky": true,
+  "atmosphere": "T=SNOW,B=5 10,C=0.5,G=0.3 2,BV=50 50,GV=200 200,W=1 2,D=3000",
+  "auto_snow": {
+    "min_up": 0.6,
+    "default_snow": 0.55,
+    "textures": {
+      "erd_roof/": {"mode": "overlay", "snow": 0.85, "crevice_bias": 0.3},
+      "cave_dark": {"mode": "overlay", "snow": 0.7, "crevice_bias": 0.8},
+      "ter_dirt_path": {"mode": "overlay", "snow": 0.45, "crevice_bias": 0.7},
+      "ter_grass_road": {"mode": "overlay", "snow": 0.5, "crevice_bias": 0.7},
+      "floor_cobblestone": {"mode": "overlay", "snow": 0.5, "crevice_bias": 0.9},
+      "debri_m05_wet": {"mode": "overlay", "snow": 0.4},
+      "erd_metal/": {"mode": "overlay", "snow": 0.4},
+      "erd_crates/": {"mode": "overlay", "snow": 0.65},
+      "coroner_models/": {"mode": "overlay", "snow": 0.5},
+      "erd_props/rope": {"mode": "skip"},
+      "erd_doors/": {"mode": "skip"},
+      "rayban/": {"mode": "skip"}
+    }
+  },
+  "arches": {"min_width": 56, "max_width": 480, "min_height": 96, "max_height": 512},
+  "glow": {"radius": 170, "strength": 0.24},
+  "giftwrap": {
+    "shader": "textures/erd_doors/door_heavy_01_2x",
+    "paper": "gift_red",
+    "models": ["*39"]
+  },
+  "extra_seeds": [
+    [900, -50, -200],
+    [1500, -900, -320],
+    [2300, -1250, -352],
+    [2900, -1600, -280],
+    [3176, -600, -440],
+    [5070, 450, -488],
+    [6100, -500, -483],
+    [7100, -700, -416],
+    [7300, -1400, -416]
+  ],
+  "props": [
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [1230, 1575, -192], "angle": 225, "scale": 0.85},
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [396, -740, 305], "angle": 0, "scale": 0.9},
+    {"model": "models/mapobjects/xmasify/tree_plain.md3", "origin": [492, -1380, 312], "angle": 30, "scale": 0.85},
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [5070, 575, -488], "angle": -45, "scale": 0.9},
+    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [7628, -896, -416], "angle": 180},
+    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [6900, -1780, -424], "angle": 45},
+    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [5964, -1216, -488], "angle": 135},
+    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [5096, -2244, -496], "angle": 20}
+  ],
+  "auto_props": [
+    {"kind": "tree", "models": ["models/mapobjects/xmasify/tree_plain.md3"],
+     "radius": 110, "height": 280, "scale": 0.65, "spacing": 1400, "count": 6},
+    {"kind": "snowman", "models": ["models/mapobjects/xmasify/snowman.md3"],
+     "radius": 48, "height": 150, "spacing": 1100, "count": 6},
+    {"kind": "presents", "models": ["models/mapobjects/xmasify/presents1.md3",
+                                    "models/mapobjects/xmasify/presents2.md3",
+                                    "models/mapobjects/xmasify/presents3.md3"],
+     "radius": 56, "height": 60, "spacing": 600, "count": 26},
+    {"kind": "candycane", "models": ["models/mapobjects/xmasify/candycane.md3"],
+     "radius": 30, "height": 160, "spacing": 800, "count": 10, "yaw_offset": 90},
+    {"kind": "wreath", "models": ["models/mapobjects/xmasify/wreath.md3"],
+     "radius": 34, "height": 0, "mount_height": 110, "spacing": 450, "count": 34, "yaw_jitter": 0},
+    {"kind": "lights", "models": ["models/mapobjects/xmasify/lights.md3"],
+     "radius": 100, "height": 0, "mount_height": 180, "mount_half_height": 20, "spacing": 450, "count": 34,
+     "yaw_jitter": 0}
+  ],
+  "arena": {
+    "longname": "^8Erdenberg ^7GA ^1X^2m^1a^2s",
+    "briefing": "Christmas Eve in the snowed-in mountain town of Erdenberg. The Axis Flak88s are shooting Santa's supply sleigh out of the sky.*Allies must take the forward bunker, unwrap the Main Gate and silence both Flak88 cannons so the Christmas airdrop can get through.**Original map by Pimm - Christmas edition.",
+    "axiswintext": "The flak kept firing - no presents for the Allies this year!**^1Merry ^2Christmas!",
+    "alliedwintext": "Both Flak88s are silent - Santa's airdrop is on its way!**^1Merry ^2Christmas!"
+  },
+  "script_replace": {
+    "\"^aEnjoy the Game and have fun!\"": "\"^1Merry ^2Christmas ^7from snowy ^8Erdenberg^7!\"",
+    "\"^5+4 mins ^oTime Bonus ^7when ^dAllies ^7destroy the ^aMain Gate\"": "\"^5+4 mins ^oTime Bonus ^7when ^dAllies ^7unwrap the ^aMain Gate\"",
+    "\"^2+4 mins ^oTime Bonus!\"": "\"^2+4 mins ^oTime Bonus ^7- an early Christmas present!\"",
+    "\"Main Gate has been destroyed!\"": "\"The Main Gate has been unwrapped!\"",
+    "\"The East Flak88 has been destroyed!\"": "\"The East Flak88 has been destroyed - one less gun aimed at Santa!\"",
+    "\"The West Flak88 has been destroyed!\"": "\"The West Flak88 has been destroyed - one less gun aimed at Santa!\"",
+    "\"Both Flak88 guns have been destroyed!\"": "\"Both Flak88 guns are silent - here comes the Christmas airdrop!\""
+  }
+}

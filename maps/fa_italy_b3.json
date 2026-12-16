@@ -1,0 +1,119 @@
+{
+  "source_pk3": "~/Documents/ETLegacy/etmain/dlcache/fa_italy_b3.pk3",
+  "source_map": "fa_italy_b3",
+  "target_map": "fa_italy_b3_xmas",
+  "output": "~/Documents/ETLegacy/etmain/fa_italy_b3_xmas.pk3",
+  "seed": 12,
+  "seed_jitter": 2,
+  "santa": true,
+  "lightmap_tint": [1.0, 1.0, 1.0],
+  "night": {"darken": 0.45, "tint": [0.82, 0.9, 1.25], "sky": true, "fog": [0.05, 0.06, 0.12, 14000]},
+  "winter_sky": false,
+  "atmosphere": "T=SNOW,B=5 10,C=0.5,G=0.3 2,BV=50 50,GV=200 200,W=1 2,D=2500",
+  "festive_coronas": true,
+  "trunk_lights": {"drape": {"pattern": "leaves_temperate"}},
+  "outline_lights": {"regions": [[-2200, -3000, 1800, 3700]], "min_drop": 150, "hook_every": 96, "sag": 12},
+  "auto_snow": {
+    "min_up": 0.6,
+    "default_snow": 0.5,
+    "textures": {
+      "italy/tileroof01": {"mode": "overlay", "snow": 0.85, "crevice_bias": 0.5},
+      "italy/cobble": {"mode": "overlay", "snow": 0.55, "crevice_bias": 0.8},
+      "italy/groundb": {"mode": "overlay", "snow": 0.65, "crevice_bias": 0.5},
+      "italy/pcurb": {"mode": "overlay", "snow": 0.5, "crevice_bias": 0.8},
+      "italy/pcon2": {"mode": "overlay", "snow": 0.5, "crevice_bias": 0.8},
+      "italy/pipe_wall1_2": {"mode": "overlay", "snow": 0.6},
+      "italy/it_logstop": {"mode": "overlay", "snow": 0.6},
+      "italy/pwood1": {"mode": "overlay", "snow": 0.5},
+      "italy/picrate": {"mode": "overlay", "snow": 0.6},
+      "italy/awning": {"mode": "overlay", "snow": 0.6},
+      "metal_misc/ametal_m02": {"mode": "overlay", "snow": 0.45, "crevice_bias": 0.8},
+      "italy/carpet": {"mode": "skip"},
+      "italy/tilefloor": {"mode": "skip"},
+      "italy/floor05": {"mode": "skip"},
+      "italy/cellarfloor": {"mode": "skip"},
+      "italy/wolken": {"mode": "skip"},
+      "translucent": {"mode": "skip"},
+      "dt_jeep": {"mode": "skip"}
+    }
+  },
+  "arches": {"min_width": 56, "max_width": 420, "min_height": 96, "max_height": 448},
+  "glow": {"radius": 180, "strength": 0.26},
+  "giftwrap": [
+    {"paper": "gift_red", "shader": "textures/metal_misc/ametal_m02", "models": ["*14"]},
+    {"paper": "gift_gold", "models": ["*43"]},
+    {"paper": "gift_green", "models": ["*49"]}
+  ],
+  "entity_edits": [
+    {"match": {"classname": "team_CTF_redflag"}, "set": {"message": "Santa's Gold"}},
+    {"match": {"targetname": "goldTOI"}, "set": {"track": "Santa's Gold!", "shortname": "Santa's Gold"}},
+    {"match": {"scriptname": "jeep_TOI"}, "set": {"track": "Santa's Jeep", "shortname": "Santa's Jeep"}},
+    {"match": {"targetname": "towerwallTOI"}, "set": {"track": "the gift-wrapped Tower Wall"}}
+  ],
+  "extra_seeds": [
+    [-456, -2864, -168],
+    [16, -2004, -168],
+    [1392, -1374, -168],
+    [1080, -205, -210],
+    [699, -862, -210],
+    [-1880, 1650, 0],
+    [-936, 1339, 11],
+    [-1070, 2545, 0],
+    [-566, 2616, 0],
+    [548, 3364, 331]
+  ],
+  "props": [
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [1080, -205, -210], "angle": 225, "scale": 0.7},
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [1150, -130, -199], "angle": 200},
+
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [-456, -2864, -168], "angle": 45, "scale": 0.55},
+    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [-400, -2950, -168], "angle": 60},
+    {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [-456, -2950, -168], "angle": 120},
+
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [-1880, 1650, 0], "angle": 315, "scale": 0.6},
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [-1830, 1690, 0], "angle": 30},
+    {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [-1790, 1700, 0], "angle": 250},
+
+    {"model": "models/mapobjects/xmasify/tree_plain.md3", "origin": [-1070, 2545, 0], "angle": 315, "scale": 0.65},
+    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [-1070, 2460, 0], "angle": 90},
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [-990, 2545, 0], "angle": 180},
+
+    {"model": "models/mapobjects/xmasify/tree_plain.md3", "origin": [548, 3364, 331], "angle": 225, "scale": 0.6},
+    {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [470, 3364, 331], "angle": 10},
+
+    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [1395, -1370, -168], "angle": 135},
+    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [20, -2000, -168], "angle": 45}
+  ],
+  "auto_props": [
+    {"kind": "snowman", "models": ["models/mapobjects/xmasify/snowman.md3"],
+     "radius": 48, "height": 150, "spacing": 1100, "count": 5},
+    {"kind": "presents", "models": ["models/mapobjects/xmasify/presents1.md3",
+                                    "models/mapobjects/xmasify/presents2.md3",
+                                    "models/mapobjects/xmasify/presents3.md3"],
+     "radius": 56, "height": 60, "spacing": 550, "count": 18},
+    {"kind": "candycane", "models": ["models/mapobjects/xmasify/candycane.md3"],
+     "radius": 30, "height": 160, "spacing": 800, "count": 8, "yaw_offset": 90},
+    {"kind": "wreath", "models": ["models/mapobjects/xmasify/wreath.md3"],
+     "radius": 34, "height": 0, "mount_height": 120, "spacing": 380, "count": 40, "yaw_jitter": 0},
+    {"kind": "lights", "models": ["models/mapobjects/xmasify/lights.md3"],
+     "radius": 100, "height": 0, "mount_height": 190, "mount_half_height": 20, "spacing": 380, "count": 40,
+     "yaw_jitter": 0}
+  ],
+  "arena": {
+    "longname": "^w=^qF^w|^qA^w= ^fItaly ^1X^2m^1a^2s",
+    "briefing": "^4Allies^0: It is Christmas Eve in the snowed-in Italian town. Drive Santa's Jeep through the lantern-lit streets and get Santa's gold out of the hands of the Axis.**^1Axis^0: Keep Santa's gold under your tree. Damage their Jeep, and don't let them unwrap our barriers!**^pRemake by *^w=^qF^w|^qA^w=^fSmiley. ^0and ^==^2F^0|^2A^==^xC^2!^0t^o0 - Christmas edition.***^pVisit Our Forums At www.fearless-assassins.com",
+    "axiswintext": "The Axis kept Santa's gold under their tree - the Allies get coal this year!**^1Buon ^2Natale!",
+    "alliedwintext": "The Allies have stolen Santa's gold - Christmas is saved!**^1Buon ^2Natale!"
+  },
+  "script_replace": {
+    "wm_set_round_timelimit 30": "wm_set_round_timelimit 30\nwm_announce \"^1Buon ^2Natale ^7from Italy! ^3Santa's gold is in the tower.\"",
+    "Allies escaped succesfully!": "^1Ho ho ho! ^7Allies escaped with Santa's gold!",
+    "Allies have captured the Market Place!": "Allies have captured the Christmas Market!",
+    "Axis have captured the Market Place!": "Axis have captured the Christmas Market!",
+    "Allies have made a hole in the Tower Wall!": "Allies have unwrapped the Tower Wall!",
+    "Allies have stolen the first goldcrate!": "Allies have stolen the first crate of Santa's gold!",
+    "Allies have stolen the second goldcrate!": "Allies have stolen the second crate of Santa's gold!",
+    "Jeep repaired!": "Santa's Jeep repaired - the sleigh is rolling!",
+    "Market Gate destroyed!": "The gift-wrapped Market Gate has been unwrapped!"
+  }
+}

@@ -1,0 +1,10 @@
+[
+  {"name": "overview", "pos": [13000, 0, 0], "yaw": 180},
+  {"name": "outside_gate", "pos": [8600, 240, -3300], "yaw": 180},
+  {"name": "level1", "pos": [6400, -384, -3100], "yaw": 200},
+  {"name": "level2", "pos": [3520, -3264, -1300], "yaw": 90},
+  {"name": "level3", "pos": [-1984, 3520, -520], "yaw": 0},
+  {"name": "level5", "pos": [-384, 1984, 2620], "yaw": 180},
+  {"name": "whitetower", "pos": [3648, 0, 5120], "yaw": 180},
+  {"name": "palantir", "pos": [-7200, -232, 4400], "yaw": 180}
+]

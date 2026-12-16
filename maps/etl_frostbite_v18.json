@@ -1,0 +1,101 @@
+{
+  "source_pk3": "~/Documents/ETLegacy/etmain/dlcache/etl_frostbite_v18.pk3",
+  "source_map": "etl_frostbite",
+  "target_map": "etl_frostbite_xmas",
+  "trunk_lights": {"pattern": "etl_plants/wintertrunk01", "wrap": false, "drape": {"pattern": "etl_plants/winterbranch01|leaves_snow"}},
+  "output": "~/Documents/ETLegacy/etmain/etl_frostbite_xmas.pk3",
+  "seed": 11,
+  "seed_jitter": 2,
+  "santa": true,
+  "atmosphere": "T=SNOW,B=5 10,C=0.5,G=0.3 2,BV=50 50,GV=200 200,W=1 2,D=3000",
+  "arches": {"min_width": 56, "max_width": 400, "min_height": 96, "max_height": 400},
+  "glow": {"radius": 170, "strength": 0.22},
+  "giftwrap": {
+    "shader": "textures/assault/adoor_m01",
+    "paper": "gift_red",
+    "models": ["*5", "*20"]
+  },
+  "replace_models": {
+    "team_CTF_redflag": "models/mapobjects/xmasify/bauble.md3"
+  },
+  "floor_shaders": [
+    "textures/etl_frostbite_xmas/_snow",
+    "textures/etl_frostbite_xmas/_snow_tiles",
+    "textures/miltary_wall/concrete_c07bcmp",
+    "textures/snow/concrete_c07bcmp_snow"
+  ],
+  "extra_seeds": [
+    [-4400, 600, -160],
+    [-3400, -300, -150],
+    [-2500, -250, -90],
+    [-4150, 1200, -150],
+    [-3300, 1900, -140],
+    [-2400, 1850, -120],
+    [-4250, 2050, -170]
+  ],
+  "props": [
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [-4550, 520, -197], "angle": 315, "scale": 1.0},
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [-3400, -500, -155], "angle": 90, "scale": 1.1},
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [-4345, 2315, -208], "angle": 300, "scale": 0.75},
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [1120, 400, 352], "angle": 225, "scale": 0.5, "drop": false},
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [70, 1730, 256], "angle": 225, "scale": 0.35, "drop": false},
+
+    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [-4550, 1200, -119], "angle": 0},
+    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [-2300, -450, -59], "angle": 90},
+    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [-3250, 2100, -162], "angle": 270},
+
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [-2380, -470, -44], "angle": 20},
+    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [-2200, 2100, -132], "angle": 60},
+    {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [-360, 1830, 256], "angle": 0, "drop": false},
+
+    {"model": "models/mapobjects/xmasify/lights.md3", "origin": [771, 160, 542], "angle": 0, "drop": false},
+    {"model": "models/mapobjects/xmasify/lights.md3", "origin": [-160, 1885, 376], "angle": 270, "drop": false},
+    {"model": "models/mapobjects/xmasify/lights.md3", "origin": [-1470, 195, 428], "angle": 90, "drop": false},
+    {"model": "models/mapobjects/xmasify/lights.md3", "origin": [-800, 995, 250], "angle": 90, "drop": false},
+    {"model": "models/mapobjects/xmasify/lights.md3", "origin": [-451, 1580, 250], "angle": 180, "drop": false},
+
+    {"model": "models/mapobjects/xmasify/wreath.md3", "origin": [-290, 1091, 351], "angle": 90, "drop": false},
+    {"model": "models/mapobjects/xmasify/wreath.md3", "origin": [-30, 1091, 351], "angle": 90, "drop": false},
+    {"model": "models/mapobjects/xmasify/wreath.md3", "origin": [-290, 1885, 351], "angle": 270, "drop": false},
+    {"model": "models/mapobjects/xmasify/wreath.md3", "origin": [-1251, 350, 418], "angle": 180, "drop": false},
+    {"model": "models/mapobjects/xmasify/wreath.md3", "origin": [-1251, 260, 418], "angle": 180, "drop": false},
+    {"model": "models/mapobjects/xmasify/wreath.md3", "origin": [-650, 995, 160], "angle": 90, "drop": false}
+  ],
+  "auto_props": [
+    {"kind": "tree", "models": ["models/mapobjects/xmasify/tree_plain.md3"],
+     "radius": 110, "height": 280, "scale": 0.6, "spacing": 1400, "count": 4},
+    {"kind": "snowman", "models": ["models/mapobjects/xmasify/snowman.md3"],
+     "radius": 48, "height": 150, "spacing": 1200, "count": 4},
+    {"kind": "presents", "models": ["models/mapobjects/xmasify/presents1.md3",
+                                    "models/mapobjects/xmasify/presents2.md3",
+                                    "models/mapobjects/xmasify/presents3.md3"],
+     "radius": 56, "height": 60, "spacing": 600, "count": 18},
+    {"kind": "candycane", "models": ["models/mapobjects/xmasify/candycane.md3"],
+     "radius": 30, "height": 160, "spacing": 800, "count": 10, "yaw_offset": 90},
+    {"kind": "wreath", "models": ["models/mapobjects/xmasify/wreath.md3"],
+     "radius": 34, "height": 0, "mount_height": 120, "spacing": 450, "count": 26, "yaw_jitter": 0},
+    {"kind": "lights", "models": ["models/mapobjects/xmasify/lights.md3"],
+     "radius": 100, "height": 0, "mount_height": 190, "mount_half_height": 20, "spacing": 450, "count": 26,
+     "yaw_jitter": 0}
+  ],
+  "arena": {
+    "longname": "^1ETL ^7Frostbite ^1X^2m^1a^2s",
+    "lmsbriefing": "Christmas Eve at a remote Axis depot. The stockings are hung, the tree is lit, and nobody is getting home for the holidays. Last one standing gets the presents.",
+    "briefing": "Christmas Eve at a remote Axis supply depot. The holiday convoy is loaded and leaves at dawn - with every present in the region on board.*The Allies must unwrap the depot doors, steal the Supply Documents (the convoy's delivery list, locked in a glass ornament) and radio them from the transmitter in the radio bunker so the convoy can be intercepted before Christmas morning.**Map by Moonkey*Overhaul by kemon*Christmas edition.",
+    "axiswintext": "The depot held and the Christmas convoy rolled out on time - every present delivered to the Axis lines!**^1Merry ^2Christmas!",
+    "alliedwintext": "The delivery list reached Allied Command and the convoy was intercepted - Christmas is saved!**^1Merry ^2Christmas!"
+  },
+  "script_replace": {
+    "\"The Allies have transmitted the Supply Documents!\"": "\"^1Ho ho ho! ^7The Allies have transmitted the Supply Documents - the Christmas convoy is ours!\"",
+    "\"The Main Door has been breached!\"": "\"The Main Door has been unwrapped!\"",
+    "\"The Service Door has been breached!\"": "\"The Service Door has been unwrapped!\"",
+    "\"Storage Wall destroyed!\"": "\"Storage Wall destroyed - someone is on the naughty list!\"",
+    "\"Documents dropped!\"": "\"Documents dropped in the snow!\"",
+    "\"^5Allied Command Post constructed. Charge speed increased!\"": "\"^5Allied Command Post constructed. Charge speed increased - the elves are working overtime!\"",
+    "\"^1Axis team has destroyed the Allied Command Post!\"": "\"^1Axis team has destroyed the Allied Command Post - no presents for the Allies!\"",
+    "\"^1Axis Command Post constructed. Charge speed increased!\"": "\"^1Axis Command Post constructed. Charge speed increased - the elves are working overtime!\"",
+    "\"^5Allied team has destroyed the Axis Command Post!\"": "\"^5Allied team has destroyed the Axis Command Post - coal in the Axis stockings!\"",
+    "\"Axis team has constructed the Platform MG Nest!\"": "\"Axis team has constructed the Platform MG Nest - the nutcracker is on guard!\"",
+    "\"Allied team has destroyed the Platform MG Nest!\"": "\"Allied team has destroyed the Platform MG Nest - the nutcracker is cracked!\""
+  }
+}

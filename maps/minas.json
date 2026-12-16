@@ -1,0 +1,193 @@
+{
+  "source_pk3": "~/Documents/ETLegacy/etmain/dlcache/mml_minastirith_fp3.pk3",
+  "source_map": "mml_minastirith_fp3",
+  "target_map": "mml_minastirith_xmas",
+  "output": "~/Documents/ETLegacy/etmain/mml_minastirith_xmas.pk3",
+  "seed": 7,
+  "seed_jitter": 2,
+  "levelshot": "../levelshots/mml_minastirith_xmas.jpg",
+  "lightmap_tint": [
+    0.97,
+    0.99,
+    1.04
+  ],
+  "sky_tint": [
+    0.88,
+    0.94,
+    1.08
+  ],
+  "fog": [
+    0.8,
+    0.84,
+    0.9,
+    24000
+  ],
+  "atmosphere": "T=SNOW,B=5 10,C=0.5,G=0.3 2,BV=50 50,GV=200 200,W=1 2,D=4000",
+  "santa": true,
+  "extra_seeds":[[7700, -112, -3500], [9000, 0, -3500]],
+  "arches": {
+    "min_width": 56,
+    "max_width": 480,
+    "min_height": 96,
+    "max_height": 640
+  },
+  "ring_wall_lights": {"ring_tol": 260, "z_tol": 250, "spacing": 16, "sag": 14},
+  "tower_lines": {
+    "center": [0, 0],
+    "rings": [7700, 6600, 5580, 4540, 3530, 2490, 1550],
+    "ring_tol": 260,
+    "sag": 0.08,
+    "clearance": 180
+  },
+  "glow": {
+    "radius": 170,
+    "strength": 0.22
+  },
+  "textures": {
+    "grass": {
+      "generate": "snow",
+      "steps": "snow"
+    },
+    "ground3": {
+      "snow": 0.45,
+      "crevice_bias": 0.9,
+      "steps": "snow"
+    },
+    "roof01": {
+      "snow": 0.8,
+      "crevice_bias": 0.3,
+      "steps": "snow"
+    },
+    "terrain2": {
+      "stock": "textures/snow_sd/mxrock4b_snow.tga",
+      "steps": "snow"
+    },
+    "darkwall": {
+      "dust": 0.1
+    },
+    "testgrey": {
+      "dust": 0.06
+    }
+  },
+  "giftwrap": {
+    "shader": "textures/castle_wood/cwood_c10",
+    "paper": "gift_red",
+    "models": [
+      "*6",
+      "*8",
+      "*10",
+      "*12",
+      "*14",
+      "*16",
+      "*19",
+      "*22"
+    ]
+  },
+  "replace_models": {
+    "team_CTF_blueflag": "models/mapobjects/xmasify/bauble.md3"
+  },
+  "floor_shaders": [
+    "textures/mml_minastirith_xmas/ground3",
+    "textures/mml_minastirith_xmas/grass"
+  ],
+  "props": [
+    {
+      "model": "models/mapobjects/xmasify/tree.md3",
+      "origin": [
+        9400,
+        700,
+        -3300
+      ],
+      "angle": 180,
+      "scale": 1.3
+    },
+    {
+      "model": "models/mapobjects/xmasify/tree.md3",
+      "origin": [300, -330, 4864],
+      "angle": 90,
+      "scale": 1.4
+    }
+  ],
+  "auto_props": [
+    {
+      "kind": "tree",
+      "models": [
+        "models/mapobjects/xmasify/tree_plain.md3"
+      ],
+      "radius": 110,
+      "height": 280,
+      "scale": 0.65,
+      "spacing": 1800,
+      "count": 10
+    },
+    {
+      "kind": "snowman",
+      "models": [
+        "models/mapobjects/xmasify/snowman.md3"
+      ],
+      "radius": 48,
+      "height": 150,
+      "spacing": 1600,
+      "count": 8
+    },
+    {
+      "kind": "presents",
+      "models": [
+        "models/mapobjects/xmasify/presents1.md3",
+        "models/mapobjects/xmasify/presents2.md3",
+        "models/mapobjects/xmasify/presents3.md3"
+      ],
+      "radius": 56,
+      "height": 60,
+      "spacing": 700,
+      "count": 30
+    },
+    {
+      "kind": "candycane",
+      "models": [
+        "models/mapobjects/xmasify/candycane.md3"
+      ],
+      "radius": 30,
+      "height": 160,
+      "spacing": 900,
+      "count": 14,
+      "yaw_offset": 90
+    },
+    {
+      "kind": "wreath",
+      "models": [
+        "models/mapobjects/xmasify/wreath.md3"
+      ],
+      "radius": 34,
+      "height": 0,
+      "mount_height": 120,
+      "spacing": 500,
+      "count": 40,
+      "yaw_jitter": 0
+    },
+    {
+      "kind": "lights",
+      "models": [
+        "models/mapobjects/xmasify/lights.md3"
+      ],
+      "radius": 100,
+      "height": 0,
+      "mount_height": 190,
+      "mount_half_height": 20,
+      "spacing": 450,
+      "count": 45,
+      "yaw_jitter": 0
+    }
+  ],
+  "arena": {
+    "longname": "^1MML^7 Minas Tirith ^1X^2m^1a^2s",
+    "briefing": "Winter has come to the White City.*Axis must fight up all seven snowy levels, unwrap the gates and steal the Palantir ornament from the Tombs.**Original map by zero^4.^7Gerbil - Christmas edition.",
+    "axiswintext": "Axis unwrapped every gate and stole the Palantir ornament!**^1Merry ^2Christmas!",
+    "alliedwintext": "The White City held - Christmas is saved!**^1Merry ^2Christmas!"
+  },
+  "script_replace": {
+    "Map info: MML_Minastirith_fp3": "Map info: MML_Minastirith Xmas edition",
+    "wm_announce \"This is a FIRST PLAYABLE version.\"": "wm_announce \"^1Merry ^2Christmas ^7from Minas Tirith!\"",
+    "wm_announce \"Graphics and layout are no indication of final quality.\"": "wm_announce \"Unwrap the gates and grab the Palantir ornament!\""
+  }
+}

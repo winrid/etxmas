@@ -1,0 +1,105 @@
+{
+  "source_pk3": "~/Documents/ETLegacy/etmain/dlcache/etl_sp_delivery_v5.pk3",
+  "source_map": "etl_sp_delivery",
+  "target_map": "etl_sp_delivery_xmas",
+  "trunk_lights": {"pattern": "trunk_temperate", "wrap": false, "drape": {"pattern": "leaves_temperate"}},
+  "output": "~/Documents/ETLegacy/etmain/etl_sp_delivery_xmas.pk3",
+  "seed": 5,
+  "seed_jitter": 2,
+  "santa": true,
+  "lightmap_tint": [0.93, 0.97, 1.07],
+  "fog": [0.78, 0.82, 0.90, 14000],
+  "winter_sky": true,
+  "atmosphere": "T=SNOW,B=5 10,C=0.5,G=0.3 2,BV=50 50,GV=200 200,W=1 2,D=3000",
+  "auto_snow": {
+    "min_up": 0.65,
+    "default_snow": 0.55,
+    "textures": {
+      "pebble_01": {"mode": "full"},
+      "wall04_mid_c": {"mode": "full"},
+      "wall03_mid_c": {"mode": "full"},
+      "concrete_c07bcmp": {"mode": "overlay", "snow": 0.7},
+      "carpet": {"mode": "skip"},
+      "bedlinen": {"mode": "skip"},
+      "marblefloor": {"mode": "skip"},
+      "metal_trim1": {"mode": "skip"},
+      "diamond_c_01_512": {"mode": "skip"},
+      "kilroy": {"mode": "skip"}
+    }
+  },
+  "arches": {"min_width": 56, "max_width": 480, "min_height": 96, "max_height": 512},
+  "glow": {"radius": 170, "strength": 0.22},
+  "giftwrap": {
+    "shader": "textures/xlab_wall/xmetal_m03l",
+    "paper": "gift_red",
+    "models": ["*51", "*52"]
+  },
+  "replace_models": {
+    "team_CTF_redflag": "models/mapobjects/xmasify/presents2.md3"
+  },
+  "extra_seeds": [
+    [1456, 3900, -190],
+    [1900, 3900, -190],
+    [-240, -1300, -140],
+    [-1350, -2000, -130],
+    [900, -2000, -130],
+    [-300, -700, -180],
+    [1500, 2400, 130],
+    [-900, 1300, 100]
+  ],
+  "props": [
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [-420, -2730, 640], "angle": 90, "scale": 1.3},
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [1146, 5332, -200], "angle": 270, "scale": 1.2},
+    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [1018, 5076, -200], "angle": 300},
+    {"model": "models/mapobjects/xmasify/tree_plain.md3", "origin": [-1518, -2408, -100], "angle": 45, "scale": 0.9},
+    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [1020, -2408, -100], "angle": 135},
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [1012, 4114, -170], "angle": 20},
+    {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [2068, 4114, -170], "angle": 160},
+    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [1716, 3698, -170], "angle": 70},
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [-440, 380, 30], "angle": 10},
+    {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [40, 348, 30], "angle": 200},
+    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [-480, -2970, -80], "angle": 45},
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [-4, -2954, -80], "angle": 135},
+    {"model": "models/mapobjects/xmasify/tree_plain.md3", "origin": [2596, 1492, 90], "angle": 90, "scale": 0.34},
+    {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [2564, 2004, 90], "angle": 300}
+  ],
+  "auto_props": [
+    {"kind": "tree", "models": ["models/mapobjects/xmasify/tree_plain.md3"],
+     "radius": 100, "height": 250, "scale": 0.6, "spacing": 1400, "count": 6},
+    {"kind": "snowman", "models": ["models/mapobjects/xmasify/snowman.md3"],
+     "radius": 48, "height": 150, "spacing": 1400, "count": 5},
+    {"kind": "presents", "models": ["models/mapobjects/xmasify/presents1.md3",
+                                    "models/mapobjects/xmasify/presents2.md3",
+                                    "models/mapobjects/xmasify/presents3.md3"],
+     "radius": 56, "height": 60, "spacing": 600, "count": 24},
+    {"kind": "candycane", "models": ["models/mapobjects/xmasify/candycane.md3"],
+     "radius": 30, "height": 160, "spacing": 800, "count": 10, "yaw_offset": 90},
+    {"kind": "wreath", "models": ["models/mapobjects/xmasify/wreath.md3"],
+     "radius": 34, "height": 0, "mount_height": 120, "spacing": 450, "count": 30, "yaw_jitter": 0},
+    {"kind": "lights", "models": ["models/mapobjects/xmasify/lights.md3"],
+     "radius": 100, "height": 0, "mount_height": 150, "mount_half_height": 20, "spacing": 450, "count": 35,
+     "yaw_jitter": 0}
+  ],
+  "arena": {
+    "longname": "^1ETL ^7Special Delivery ^1X^2m^1a^2s",
+    "briefing": "Christmas Eve, and the Axis have hoarded Santa's presents in a fortified storehouse.*Allies must blow the East and West Walls, take the Forward Bunker, rig the Loading Door Controls, unwrap the Gift Vault and carry both sacks of presents to the waiting getaway trucks - a truly Special Delivery.**Version 5**Original map by*Apple, GW, jump3r, eiM & Snake*Overhaul by Aciz*Christmas edition via xmasify.",
+    "axiswintext": "The Axis kept every present under their own tree!**^1Merry ^2Christmas!",
+    "alliedwintext": "Special Delivery complete - the presents are on their way!**^1Merry ^2Christmas!"
+  },
+  "script_replace": {
+    "models/etl_sp_delivery/": "models/etl_sp_delivery_xmas/",
+    "wm_announce \"Allies have escaped with the Gold!\"": "wm_announce \"^1Special ^2Delivery! ^7The Allies escaped with the presents!\"",
+    "wm_announce \"Allies have damaged the East Wall!\"": "wm_announce \"Allies have blasted the snowy East Wall!\"",
+    "wm_announce \"Allies have damaged the West Wall!\"": "wm_announce \"Allies have blasted the snowy West Wall!\"",
+    "wm_announce \"Axis reclaim the Forward Bunker!\"": "wm_announce \"Axis reclaim the Forward Bunker - back on the naughty list, Allies!\"",
+    "wm_announce \"Allies capture the Forward Bunker!\"": "wm_announce \"Allies capture the Forward Bunker - hot cocoa for everyone!\"",
+    "wm_announce \"The Door Controls have been constructed!\"": "wm_announce \"The Door Controls have been constructed - the elves approve!\"",
+    "wm_announce \"The Vault is now open!\"": "wm_announce \"The Gift Vault is now unwrapped!\"",
+    "wm_announce \"The Loading Doors are opening!\"": "wm_announce \"The Loading Doors are opening - the sleigh trucks are waiting!\"",
+    "wm_announce \"The Allies have stolen the first gold crate!\"": "wm_announce \"The Allies have grabbed the first sack of presents!\"",
+    "wm_announce \"The Allies have stolen the second gold crate!\"": "wm_announce \"The Allies have grabbed the second sack of presents!\"",
+    "wm_announce \"The Axis have intercepted the stolen gold crate!\"": "wm_announce \"The Axis have intercepted the presents!\"",
+    "wm_announce \"The Allies have secured the first gold crate!\"": "wm_announce \"The first sack of presents is loaded on the truck!\"",
+    "wm_announce \"The Allies have secured the second gold crate!\"": "wm_announce \"The second sack of presents is loaded on the truck!\""
+  }
+}

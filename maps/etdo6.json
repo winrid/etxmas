@@ -1,0 +1,158 @@
+{
+  "source_pk3": "~/Documents/ETLegacy/etmain/etdo_f2.pk3",
+  "source_map": "etdo6",
+  "target_map": "etdo6_xmas",
+  "output": "~/Documents/ETLegacy/etmain/etdo6_xmas.pk3",
+  "seed": 11,
+  "seed_jitter": 2,
+  "santa": true,
+  "lightmap_tint": [0.90, 0.95, 1.10],
+  "fog": [0.80, 0.84, 0.90, 15000],
+  "winter_sky": true,
+  "atmosphere": "T=SNOW,B=5 10,C=0.5,G=0.3 2,BV=50 50,GV=200 200,W=1 2,D=3000",
+  "festive_coronas": true,
+  "trunk_lights": {"pattern": "palm_trunk", "min_height": 100, "top_margin": 16, "turns_per_100": 1.2, "spacing": 12},
+  "auto_snow": {
+    "min_up": 0.6,
+    "default_snow": 0.55,
+    "textures": {
+      "y_texture/sand_small": {"mode": "overlay", "snow": 0.78, "crevice_bias": 0.8},
+      "y_texture/rock_cliff": {"mode": "overlay", "snow": 0.6, "crevice_bias": 0.7},
+      "y_texture/water": {"mode": "skip"},
+      "miltary_wall/mroof_m01a": {"mode": "overlay", "snow": 0.6},
+      "miltary_wall/concrete": {"mode": "overlay", "snow": 0.55},
+      "miltary_wall/miltary_m04": {"mode": "overlay", "snow": 0.5},
+      "battery_wall/": {"mode": "overlay", "snow": 0.5},
+      "egypt_walls_sd/debri": {"mode": "overlay", "snow": 0.6},
+      "wood/wood_m13": {"mode": "overlay", "snow": 0.45},
+      "textures/props/box": {"mode": "overlay", "snow": 0.55},
+      "textures/props/sho_box": {"mode": "overlay", "snow": 0.5},
+      "metal_misc/": {"mode": "overlay", "snow": 0.45},
+      "bunker_sd/girder": {"mode": "overlay", "snow": 0.4},
+      "chat/bedlinen": {"mode": "skip"},
+      "controlpanel": {"mode": "skip"},
+      "fuse_box": {"mode": "skip"},
+      "panelside": {"mode": "skip"},
+      "sky": {"mode": "skip"}
+    }
+  },
+  "arches": {"min_width": 56, "max_width": 420, "min_height": 96, "max_height": 400},
+  "glow": {"radius": 170, "strength": 0.22},
+  "outline_lights": {
+    "regions": [
+      [-1450, -2350, 1850, -1650],
+      [-1100, -4200, -300, -2250],
+      [500, -4200, 1500, -2250],
+      [-450, -4950, 1000, -4200],
+      [-4800, -500, -3600, 450]
+    ],
+    "min_drop": 150
+  },
+  "giftwrap": [
+    {"paper": "gift_red", "models": ["*36", "*38", "*40"]},
+    {"paper": "gift_gold", "models": ["*37", "*39"]},
+    {"paper": "candy_stripe", "models": ["*3", "*4", "*5", "*6", "*7", "*8", "*9", "*12", "*31", "*43"]}
+  ],
+  "entity_edits": [
+    {"match": {"targetname": "toi_oil_valve"}, "set": {"shortname": "Grinch's Oil Valve", "track": "the Grinch's Oil Valve"}},
+    {"match": {"targetname": "toi_motor_pump"}, "set": {"shortname": "Grinch's Motor Pump", "track": "the Grinch's Motor Pump"}},
+    {"match": {"scriptname": "toi_assault_ramp_west"}, "set": {"shortname": "Sleigh Ramp West", "track": "the Sleigh Ramp West"}},
+    {"match": {"scriptname": "toi_assault_ramp_east"}, "set": {"shortname": "Sleigh Ramp East", "track": "the Sleigh Ramp East"}},
+    {"match": {"scriptname": "toi_mg42_1"}, "set": {"shortname": "Nutcracker MG42", "track": "the Nutcracker MG42"}},
+    {"match": {"shortname": "Health and Ammo Cabinets"}, "set": {"shortname": "Milk and Cookies Cabinets", "track": "the Milk and Cookies Cabinets"}},
+    {"match": {"track": "Command Post"}, "set": {"shortname": "Elf Command Post", "track": "the Elf Command Post"}}
+  ],
+  "extra_seeds": [
+    [-6000, -2150, 864],
+    [-6340, -2900, 768],
+    [-4900, -3960, 0],
+    [-5300, -4300, 0],
+    [-4600, -1400, 384],
+    [-4200, -200, 256],
+    [-3850, 200, 256],
+    [-2300, -200, 0],
+    [-1350, -1100, 0],
+    [1600, -1300, 0],
+    [-1250, -2200, 0],
+    [1700, -2200, 0],
+    [-1250, -4650, 0],
+    [1700, -4650, 0],
+    [300, -4600, 0],
+    [1376, -5300, 0],
+    [3200, -5500, 0],
+    [-2900, -6100, 0],
+    [448, -7900, 288]
+  ],
+  "props": [
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [-5880, -2200, 864], "angle": 30},
+    {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [-6200, -2200, 864], "angle": 120},
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [-6340, -2750, 768], "angle": 0, "scale": 0.5},
+    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [-6340, -3000, 768], "angle": 0},
+
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [-4700, -3960, 0], "angle": 270, "scale": 0.8},
+    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [-5100, -3950, 0], "angle": 300},
+    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [-4750, -4100, 0], "angle": 200},
+
+    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [-3850, 150, 256], "angle": 250},
+    {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [-3900, 330, 256], "angle": 15},
+
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [-1400, -1100, 0], "angle": 0, "scale": 0.8},
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [-1300, -1000, 0], "angle": 60},
+    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [-1000, -1150, 0], "angle": 90},
+
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [-1250, -2150, 0], "angle": 315, "scale": 0.85},
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [-1250, -2330, 0], "angle": 10},
+    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [-1350, -2550, 0], "angle": 0},
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [1700, -2150, 0], "angle": 225, "scale": 0.85},
+    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [1720, -2330, 0], "angle": 160},
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [-1250, -4700, 0], "angle": 45, "scale": 0.85},
+    {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [-1100, -4780, 0], "angle": 75},
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [1700, -4700, 0], "angle": 135, "scale": 0.85},
+
+    {"model": "models/mapobjects/xmasify/candycane.md3", "origin": [-1380, -3100, 0], "angle": 0},
+    {"model": "models/mapobjects/xmasify/candycane.md3", "origin": [-1380, -3360, 0], "angle": 0},
+    {"model": "models/mapobjects/xmasify/candycane.md3", "origin": [1720, -3100, 0], "angle": 180},
+    {"model": "models/mapobjects/xmasify/candycane.md3", "origin": [1720, -3360, 0], "angle": 180}
+  ],
+  "auto_props": [
+    {"kind": "tree", "models": ["models/mapobjects/xmasify/tree_plain.md3"],
+     "radius": 110, "height": 260, "scale": 0.6, "spacing": 1400, "count": 4},
+    {"kind": "snowman", "models": ["models/mapobjects/xmasify/snowman.md3"],
+     "radius": 48, "height": 150, "spacing": 1200, "count": 5},
+    {"kind": "presents", "models": ["models/mapobjects/xmasify/presents1.md3",
+                                    "models/mapobjects/xmasify/presents2.md3",
+                                    "models/mapobjects/xmasify/presents3.md3"],
+     "radius": 56, "height": 60, "spacing": 600, "count": 22},
+    {"kind": "candycane", "models": ["models/mapobjects/xmasify/candycane.md3"],
+     "radius": 30, "height": 160, "spacing": 800, "count": 8, "yaw_offset": 90},
+    {"kind": "wreath", "models": ["models/mapobjects/xmasify/wreath.md3"],
+     "radius": 34, "height": 0, "mount_height": 120, "spacing": 420, "count": 34, "yaw_jitter": 0},
+    {"kind": "lights", "models": ["models/mapobjects/xmasify/lights.md3"],
+     "radius": 100, "height": 0, "mount_height": 170, "mount_half_height": 20, "spacing": 420, "count": 34,
+     "yaw_jitter": 0}
+  ],
+  "arena": {
+    "longname": "Oil Kombinat ^1X^2m^1a^2s",
+    "lmsbriefing": "Snow over the Oil Kombinat for Christmas. Last soldier standing gets the presents.",
+    "briefing": "Christmas Eve at the Oil Kombinat. The Grinch's Axis garrison is pumping the whole region dry so Santa's sleigh has nothing to fly on.*Allies: build a Sleigh Ramp over the yard wall, hold the Forward Bunker, and blow up the Grinch's Oil Valve and Motor Pump. When both are gone the Kombinat's rockets go up as Christmas fireworks.*Axis: guard the valve and the pump, man the Nutcracker MG42 and keep the Allies out of the yard until the clock runs out!**ETDO map pack - Christmas edition.",
+    "axiswintext": "The pumps keep running and the Grinch keeps the oil - no sleigh ride this Christmas!**^1Merry ^2Christmas!",
+    "alliedwintext": "Valve and pump are wrecked and the Kombinat's rockets light up the sky - Santa's sleigh flies tonight!**^1Merry ^2Christmas!"
+  },
+  "script_replace": {
+    "\"The Oil Valve destroyed!\"": "\"^1Ho ho ho! ^7The Grinch's Oil Valve destroyed!\"",
+    "\"The Motor Pump destroyed!\"": "\"^1Ho ho ho! ^7The Grinch's Motor Pump destroyed!\"",
+    "\"Axis reclaim the Forward Bunker!\"": "\"Axis reclaim the Forward Bunker - and its mince pies!\"",
+    "\"Allies capture the Forward Bunker!\"": "\"Allies capture the Forward Bunker - and its mince pies!\"",
+    "\"The West Assault Ramp has been constructed.\"": "\"The West Sleigh Ramp has been constructed!\"",
+    "\"The West Assault Ramp has been destroyed.\"": "\"The West Sleigh Ramp has been destroyed. Bah, humbug!\"",
+    "\"The East Assault Ramp has been constructed.\"": "\"The East Sleigh Ramp has been constructed!\"",
+    "\"The East Assault Ramp has been destroyed.\"": "\"The East Sleigh Ramp has been destroyed. Bah, humbug!\"",
+    "\"Axis Command Post constructed. Charge speed increased!\"": "\"Axis Command Post constructed. Charge speed increased - the elves are working overtime!\"",
+    "\"Allied team has destroyed the Axis Command Post!\"": "\"Allied team has destroyed the Axis Command Post - coal in the Axis stockings!\"",
+    "\"Allied Command Post constructed. Charge speed increased!\"": "\"Allied Command Post constructed. Charge speed increased - the elves are working overtime!\"",
+    "\"Axis team has destroyed the Allied Command Post!\"": "\"Axis team has destroyed the Allied Command Post - no presents for the Allies!\"",
+    "\"Allies gets timebonus 10 minutes!\"": "\"Allies get a 10 minute Christmas bonus!\"",
+    "\"The Axis MG42 has been constructed.\"": "\"The Nutcracker MG42 has been constructed!\"",
+    "\"The Axis MG42 has been destroyed.\"": "\"The Nutcracker MG42 has been cracked!\""
+  }
+}

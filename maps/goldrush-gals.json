@@ -1,0 +1,111 @@
+{
+  "source_pk3": "~/Documents/ETLegacy/etmain/dlcache/goldrush-gals.pk3",
+  "source_map": "goldrush-gals",
+  "target_map": "goldrush-gals_xmas",
+  "output": "~/Documents/ETLegacy/etmain/goldrush-gals_xmas.pk3",
+  "seed": 3,
+  "seed_jitter": 3,
+  "santa": true,
+  "trunk_lights": {"drape": {"pattern": "leaves_temperate"}},
+  "lightmap_tint": [0.90, 0.96, 1.10],
+  "fog": [0.80, 0.84, 0.90, 16000],
+  "winter_sky": true,
+  "atmosphere": "T=SNOW,B=5 10,C=0.5,G=0.3 2,BV=50 50,GV=200 200,W=1 2,D=3000",
+  "festive_coronas": true,
+  "auto_snow": {
+    "min_up": 0.6,
+    "default_snow": 0.55,
+    "textures": {
+      "egypt_floor_sd/sandy_dirt_01": {"mode": "overlay", "snow": 0.6, "crevice_bias": 0.4},
+      "egypt_floor_sd/wood_c13": {"mode": "overlay", "snow": 0.4},
+      "chateau/wood_c05": {"mode": "overlay", "snow": 0.4},
+      "chat_wood/chwood_c04": {"mode": "overlay", "snow": 0.4},
+      "wood/wood_m02a": {"mode": "overlay", "snow": 0.4},
+      "props/box_m05": {"mode": "overlay", "snow": 0.5},
+      "goldrush/pavement_quad": {"mode": "overlay", "snow": 0.65, "crevice_bias": 0.8},
+      "egypt_props_sd/siwa_carpet": {"mode": "skip"},
+      "goldrush/canvas_nondeform": {"mode": "skip"},
+      "chat/picture_05": {"mode": "skip"}
+    }
+  },
+  "arches": {"min_width": 56, "max_width": 480, "min_height": 96, "max_height": 512},
+  "glow": {"radius": 170, "strength": 0.22},
+  "giftwrap": [
+    {"paper": "gift_red", "shader": "textures/chateau/door_c01", "models": ["*18"]},
+    {"paper": "gift_green", "models": ["*19"]},
+    {"paper": "gift_gold", "shader": "textures/chateau/door_c01", "models": ["*84", "*85"]},
+    {"paper": "gift_blue", "models": ["*71"]}
+  ],
+  "entity_edits": [
+    {"match": {"classname": "team_CTF_redflag"}, "set": {"message": "Santa's Gold"}},
+    {"match": {"scriptname": "goldbars_toi"}, "set": {"track": "Santa's Gold", "shortname": "Santa's Gold"}},
+    {"match": {"scriptname": "bankdoors_toi"}, "set": {"track": "the gift-wrapped Bank Doors"}},
+    {"match": {"scriptname": "bankwallbreach2"}, "set": {"track": "the gift-wrapped Bank Wall"}}
+  ],
+  "extra_seeds": [
+    [-3500, 100, -105],
+    [-3800, -640, -117],
+    [-2300, 600, -16],
+    [-2000, 1650, 150],
+    [-1300, 1550, 240],
+    [-700, 2800, 316],
+    [0, 3700, 368],
+    [-440, 1150, 296],
+    [1200, 1850, 200],
+    [800, -1150, -416],
+    [2250, -1350, -416],
+    [1600, -2150, -368],
+    [2300, -2100, -376],
+    [2800, -900, -460],
+    [2300, 600, -400],
+    [-1600, -700, -28],
+    [-1300, 300, 152],
+    [0, 600, 53],
+    [-2800, 500, -76],
+    [2200, -1700, -416],
+    [400, 1000, 208]
+  ],
+  "props": [
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [1615, -1085, -370], "angle": 225, "scale": 0.7},
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [-3740, -612, -116], "angle": 30, "scale": 0.6},
+    {"model": "models/mapobjects/xmasify/tree_plain.md3", "origin": [-2000, 1554, 152], "angle": 70, "scale": 0.65},
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [2405, -2185, -376], "angle": 15},
+    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [2405, -2315, -376], "angle": 200},
+    {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [2560, -2190, -376], "angle": 110},
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [2560, -2310, -376], "angle": 290},
+    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [-40, 3505, 368], "angle": 90},
+    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [-640, 2600, 316], "angle": 270}
+  ],
+  "auto_props": [
+    {"kind": "snowman", "models": ["models/mapobjects/xmasify/snowman.md3"],
+     "radius": 48, "height": 150, "spacing": 1100, "count": 7},
+    {"kind": "presents", "models": ["models/mapobjects/xmasify/presents1.md3",
+                                    "models/mapobjects/xmasify/presents2.md3",
+                                    "models/mapobjects/xmasify/presents3.md3"],
+     "radius": 56, "height": 60, "spacing": 550, "count": 24},
+    {"kind": "candycane", "models": ["models/mapobjects/xmasify/candycane.md3"],
+     "radius": 30, "height": 160, "spacing": 750, "count": 12, "yaw_offset": 90},
+    {"kind": "wreath", "models": ["models/mapobjects/xmasify/wreath.md3"],
+     "radius": 34, "height": 0, "mount_height": 120, "spacing": 420, "count": 34, "yaw_jitter": 0},
+    {"kind": "lights", "models": ["models/mapobjects/xmasify/lights.md3"],
+     "radius": 100, "height": 0, "mount_height": 190, "mount_half_height": 20, "spacing": 380, "count": 40,
+     "yaw_jitter": 0}
+  ],
+  "arena": {
+    "longname": "^3Goldrush^7-gals ^1X^2m^1a^2s",
+    "briefing": "Snow has fallen on Tobruk.*The Axis have locked Santa's gold in the Tobruk Central Bank and gift-wrapped the doors. The Allies must steal a Jagdpanther from the depot, blast the wrapping off the bank, grab Santa's gold and get it away in the Truck.**Original Gold Rush by Splash Damage, Greater Access by RayBan - Christmas edition.",
+    "axiswintext": "Santa's gold stays under the Axis tree - the Allies get coal this year!**^1Merry ^2Christmas!",
+    "alliedwintext": "The Allies have made off with Santa's gold - Christmas is saved!**^1Merry ^2Christmas!"
+  },
+  "script_replace": {
+    "accum 4 set 0 // have the Allies stolen the tank?": "accum 4 set 0 // have the Allies stolen the tank?\n\t\twm_announce \"^1Merry ^2Christmas ^7from Tobruk! Santa's gold is in the bank vault.\"",
+    "wm_announce \"Allied team escaped with the Gold Crates!\"": "wm_announce \"^1Ho ho ho! ^7Allied team escaped with Santa's Gold!\"",
+    "wm_announce \"Allied team has stolen the Tank!\"": "wm_announce \"Allied team has stolen the Tank - Santa's sleigh is rolling!\"",
+    "wm_announce \"Allied team has destroyed the Bank Doors!\"": "wm_announce \"Allied team has unwrapped the Bank Doors!\"",
+    "wm_announce \"Allied team is escaping with the Gold Crates!\"": "wm_announce \"Allied team is escaping with Santa's Gold!\"",
+    "wm_announce \"Allied team has secured the first Gold Crate!\"": "wm_announce \"Allied team has loaded the first crate of Santa's Gold!\"",
+    "wm_announce \"Allied team has secured the second Gold Crate!\"": "wm_announce \"Allied team has loaded the second crate of Santa's Gold!\"",
+    "wm_announce \"Allied team has destroyed the Bank Wall Breach!\"": "wm_announce \"Allied team has unwrapped the Bank Wall Breach!\"",
+    "wm_announce \"The Truck has been repaired!\"": "wm_announce \"The Truck has been repaired - the sleigh is ready!\""
+  }
+}

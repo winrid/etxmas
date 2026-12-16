@@ -1,0 +1,102 @@
+{
+  "source_pk3": "~/Documents/ETLegacy/etmain/dlcache/etl_braundorf_v2.pk3",
+  "source_map": "etl_braundorf",
+  "target_map": "etl_braundorf_xmas",
+  "trunk_lights": {"pattern": "foliages/bark", "wrap": false, "drape": {"pattern": "foliages/branch_leaves|leaves_temperate"}},
+  "output": "~/Documents/ETLegacy/etmain/etl_braundorf_xmas.pk3",
+  "seed": 12,
+  "seed_jitter": 2,
+  "santa": true,
+  "lightmap_tint": [0.86, 0.94, 1.12],
+  "fog": [0.80, 0.84, 0.91, 15000],
+  "winter_sky": true,
+  "atmosphere": "T=SNOW,B=5 10,C=0.5,G=0.3 2,BV=50 50,GV=200 200,W=1 2,D=3000",
+  "auto_snow": {
+    "min_up": 0.55,
+    "default_snow": 0.55,
+    "textures": {
+      "_net_rock": {"mode": "skip"},
+      "toxic_waste": {"mode": "skip"},
+      "bedlinen": {"mode": "skip"},
+      "xgrid": {"mode": "skip"},
+      "_road_border": {"mode": "overlay", "snow": 0.75, "crevice_bias": 0.7},
+      "_road": {"mode": "overlay", "snow": 0.6, "crevice_bias": 0.8},
+      "_path": {"mode": "overlay", "snow": 0.7},
+      "fachwerk_dach": {"mode": "overlay", "snow": 0.85},
+      "town_c33": {"mode": "overlay", "snow": 0.75},
+      "floor_c04c": {"mode": "overlay", "snow": 0.5, "crevice_bias": 0.8},
+      "debri_m06": {"mode": "overlay", "snow": 0.7},
+      "carpet": {"mode": "overlay", "snow": 0.35},
+      "diamond_m": {"mode": "overlay", "snow": 0.35}
+    }
+  },
+  "arches": {"min_width": 56, "max_width": 480, "min_height": 96, "max_height": 512},
+  "glow": {"radius": 170, "strength": 0.22},
+  "giftwrap": {
+    "shader": "textures/etl_braundorf_xmas/ca_door_c01",
+    "paper": "gift_red",
+    "models": ["*1", "*34"]
+  },
+  "extra_seeds": [
+    [1900, -3850, 240],
+    [1000, -3100, 360],
+    [1620, -4400, 320],
+    [2400, -3000, 160],
+    [2700, -4950, 360],
+    [3500, -3400, 170],
+    [3880, -3760, 170],
+    [1500, -1000, 100],
+    [5000, 1100, 250]
+  ],
+  "props": [
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [2190, -5330, 400], "angle": 30, "scale": 0.7},
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [980, -3120, 420], "angle": 300, "scale": 0.85},
+    {"model": "models/mapobjects/xmasify/tree_plain.md3", "origin": [3880, -3760, 220], "angle": 0, "scale": 0.6},
+    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [2230, -3795, 300], "angle": 270},
+    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [1120, -2860, 420], "angle": 225},
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [2250, -5420, 400], "angle": 15},
+    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [2504, -5056, 400], "angle": 200},
+    {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [3170, -2528, 260], "angle": 90},
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [3314, -2504, 260], "angle": 80},
+    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [2640, 850, 40], "angle": 90},
+    {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [2712, 1498, 40], "angle": 270},
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [1820, 946, 120], "angle": 45},
+    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [2012, 994, 120], "angle": 135},
+    {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [5224, -248, 340], "angle": 180}
+  ],
+  "auto_props": [
+    {"kind": "tree", "models": ["models/mapobjects/xmasify/tree_plain.md3"],
+     "radius": 100, "height": 260, "scale": 0.6, "spacing": 1300, "count": 7},
+    {"kind": "snowman", "models": ["models/mapobjects/xmasify/snowman.md3"],
+     "radius": 48, "height": 150, "spacing": 1100, "count": 6},
+    {"kind": "presents", "models": ["models/mapobjects/xmasify/presents1.md3",
+                                    "models/mapobjects/xmasify/presents2.md3",
+                                    "models/mapobjects/xmasify/presents3.md3"],
+     "radius": 56, "height": 60, "spacing": 550, "count": 24},
+    {"kind": "candycane", "models": ["models/mapobjects/xmasify/candycane.md3"],
+     "radius": 30, "height": 160, "spacing": 800, "count": 10, "yaw_offset": 90},
+    {"kind": "wreath", "models": ["models/mapobjects/xmasify/wreath.md3"],
+     "radius": 34, "height": 0, "mount_height": 120, "spacing": 400, "count": 36, "yaw_jitter": 0},
+    {"kind": "lights", "models": ["models/mapobjects/xmasify/lights.md3"],
+     "radius": 100, "height": 0, "mount_height": 190, "mount_half_height": 20, "spacing": 420, "count": 32,
+     "yaw_jitter": 0}
+  ],
+  "arena": {
+    "longname": "^1ETL ^7Braundorf ^1X^2m^1a^2s",
+    "briefing": "Christmas Eve in Braundorf. Snow lies on the half-timbered roofs and the church bells wait for midnight, but under the village the Axis still run their weapon research bunker.*The Allies must unwrap the City Gate, take the Factory District and blow the gas and electricity controls to shut it down for good.**Original map by Brevik, ETL remaster by kemon. Christmas edition.",
+    "axiswintext": "The bunker stays lit for Christmas. Braundorf holds!**^1Frohe ^2Weihnachten!",
+    "alliedwintext": "The Bunker Controls are blown, and the only lights left in Braundorf are on the trees!**^1Merry ^2Christmas!"
+  },
+  "script_replace": {
+    "wm_number_of_objectives\t6": "wm_number_of_objectives\t6\r\n\t\twm_announce \"^1Frohe ^2Weihnachten ^7from snowy Braundorf!\"",
+    "\"^5Allied team has destroyed the Bunker Controls!\"": "\"^5The Allies blew the Bunker Controls - Christmas is saved!\"",
+    "\"^5The Allies have destroyed the Main Gate!\"": "\"^5The Allies have unwrapped the Main Gate! ^7The church bells are ringing!\"",
+    "\"^5The Allies have destroyed the Side Door!\"": "\"^5The Allies have unwrapped the Side Door!\"",
+    "\"^1The Axis have constructed the Side Gate!\"": "\"^1The Axis have built the Side Gate - no peeking at the presents!\"",
+    "\"^5The Allies have destroyed the Side Gate!\"": "\"^5The Allies have unwrapped the Side Gate!\"",
+    "\"^1The Axis have reclaimed the Factory District!\"": "\"^1The Axis have taken back Santa's Workshop (Factory District)!\"",
+    "\"^5The Allies have captured the Factory District!\"": "\"^5The Allies have captured Santa's Workshop (Factory District)!\"",
+    "\"^5The Allies have secured the Factory District!\"": "\"^5The Allies have secured Santa's Workshop (Factory District)!\"",
+    "\"^5The Allies have destroyed the Bunker Controls!\"": "\"^5The Allies have destroyed the Bunker Controls! ^7Lights out, Merry Christmas!\""
+  }
+}

@@ -1,0 +1,14 @@
+[
+  {"name": "s_axis_soldier", "cmds": ["team r 0", "wait 3500", "cg_thirdperson 1", "cg_thirdpersonangle 180",
+                                      "cg_thirdpersonrange 70", "wait 100"], "pos": [9000, 600, -3500], "yaw": 180},
+  {"name": "s_axis_soldier_side", "cmds": ["cg_thirdpersonangle 130"]},
+  {"name": "s_axis_nade", "cmds": ["weaponbank 4", "wait 150", "cg_thirdpersonangle 150", "cg_thirdpersonrange 55"]},
+  {"name": "s_allied_soldier", "cmds": ["team b 0", "wait 4600", "cg_thirdpersonangle 180", "cg_thirdpersonrange 70",
+                                        "wait 100"], "pos": [9000, 600, -3500], "yaw": 180},
+  {"name": "s_allied_nade", "cmds": ["weaponbank 4", "wait 150", "cg_thirdpersonangle 150", "cg_thirdpersonrange 55"]},
+  {"name": "s_allied_cvops", "cmds": ["team b 4", "kill", "wait 4600", "cg_thirdpersonangle 160",
+                                      "cg_thirdpersonrange 70", "wait 100"], "pos": [9000, 600, -3500], "yaw": 180},
+  {"name": "s_allied_medic", "cmds": ["team b 1", "kill", "wait 4600", "weaponbank 5", "wait 150",
+                                      "cg_thirdpersonangle 150", "cg_thirdpersonrange 60"], "pos": [9000, 600, -3500], "yaw": 180},
+  {"name": "s_firstperson_nade", "cmds": ["cg_thirdperson 0", "cg_drawgun 1", "weaponbank 4", "wait 150"]}
+]

@@ -1,0 +1,131 @@
+{
+  "source_pk3": "~/Documents/ETLegacy/etmain/dlcache/etl_adlernest_v4.pk3",
+  "source_map": "etl_adlernest",
+  "target_map": "etl_adlernest_xmas",
+  "output": "~/Documents/ETLegacy/etmain/etl_adlernest_xmas.pk3",
+  "seed": 12,
+  "seed_jitter": 2,
+  "santa": true,
+  "festive_coronas": true,
+  "lightmap_tint": [0.92, 0.97, 1.10],
+  "fog": [0.20, 0.23, 0.30, 9000],
+  "winter_sky": false,
+  "atmosphere": "T=SNOW,B=5 10,C=0.5,G=0.3 2,BV=50 50,GV=200 200,W=1 2,D=3000",
+  "auto_snow": {
+    "min_up": 0.6,
+    "default_snow": 0.55,
+    "textures": {
+      "etl_adlernest_xmas/_grass": {"mode": "full"},
+      "etl_adlernest_xmas/_mountain": {"mode": "overlay", "snow": 0.85},
+      "etl_adlernest_xmas/_road": {"mode": "overlay", "snow": 0.7},
+      "etl_adlernest_xmas/_rock": {"mode": "overlay", "snow": 0.75},
+      "etl_adlernest_xmas/rock_autoclip": {"mode": "skip"},
+      "concrete_c07bcmp": {"mode": "overlay", "snow": 0.65},
+      "temperate_sd/rocky_sand": {"mode": "full"},
+      "metal_misc/diamond_m": {"mode": "overlay", "snow": 0.4},
+      "bunker_sd/girder03": {"mode": "overlay", "snow": 0.35},
+      "props/box_": {"mode": "overlay", "snow": 0.75},
+      "props/sho_box": {"mode": "overlay", "snow": 0.75},
+      "props/controlpanel": {"mode": "skip"},
+      "xlab_props/": {"mode": "skip"},
+      "etl_props/meter": {"mode": "skip"},
+      "chat/bedlinen": {"mode": "skip"}
+    }
+  },
+  "arches": {"min_width": 56, "max_width": 400, "min_height": 96, "max_height": 320},
+  "glow": {"radius": 170, "strength": 0.24},
+  "giftwrap": [
+    {"shader": "textures/etl_supply/mdoor_c03", "paper": "gift_red", "models": ["*70", "*71"]},
+    {"shader": ["textures/railgun_props/tug_side", "textures/xlab_wall/xmetal_c03"], "paper": "gift_green", "models": ["*46"]},
+    {"shader": "textures/swf/door_loper2", "paper": "gift_gold", "models": ["*59", "*75"]},
+    {"shader": "textures/doors/door_m01asml", "paper": "gift_blue", "models": ["*11", "*64", "*65", "*66", "*67"]}
+  ],
+  "entity_edits": [
+    {"match": {"scriptname": "documents"}, "set": {"message": "Santa's Naughty List"}},
+    {"match": {"track": "the documents"}, "set": {"track": "Santa's Naughty List", "shortname": "Naughty List"}},
+    {"match": {"track": "the Transmitter"}, "set": {"track": "the North Pole Transmitter", "shortname": "North Pole Radio"}},
+    {"match": {"targetname": "door_controls_toi"}, "set": {"track": "the gift-wrapped Door Controls"}}
+  ],
+  "extra_seeds": [
+    [250, -1700, -360],
+    [2600, -2000, -120],
+    [1250, 800, -118],
+    [1500, -2400, -318],
+    [-350, -3100, -160],
+    [-676, 800, 64],
+    [-1500, -1400, -120],
+    [600, 900, -120]
+  ],
+  "props": [
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [-430, -1720, -320], "angle": 0, "scale": 0.72},
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [-410, -1880, -320], "angle": 90},
+
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [-538, 590, 64], "angle": 225, "scale": 0.4},
+    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [-505, 492, 64], "angle": 90},
+    {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [-835, 600, 64], "angle": 90},
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [-830, 1060, 64], "angle": 0},
+    {"model": "models/mapobjects/xmasify/wreath.md3", "origin": [-676, 446, 214], "angle": 90, "drop": false},
+    {"model": "models/mapobjects/xmasify/wreath.md3", "origin": [-820, 446, 214], "angle": 90, "drop": false},
+    {"model": "models/mapobjects/xmasify/lights.md3", "origin": [-552, 446, 240], "angle": 90, "drop": false},
+
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [-480, -3472, -160], "angle": 0},
+    {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [-160, -3408, -160], "angle": 200},
+    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [-128, -2864, -160], "angle": 225},
+    {"model": "models/mapobjects/xmasify/lights.md3", "origin": [-565, -3150, 10], "angle": 0, "drop": false},
+    {"model": "models/mapobjects/xmasify/wreath.md3", "origin": [-565, -2900, -30], "angle": 0, "drop": false},
+
+    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [-700, -2700, 80], "angle": 0},
+    {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [-700, -2900, 80], "angle": 0},
+    {"model": "models/mapobjects/xmasify/lights.md3", "origin": [-765, -2700, 230], "angle": 0, "drop": false},
+    {"model": "models/mapobjects/xmasify/wreath.md3", "origin": [-765, -2880, 200], "angle": 0, "drop": false},
+    {"model": "models/mapobjects/xmasify/wreath.md3", "origin": [-765, -2520, 200], "angle": 0, "drop": false},
+
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [-1440, -118, 48], "angle": 270, "scale": 0.47},
+    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [-1330, -110, 48], "angle": 0},
+    {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [-1550, -110, 48], "angle": 0},
+    {"model": "models/mapobjects/xmasify/lights.md3", "origin": [-1700, -38, 213], "angle": 270, "drop": false},
+    {"model": "models/mapobjects/xmasify/lights.md3", "origin": [-1900, -38, 213], "angle": 270, "drop": false},
+
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [3680, -824, -120], "angle": 225, "scale": 0.55},
+    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [3488, -824, -120], "angle": 0},
+    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [3680, -1240, -120], "angle": 180},
+    {"model": "models/mapobjects/xmasify/wreath.md3", "origin": [3810, -1100, 10], "angle": 180, "drop": false},
+    {"model": "models/mapobjects/xmasify/wreath.md3", "origin": [3797, -760, 10], "angle": 180, "drop": false},
+
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [2745, -3185, -120], "angle": 135, "scale": 0.85},
+    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [2564, -1722, -120], "angle": 240},
+    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [2660, -2138, -120], "angle": 180}
+  ],
+  "auto_props": [
+    {"kind": "tree", "models": ["models/mapobjects/xmasify/tree_plain.md3"],
+     "radius": 95, "height": 230, "scale": 0.55, "spacing": 1500, "count": 4},
+    {"kind": "snowman", "models": ["models/mapobjects/xmasify/snowman.md3"],
+     "radius": 48, "height": 150, "spacing": 1200, "count": 5},
+    {"kind": "presents", "models": ["models/mapobjects/xmasify/presents1.md3",
+                                    "models/mapobjects/xmasify/presents2.md3",
+                                    "models/mapobjects/xmasify/presents3.md3"],
+     "radius": 56, "height": 60, "spacing": 550, "count": 22},
+    {"kind": "candycane", "models": ["models/mapobjects/xmasify/candycane.md3"],
+     "radius": 30, "height": 160, "spacing": 800, "count": 10, "yaw_offset": 90},
+    {"kind": "wreath", "models": ["models/mapobjects/xmasify/wreath.md3"],
+     "radius": 34, "height": 0, "mount_height": 120, "spacing": 450, "count": 30, "yaw_jitter": 0},
+    {"kind": "lights", "models": ["models/mapobjects/xmasify/lights.md3"],
+     "radius": 100, "height": 0, "mount_height": 170, "mount_half_height": 20, "spacing": 450, "count": 30,
+     "yaw_jitter": 0}
+  ],
+  "arena": {
+    "longname": "^1ETL ^7Adlernest ^1X^2m^1a^2s",
+    "briefing": "Christmas Eve, midnight, high in the snowbound Bavarian Alps. The Axis High Command has locked Santa's Naughty List away inside the Adlernest - the Eagle's Nest.*The Allied tank has blasted a way in. Dynamite the gift-wrapped Door Controls in the basement, build the Command Post for a forward spawn, then steal the List and radio it to the North Pole from the transmitter.**Map by Dersaidin*Overhaul by kemon*Christmas edition.",
+    "axiswintext": "The Eagle's Nest held - the Naughty List stays secret!**^1Merry ^2Christmas!",
+    "alliedwintext": "The Naughty List reached the North Pole - Christmas is saved!**^1Merry ^2Christmas!"
+  },
+  "script_replace": {
+    "trigger tank_turret shoot_wall": "trigger tank_turret shoot_wall\r\n\t\twm_announce \"^1Merry ^2Christmas ^7from the Eagle's Nest!\"",
+    "wm_announce \"Allied team has transmitted the documents!\"": "wm_announce \"^1Ho ho ho! ^7The Allies radioed ^3Santa's Naughty List^7 to the North Pole!\"",
+    "\"Allied Command Post constructed. Charge speed increased!\"": "\"Allied Command Post constructed - the elves charge faster!\"",
+    "wm_announce \"Axis team has destroyed the Allied Command Post!\"": "wm_announce \"Axis team has destroyed the Allied Command Post - coal for the Allies!\"",
+    "wm_announce \"The Doors are opening!!\"": "wm_announce \"The Door Controls are unwrapped - the doors are opening!!\"",
+    "wm_announce \"Main blast door closing!\"": "wm_announce \"Main blast door closing - keep the cold out!\"",
+    "wm_announce \"Main blast door opening!\"": "wm_announce \"Main blast door opening - let it snow!\""
+  }
+}

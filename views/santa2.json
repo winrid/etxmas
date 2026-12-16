@@ -1,0 +1,13 @@
+[
+  {"name": "m_warm", "cmds": ["team b 1", "wait 4600"], "pos": [9000, 600, -3480], "yaw": 270},
+  {"name": "m_bank5", "cmds": ["cg_drawgun 1", "weaponbank 5", "wait 200"]},
+  {"name": "m_bank6", "cmds": ["weaponbank 6", "wait 200"]},
+  {"name": "m_throw", "cmds": ["+attack", "wait 30", "-attack", "wait 150", "+attack", "wait 30", "-attack", "wait 200",
+                               "weaponbank 5", "wait 100", "+attack", "wait 30", "-attack", "wait 200",
+                               "setviewpos 9000 600 -3530 270", "+lookdown", "wait 60", "-lookdown", "wait 200"]},
+  {"name": "m_nade_fp", "cmds": ["centerview", "weaponbank 4", "wait 250"]},
+  {"name": "f_ammo", "cmds": ["team b 3", "kill", "wait 4600", "setviewpos 9200 600 -3480 270", "weaponbank 5", "wait 150",
+                              "+attack", "wait 30", "-attack", "wait 200", "weaponbank 6", "wait 150", "+attack", "wait 30",
+                              "-attack", "wait 200", "setviewpos 9200 600 -3530 270", "+lookdown", "wait 60", "-lookdown",
+                              "wait 200"]}
+]

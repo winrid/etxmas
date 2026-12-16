@@ -1,0 +1,129 @@
+{
+  "source_pk3": "~/Documents/ETLegacy/etmain/baserace.pk3",
+  "source_map": "baserace",
+  "target_map": "baserace_xmas",
+  "output": "~/Documents/ETLegacy/etmain/baserace_xmas.pk3",
+  "seed": 4,
+  "seed_jitter": 2,
+  "santa": true,
+  "festive_coronas": true,
+  "lightmap_tint": [1.0, 1.0, 1.0],
+  "night": {"darken": 0.6, "tint": [0.8, 0.9, 1.25], "sky": true, "fog": [0.07, 0.09, 0.15, 3192], "glow_boost": 1.8},
+  "atmosphere": "T=SNOW,B=5 10,C=0.5,G=0.3 2,BV=50 50,GV=200 200,W=1 2,D=3000",
+  "outline_lights": {
+    "regions": [
+      [-1700, -4040, 1100, -3300],
+      [-860, 3812, 1940, 4552],
+      [-400, -200, 700, 700],
+      [-2150, -700, -1500, 250],
+      [1740, 262, 2390, 1212]
+    ],
+    "min_drop": 150, "hook_every": 96, "sag": 12
+  },
+  "path_lights": {"pattern": "cptnt_baseracefinal/ter_dirt", "post_spacing": 220, "sag": 16},
+  "auto_snow": {
+    "min_up": 0.6,
+    "default_snow": 0.55,
+    "textures": {
+      "baseracegrass": {"mode": "overlay", "snow": 0.85, "crevice_bias": 0.3},
+      "long_dirt": {"mode": "overlay", "snow": 0.75, "crevice_bias": 0.5},
+      "ter_dirt": {"mode": "overlay", "snow": 0.55, "crevice_bias": 0.8},
+      "temperate_sd/dirt3": {"mode": "overlay", "snow": 0.65},
+      "temperate_sd/road_puddle1": {"mode": "overlay", "snow": 0.6, "crevice_bias": 0.8},
+      "temperate_sd/rock_ugly_brown": {"mode": "overlay", "snow": 0.7, "crevice_bias": 0.5},
+      "gravesoil": {"mode": "overlay", "snow": 0.6},
+      "concrete_floor": {"mode": "overlay", "snow": 0.45, "crevice_bias": 0.8},
+      "concrete_layered_red": {"mode": "overlay", "snow": 0.35},
+      "concrete_layered_blue": {"mode": "overlay", "snow": 0.35},
+      "metal_wall_red": {"mode": "overlay", "snow": 0.35},
+      "metal_wall_blue": {"mode": "overlay", "snow": 0.35},
+      "boxen_top": {"mode": "overlay", "snow": 0.6},
+      "props/box": {"mode": "overlay", "snow": 0.6},
+      "props/sho_box": {"mode": "overlay", "snow": 0.6},
+      "props/bags_m01": {"mode": "overlay", "snow": 0.6},
+      "castle_m03_step_grave": {"mode": "overlay", "snow": 0.6, "crevice_bias": 0.8},
+      "cp_axis": {"mode": "skip"},
+      "cp_allied": {"mode": "skip"},
+      "supplybox_": {"mode": "skip"},
+      "ops_a": {"mode": "skip"},
+      "basesign": {"mode": "skip"},
+      "laddersign": {"mode": "skip"},
+      "teamdoor": {"mode": "skip"},
+      "sfx/construction": {"mode": "skip"},
+      "bedlinen": {"mode": "skip"},
+      "alpha/": {"mode": "skip"},
+      "decals/": {"mode": "skip"},
+      "liquids_sd/": {"mode": "skip"},
+      "awf_props/tool": {"mode": "skip"},
+      "assault/machine": {"mode": "skip"},
+      "common/": {"mode": "skip"}
+    }
+  },
+  "arches": {"min_width": 56, "max_width": 448, "min_height": 96, "max_height": 448},
+  "glow": {"radius": 170, "strength": 0.24},
+  "giftwrap": [
+    {"paper": "gift_red", "models": ["*100"]},
+    {"paper": "gift_blue", "models": ["*221"]},
+    {"paper": "gift_red", "shader": "textures/metals_sd/door_a", "models": ["*102"]},
+    {"paper": "gift_blue", "shader": "textures/metals_sd/door_a", "models": ["*223"]}
+  ],
+  "entity_edits": [
+    {"match": {"classname": "team_CTF_redflag"}, "set": {"message": "Gift-wrapped Construction Materials"}},
+    {"match": {"classname": "team_CTF_blueflag"}, "set": {"message": "Gift-wrapped Construction Materials"}},
+    {"match": {"scriptname": "alliedmaterials_toi"}, "set": {"track": "the Allied gift-wrapped Construction Materials"}},
+    {"match": {"scriptname": "axismaterials_toi"}, "set": {"track": "the Axis gift-wrapped Construction Materials"}},
+    {"match": {"targetname": "basewall_allied_toi"}, "set": {"track": "the gift-wrapped Allied Underbase Wall"}},
+    {"match": {"targetname": "basewall_axis_toi"}, "set": {"track": "the gift-wrapped Axis Underbase Wall"}},
+    {"match": {"track": "the Allied Underbase Door"}, "set": {"track": "the gift-wrapped Allied Underbase Door"}},
+    {"match": {"track": "the Axis Underbase Door"}, "set": {"track": "the gift-wrapped Axis Underbase Door"}}
+  ],
+  "extra_seeds": [
+    [-260, -3700, 24],
+    [500, 4212, 24],
+    [-2089, -284, 24],
+    [2329, 796, 24]
+  ],
+  "props": [
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [2100, -3750, 0], "angle": 135, "scale": 0.6},
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [-1860, 4262, 0], "angle": 315, "scale": 0.6},
+    {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [2040, -3580, 0], "angle": 160},
+    {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [-1800, 4092, 0], "angle": 340},
+
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [-560, -3760, 0], "angle": 90},
+    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [40, -3760, 0], "angle": 90},
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [800, 4272, 0], "angle": 270},
+    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [200, 4272, 0], "angle": 270},
+
+    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [-1870, -2450, 0], "angle": 0},
+    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [2110, 2962, 0], "angle": 180},
+    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [-1890, 1000, 0], "angle": 0},
+    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [2130, -488, 0], "angle": 180}
+  ],
+  "auto_props": [
+    {"kind": "wreath", "models": ["models/mapobjects/xmasify/wreath.md3"],
+     "radius": 34, "height": 0, "mount_height": 120, "spacing": 420, "count": 30, "yaw_jitter": 0},
+    {"kind": "lights", "models": ["models/mapobjects/xmasify/lights.md3"],
+     "radius": 100, "height": 0, "mount_height": 190, "mount_half_height": 20, "spacing": 420, "count": 30,
+     "yaw_jitter": 0}
+  ],
+  "arena": {
+    "longname": "Baserace ^1X^2m^1a^2s",
+    "briefing": "It's a race to build your base before Christmas morning! Snow has buried the battlefield and both bases are strung with fairy lights.*Steal the enemy's gift-wrapped Construction Materials and deliver them to the Capture Pads in your own base. Every pad builds something new: walls, towers, rocketguns, shacks and synergies.*First team to finish its base gets the best presents.**Original Baserace - Christmas edition. Full guide: http://www.planetwolfenstein.com/battlefield",
+    "axiswintext": "The Axis finished their Christmas base first - the Allies get coal this year!**^1Frohe ^2Weihnachten!",
+    "alliedwintext": "The Allies finished their Christmas base first - presents for everyone!**^1Merry ^2Christmas!"
+  },
+  "script_replace": {
+    "wm_setwinner\t-1": "wm_setwinner\t-1\n\n\t\twm_announce \"^1Merry ^2Christmas ^7from Baserace! ^3Steal the presents and build your base before Christmas morning!\"",
+    "^NThe Allied Team has completed their Base! Congradulations Allies!": "^NThe Allied Team has completed their Christmas Base! ^1Merry ^2Christmas^N, Allies!",
+    "^NThe Axis Team has completed their Base! Congradulations Axis!": "^NThe Axis Team has completed their Christmas Base! ^1Frohe ^2Weihnachten^N, Axis!",
+    "^NThe Score is Tied!": "^NThe Score is Tied - it's a snowball fight!",
+    "^NThe Axis have a commanding lead!": "^NThe Axis have a commanding lead on the Nice List!",
+    "^NThe Allies have a commanding lead!": "^NThe Allies have a commanding lead on the Nice List!",
+    "^1Alert! ^jAllied Player detected under Axis Base!": "^1Alert! ^jAllied elf detected under Axis Base!",
+    "^DAlert! ^fAxis Player detected under Allied Base!": "^DAlert! ^fAxis elf detected under Allied Base!",
+    "^6The Axis Outpost has been destroyed!": "^6The Axis Outpost has been destroyed - no Christmas grotto for them!",
+    "^5The Allied Outpost has been destroyed!": "^5The Allied Outpost has been destroyed - no Christmas grotto for them!",
+    "^1The Axis have built a Wooden Tower.": "^1The Axis have built a Wooden Tower - a lookout for Santa's sleigh.",
+    "^DThe Allies have built a Wooden Tower.": "^DThe Allies have built a Wooden Tower - a lookout for Santa's sleigh."
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "source_pk3": "~/Documents/ETLegacy/etmain/dlcache/bremen_final.pk3",
+  "source_map": "bremen_final",
+  "target_map": "bremen_final_xmas",
+  "output": "~/Documents/ETLegacy/etmain/bremen_final_xmas.pk3",
+  "seed": 5,
+  "seed_jitter": 2,
+  "santa": true,
+  "lightmap_tint": [0.88, 0.94, 1.10],
+  "fog": [0.80, 0.84, 0.90, 16000],
+  "winter_sky": true,
+  "atmosphere": "T=SNOW,B=5 10,C=0.5,G=0.3 2,BV=50 50,GV=200 200,W=1 2,D=3000",
+  "auto_snow": {
+    "min_up": 0.55,
+    "default_snow": 0.55,
+    "textures": {
+      "bremen/pave1": {"mode": "full"},
+      "bremen/pave2": {"mode": "full"},
+      "bremen/pave3": {"mode": "overlay", "snow": 0.6},
+      "bremen/floor_marble": {"mode": "skip"},
+      "bremen/floor": {"mode": "overlay", "snow": 0.65},
+      "bremen/rubble": {"mode": "overlay", "snow": 0.75},
+      "bremen/vase": {"mode": "skip"},
+      "chat/picture": {"mode": "skip"},
+      "chat/book": {"mode": "skip"},
+      "carpet": {"mode": "skip"},
+      "controlpanel": {"mode": "skip"},
+      "awf_props/tool": {"mode": "skip"}
+    }
+  },
+  "arches": {"min_width": 56, "max_width": 480, "min_height": 96, "max_height": 512},
+  "glow": {"radius": 170, "strength": 0.22},
+  "giftwrap": {
+    "shader": "textures/bremen/heavy_door",
+    "paper": "gift_red",
+    "models": ["*1"]
+  },
+  "extra_seeds": [
+    [2300, -300, 64],
+    [1700, 600, 64],
+    [900, 1400, 64],
+    [200, 1980, 64],
+    [-700, 1800, 64],
+    [-1240, 900, 64],
+    [-2200, -280, 64],
+    [-900, -350, 64],
+    [-1100, -2000, 64],
+    [1100, -900, 64]
+  ],
+  "props": [
+    {"model": "models/mapobjects/xmasify/tree_plain.md3", "origin": [-1168, -124, 240], "angle": 0, "scale": 0.9},
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [-1168, -262, 100], "angle": 10},
+    {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [-1020, -110, 100], "angle": 80},
+
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [-1880, -2370, 100], "angle": 90, "scale": 0.8},
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [-3180, 1195, 130], "angle": 30, "scale": 0.65},
+
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [1580, -540, 100], "angle": 0},
+    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [1900, -600, 100], "angle": 45},
+    {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [2155, -727, 100], "angle": 0},
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [1890, 219, 100], "angle": 30},
+    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [1212, 669, 100], "angle": 60},
+    {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [1066, 1623, 110], "angle": 15},
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [-124, 1771, 100], "angle": 90},
+    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [-439, 1619, 100], "angle": 20},
+    {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [-1428, 668, 100], "angle": 70},
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [-1804, -469, 100], "angle": 0},
+    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [-2630, -445, 100], "angle": 90}
+  ],
+  "auto_props": [
+    {"kind": "tree", "models": ["models/mapobjects/xmasify/tree_plain.md3"],
+     "radius": 110, "height": 240, "scale": 0.65, "spacing": 1400, "count": 8},
+    {"kind": "snowman", "models": ["models/mapobjects/xmasify/snowman.md3"],
+     "radius": 48, "height": 150, "spacing": 1200, "count": 6},
+    {"kind": "presents", "models": ["models/mapobjects/xmasify/presents1.md3",
+                                    "models/mapobjects/xmasify/presents2.md3",
+                                    "models/mapobjects/xmasify/presents3.md3"],
+     "radius": 56, "height": 60, "spacing": 650, "count": 18},
+    {"kind": "candycane", "models": ["models/mapobjects/xmasify/candycane.md3"],
+     "radius": 30, "height": 160, "spacing": 800, "count": 10, "yaw_offset": 90},
+    {"kind": "wreath", "models": ["models/mapobjects/xmasify/wreath.md3"],
+     "radius": 34, "height": 0, "mount_height": 120, "spacing": 450, "count": 36, "yaw_jitter": 0},
+    {"kind": "lights", "models": ["models/mapobjects/xmasify/lights.md3"],
+     "radius": 100, "height": 0, "mount_height": 190, "mount_half_height": 20, "spacing": 450, "count": 36,
+     "yaw_jitter": 0}
+  ],
+  "arena": {
+    "longname": "Bremen ^1X^2m^1a^2s",
+    "briefing": "Christmas Eve in Bremen. The Axis have hoarded the whole town's presents - and a fortune in gold - in the garage by the market.*Allies: blow the gift-wrapped main gate, power up the generator with the keycard, repair the truck and drive Santa's delivery out of town before morning.*Axis: build the truck barriers and keep every present under your own tree!**Original map by DerSaidin, reworked by Sid & Etch - Christmas edition.",
+    "axiswintext": "Axis kept every present in Bremen!**^1Merry ^2Christmas!",
+    "alliedwintext": "Santa's truck got out of Bremen - Christmas is saved!**^1Merry ^2Christmas!"
+  },
+  "script_replace": {
+    "wm_announce \"Allied team has escaped\"": "wm_announce \"Allied team has escaped - the presents are delivered!\"",
+    "wm_announce \"The main gate has been destroyed!\"": "wm_announce \"The main gate has been unwrapped!\"",
+    "wm_announce \"The side door has been destroyed!\"": "wm_announce \"The side door has been blown open - ho ho ho!\"",
+    "wm_announce \"The Allies have captured the keycard. The generator has been started!\"": "wm_announce \"The Allies have used the keycard. The generator is running - the lights are on!\"",
+    "wm_announce \"The Truck has been repaired!\"": "wm_announce \"Santa's truck has been repaired!\"",
+    "wm_announce \"Allied team has gained access to the truck!\"": "wm_announce \"Allied team has gained access to the present truck!\"",
+    "wm_announce \"The Truck has been damaged!\"": "wm_announce \"The present truck has been damaged!\"",
+    "wm_announce \"Truck Barrier #1 has been constructed.\"": "wm_announce \"Truck Barrier #1 has been constructed. Bah, humbug!\"",
+    "wm_announce \"Truck Barrier #1 has been destroyed.\"": "wm_announce \"Truck Barrier #1 has been destroyed - the road is clear for Christmas!\"",
+    "wm_announce \"Truck Barrier #2 has been constructed.\"": "wm_announce \"Truck Barrier #2 has been constructed. Bah, humbug!\"",
+    "wm_announce \"Truck Barrier #2 has been destroyed.\"": "wm_announce \"Truck Barrier #2 has been destroyed - the road is clear for Christmas!\"",
+    "wm_announce \"The Allies have captured the forward bunker!\"": "wm_announce \"The Allies have captured the forward bunker - and its mulled wine!\""
+  }
+}

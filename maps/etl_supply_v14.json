@@ -1,0 +1,90 @@
+{
+  "source_pk3": "~/Documents/ETLegacy/etmain/dlcache/etl_supply_v14.pk3",
+  "source_map": "etl_supply",
+  "target_map": "etl_supply_xmas",
+  "output": "~/Documents/ETLegacy/etmain/etl_supply_xmas.pk3",
+  "seed": 5,
+  "seed_jitter": 2,
+  "santa": true,
+  "trunk_lights": {"drape": {"pattern": "leaves_temperate|foliages/branch_leaves"}},
+  "lightmap_tint": [0.91, 0.97, 1.10],
+  "fog": [0.80, 0.84, 0.90, 18000],
+  "winter_sky": true,
+  "atmosphere": "T=SNOW,B=5 10,C=0.5,G=0.3 2,BV=50 50,GV=200 200,W=1 2,D=3000",
+  "auto_snow": {
+    "min_up": 0.6,
+    "default_snow": 0.55,
+    "textures": {
+      "etl_supply_xmas/_road_border": {"mode": "skip"},
+      "etl_supply_xmas/_road": {"mode": "skip"},
+      "etl_supply_xmas/_sand": {"mode": "skip"},
+      "etl_supply_xmas/rock_autoclip": {"mode": "full"},
+      "metal_misc/diamond_m_01": {"mode": "overlay", "snow": 0.4},
+      "bunker_sd/girder03": {"mode": "overlay", "snow": 0.35},
+      "props/box_": {"mode": "overlay", "snow": 0.75},
+      "town_wood/trenchwood": {"mode": "overlay", "snow": 0.6}
+    }
+  },
+  "arches": {"min_width": 56, "max_width": 480, "min_height": 96, "max_height": 512},
+  "glow": {"radius": 170, "strength": 0.22},
+  "giftwrap": {
+    "shader": "textures/props/sho_box_c03",
+    "paper": "gift_red",
+    "models": ["*36", "*39"]
+  },
+  "extra_seeds": [
+    [-1900, 600, 0],
+    [1990, 600, 192],
+    [1300, -700, 0],
+    [-250, -700, 0],
+    [-2100, 1900, 0]
+  ],
+  "props": [
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [-1760, 330, 0], "angle": 200, "scale": 1.0},
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [1484, -672, 0], "angle": 225, "scale": 0.9},
+    {"model": "models/mapobjects/xmasify/tree_plain.md3", "origin": [2134, 1108, 192], "angle": 300, "scale": 0.7},
+    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [-1900, 600, 0], "angle": 180},
+    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [1990, 580, 192], "angle": 45},
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [-2352, 129, 0], "angle": 0},
+    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [-2032, 289, 0], "angle": 30},
+    {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [728, -1608, -160], "angle": 90},
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [824, -1688, -160], "angle": 160},
+    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [-284, 2064, 239], "angle": 90},
+    {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [-284, 2672, 239], "angle": 270}
+  ],
+  "auto_props": [
+    {"kind": "tree", "models": ["models/mapobjects/xmasify/tree_plain.md3"],
+     "radius": 110, "height": 280, "scale": 0.6, "spacing": 1600, "count": 4},
+    {"kind": "snowman", "models": ["models/mapobjects/xmasify/snowman.md3"],
+     "radius": 48, "height": 150, "spacing": 1200, "count": 5},
+    {"kind": "presents", "models": ["models/mapobjects/xmasify/presents1.md3",
+                                    "models/mapobjects/xmasify/presents2.md3",
+                                    "models/mapobjects/xmasify/presents3.md3"],
+     "radius": 56, "height": 60, "spacing": 600, "count": 22},
+    {"kind": "candycane", "models": ["models/mapobjects/xmasify/candycane.md3"],
+     "radius": 30, "height": 160, "spacing": 800, "count": 10, "yaw_offset": 90},
+    {"kind": "wreath", "models": ["models/mapobjects/xmasify/wreath.md3"],
+     "radius": 34, "height": 0, "mount_height": 120, "spacing": 450, "count": 28, "yaw_jitter": 0},
+    {"kind": "lights", "models": ["models/mapobjects/xmasify/lights.md3"],
+     "radius": 100, "height": 0, "mount_height": 190, "mount_half_height": 20, "spacing": 450, "count": 28,
+     "yaw_jitter": 0}
+  ],
+  "arena": {
+    "longname": "^1ETL ^7Supply Depot ^1X^2m^1a^2s",
+    "briefing": "Christmas Eve on the German border. The Axis are hoarding a huge shipment of gold at a snowed-in supply depot - wrapped up as one giant present.*The Allies have to drive their truck through the snow into the depot, hoist the Golden Present onto it with the crane and get away before morning. The Axis have to defend the Depot and keep their present under the tree for 15 minutes.**Map by ginc*Overhaul by kemon*Christmas edition.",
+    "axiswintext": "The Axis kept their present under the tree!**^1Merry ^2Christmas!",
+    "alliedwintext": "The Allies delivered the Golden Present - Christmas is saved!**^1Merry ^2Christmas!"
+  },
+  "script_replace": {
+    "wm_announce \"The Allies have breached the Forward Bunker Gate!\"": "wm_announce \"The Allies have breached the Forward Bunker Gate - ho ho ho!\"",
+    "wm_announce \"The Allies have breached the Depot Gate!\"": "wm_announce \"The Allies have breached the Depot Gate - Santa is coming in!\"",
+    "wm_announce \"The Crane Controls have been constructed.\"": "wm_announce \"The Crane Controls have been constructed - the elves are ready!\"",
+    "wm_announce \"^1The Crane Controls have been destroyed.\"": "wm_announce \"^1The Crane Controls have been destroyed - the elves are on strike!\"",
+    "wm_announce \"^5The Allies have activated the crane!\"": "wm_announce \"^5The Allies have activated the crane - the present is in the air!\"",
+    "wm_announce \"The Allied Truck is in position!\"": "wm_announce \"The Allied Truck is in position under the crane!\"",
+    "wm_announce \"The Allies have loaded the Gold Crate onto the Truck!\"": "wm_announce \"The Allies have loaded the ^3Golden Present^7 onto the Truck!\"",
+    "wm_announce \"^5The Truck has been repaired!\"": "wm_announce \"^5The Truck has been repaired - jingle all the way!\"",
+    "wm_announce \"^1The Truck has been damaged!\"": "wm_announce \"^1The Truck has been damaged - someone is on the naughty list!\"",
+    "wm_announce \"The Allies have escaped with the Gold Crate!\"": "wm_announce \"^1Ho ho ho! ^7The Allies have escaped with the ^3Golden Present^7!\""
+  }
+}

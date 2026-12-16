@@ -1,0 +1,129 @@
+{
+  "source_pk3": "~/Documents/ETLegacy/etmain/pak0.pk3",
+  "source_map": "fueldump",
+  "target_map": "fueldump_xmas",
+  "output": "~/Documents/ETLegacy/etmain/fueldump_xmas.pk3",
+  "seed": 17,
+  "seed_jitter": 2,
+  "santa": true,
+  "festive_coronas": true,
+  "night": {"darken": 0.6, "tint": [0.82, 0.9, 1.22], "sky": true, "fog": [0.04, 0.05, 0.10, 14000]},
+  "arches": {"min_width": 56, "max_width": 420, "min_height": 96, "max_height": 420},
+  "glow": {"radius": 170, "strength": 0.24},
+  "trunk_lights": {"pattern": "trees_sd/wintertrunk01$", "min_height": 300, "top_margin": 60, "turns_per_100": 0.6, "spacing": 16,
+                   "drape": {"pattern": "trees_sd/winterbranch01$", "loops": [4, 6], "sag": 16}},
+  "path_lights": {"spline": "^spln", "half_width": 170, "post_spacing": 220, "post_height": 40, "sag": 14},
+  "outline_lights": {
+    "regions": [
+      [-3420, -8520, -2850, -8040],
+      [-1190, -8630, -590, -8150],
+      [-2320, -1890, -1780, -1300],
+      [-12310, -6820, -11950, -6060],
+      [-11220, -6870, -11050, -6650],
+      [-10670, -6920, -10310, -6560]
+    ],
+    "min_drop": 150
+  },
+  "giftwrap": [
+    {"paper": "gift_red", "models": ["*23", "*12"], "shader": "textures/doors/heavy_door_01"},
+    {"paper": "gift_green", "models": ["*41", "*42"], "shader": "textures/miltary_door/mdoor_c03"},
+    {"paper": "candy_stripe", "models": ["*3", "*90"], "shader": "textures/xlab_wall/xmetal_c03"},
+    {"paper": "gift_gold", "models": ["*44", "*45"], "shader": "textures/fueldump/door_m01asml_axis"}
+  ],
+  "entity_edits": [
+    {"match": {"scriptname": "fueldump_toi"}, "set": {"shortname": "Grinch's Fuel Dump", "track": "the Grinch's Fuel Dump"}},
+    {"match": {"targetname": "tank_build"}, "set": {"shortname": "Christmas Express", "track": "the Christmas Express"}},
+    {"match": {"scriptname": "footbridge_toi"}, "set": {"shortname": "Jingle Footbridge", "track": "the Jingle Footbridge"}},
+    {"match": {"scriptname": "axistunneltower_toi"}, "set": {"shortname": "Nutcracker Tunnel MG", "track": "the Nutcracker Tunnel MG"}},
+    {"match": {"shortname": "Health and Ammo Cabinets"}, "set": {"shortname": "Milk and Cookies Cabinets", "track": "the Milk and Cookies Cabinets"}},
+    {"match": {"scriptname": "axishqradio_toi"}, "set": {"shortname": "Axis Elf Command Post", "track": "the Axis Elf Command Post"}},
+    {"match": {"scriptname": "alliedhqradio_toi"}, "set": {"shortname": "Allied Elf Command Post", "track": "the Allied Elf Command Post"}}
+  ],
+  "extra_seeds": [
+    [-1236, -8316, 272],
+    [-20, -7484, 254],
+    [-3472, -8252, 378],
+    [-2436, -1616, 560],
+    [-5580, -2060, 496],
+    [-8424, -6488, 208],
+    [-10340, -5912, 176],
+    [-11500, -2260, 547],
+    [-4236, -5636, 236]
+  ],
+  "props": [
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [-1236, -8316, 272], "angle": 0, "scale": 0.6},
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [-1236, -8508, 262], "angle": 30},
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [-20, -7484, 254], "angle": 180, "scale": 0.55},
+    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [-84, -7356, 256], "angle": 200},
+
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [-3472, -8252, 378], "angle": 0, "scale": 0.6},
+    {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [-3472, -8444, 372], "angle": 60},
+    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [-3408, -7932, 370], "angle": 90},
+
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [-4236, -5636, 236], "angle": 45, "scale": 0.6},
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [-4300, -5572, 226], "angle": 120},
+
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [-5260, -1740, 536], "angle": 270, "scale": 0.35},
+    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [-5580, -2060, 496], "angle": 10},
+    {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [-5708, -2124, 496], "angle": 75},
+
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [-2436, -1616, 560], "angle": 315, "scale": 0.6},
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [-2372, -1680, 562], "angle": 160},
+
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [-11500, -2260, 547], "angle": 0, "scale": 0.6},
+    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [-11500, -2388, 532], "angle": 40},
+    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [-10284, -1876, 491], "angle": 270},
+
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [-8424, -6488, 208], "angle": 180},
+    {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [-8424, -6936, 208], "angle": 90},
+    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [-8872, -5656, 304], "angle": 300},
+
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [-10340, -5912, 176], "angle": 135, "scale": 0.65},
+    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [-10724, -5784, 178], "angle": 45}
+  ],
+  "auto_props": [
+    {"kind": "presents", "models": ["models/mapobjects/xmasify/presents1.md3",
+                                    "models/mapobjects/xmasify/presents2.md3",
+                                    "models/mapobjects/xmasify/presents3.md3"],
+     "radius": 56, "height": 60, "spacing": 650, "count": 16},
+    {"kind": "candycane", "models": ["models/mapobjects/xmasify/candycane.md3"],
+     "radius": 30, "height": 160, "spacing": 900, "count": 8, "yaw_offset": 90},
+    {"kind": "snowman", "models": ["models/mapobjects/xmasify/snowman.md3"],
+     "radius": 48, "height": 150, "spacing": 1400, "count": 3},
+    {"kind": "wreath", "models": ["models/mapobjects/xmasify/wreath.md3"],
+     "radius": 34, "height": 0, "mount_height": 120, "spacing": 420, "count": 30, "yaw_jitter": 0},
+    {"kind": "lights", "models": ["models/mapobjects/xmasify/lights.md3"],
+     "radius": 100, "height": 0, "mount_height": 180, "mount_half_height": 20, "spacing": 420, "count": 30,
+     "yaw_jitter": 0}
+  ],
+  "arena": {
+    "longname": "Fuel Dump ^1X^2m^1a^2s",
+    "lmsbriefing": "Christmas Eve at a snowbound Antarctic fuel depot. The trees are lit, the presents are stacked, and only one soldier gets to open them.",
+    "briefing": "Christmas Eve at the bottom of the world. The Grinch's Axis garrison has filled its fuel dump to the brim to run a fleet of snow sleds that will chase Santa's sleigh across the ice and steal every present.*Allies: escort the Churchill 'Christmas Express' - loaded with presents for the front - over the bridge, through the tunnels and into the depot, then blow up the Grinch's Fuel Dump.*Axis: stop the Express with Panzerfausts, grenades, mines and explosives and keep the sled fuel safe until the clock runs out!**Christmas edition.",
+    "axiswintext": "The Christmas Express is stuck in the snow and the Grinch's sleds are fuelled up - Santa will be chased all night!**^1Frohe ^2Weihnachten!",
+    "alliedwintext": "The Grinch's Fuel Dump goes up like Christmas fireworks - his sleds are grounded and Santa flies tonight!**^1Merry ^2Christmas!"
+  },
+  "script_replace": {
+    "\"Allied team has destroyed the Axis Fuel Dump!\"": "\"^1Ho ho ho! ^7The Grinch's Fuel Dump goes up like Christmas fireworks!\"",
+    "\"Allied team has breached the Depot Gates!\"": "\"Allied team has unwrapped the Depot Gates!\"",
+    "\"Allied team has breached the Depot Side Wall!\"": "\"Allied team has breached the Depot Side Wall - someone is on the naughty list!\"",
+    "\"Allied team has breached the Tunnel Doors!\"": "\"The Christmas Express has unwrapped the Tunnel Doors!\"",
+    "\"Allied team has breached the Tunnel Grate!\"": "\"Allied team has breached the candy-striped Tunnel Grate!\"",
+    "\"Allied team has constructed the bridge!\"": "\"Allied team has built the bridge - the Christmas Express can roll!\"",
+    "\"Allied team has reinforced the Bridge!\"": "\"Allied team has reinforced the Bridge with Christmas cheer!\"",
+    "\"Axis team has damaged the Bridge!\"": "\"Axis team has damaged the Bridge - bah, humbug!\"",
+    "\"Axis team has destroyed the Bridge!\"": "\"Axis team has destroyed the Bridge - the Christmas Express is stuck!\"",
+    "\"Allied team has constructed the Foot Bridge!\"": "\"Allied team has constructed the Jingle Footbridge!\"",
+    "\"Axis team has destroyed the Foot Bridge!\"": "\"Axis team has destroyed the Jingle Footbridge!\"",
+    "\"Axis team has constructed the Tunnel MG!\"": "\"Axis team has constructed the Tunnel MG - the nutcracker is on guard!\"",
+    "\"Allied team has destroyed the Tunnel MG!\"": "\"Allied team has destroyed the Tunnel MG - the nutcracker is cracked!\"",
+    "\"Allied team has destroyed the East Axis Base Fortification!\"": "\"Allied team has destroyed the East Axis Base Fortification - coal in the Grinch's stocking!\"",
+    "\"Allied team has destroyed the West Axis Base Fortification!\"": "\"Allied team has destroyed the West Axis Base Fortification - coal in the Grinch's stocking!\"",
+    "\"The Tank has been damaged\"": "\"The Christmas Express has been damaged!\"",
+    "\"The Tank has been repaired\"": "\"The Christmas Express has been repaired - full steam to the depot!\"",
+    "\"Allied Command Post constructed. Charge speed increased!\"": "\"Allied Command Post constructed. Charge speed increased - the elves are working overtime!\"",
+    "\"Axis Command Post constructed. Charge speed increased!\"": "\"Axis Command Post constructed. Charge speed increased - the elves are working overtime!\"",
+    "\"Allied team has destroyed the Axis Command Post!\"": "\"Allied team has destroyed the Axis Command Post - no presents for the Axis!\"",
+    "\"Axis team has destroyed the Allied Command Post!\"": "\"Axis team has destroyed the Allied Command Post - no presents for the Allies!\""
+  }
+}

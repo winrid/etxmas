@@ -1,0 +1,145 @@
+{
+  "source_pk3": "~/Documents/ETLegacy/etmain/venice_ne4.pk3",
+  "source_map": "venice_ne4",
+  "target_map": "venice_ne4_xmas",
+  "output": "~/Documents/ETLegacy/etmain/venice_ne4_xmas.pk3",
+  "seed": 7,
+  "seed_jitter": 2,
+  "santa": true,
+  "lightmap_tint": [1.0, 1.0, 1.0],
+  "night": {"darken": 0.38, "tint": [0.82, 0.9, 1.25], "sky": true, "fog": [0.05, 0.06, 0.12, 15000]},
+  "winter_sky": false,
+  "atmosphere": "T=SNOW,B=5 10,C=0.5,G=0.3 2,BV=50 50,GV=200 200,W=1 2,D=2500",
+  "festive_coronas": true,
+  "trunk_lights": {"pattern": "trunk_temperate", "min_height": 100, "top_margin": 16, "turns_per_100": 1.2, "spacing": 12, "drape": {"pattern": "leaves_temperate"}},
+  "outline_lights": {
+    "regions": [
+      [-2900, 2000, -1300, 3000],
+      [3700, 3700, 4900, 5200],
+      [-4500, -1500, -3300, -500]
+    ],
+    "min_drop": 150, "hook_every": 96, "sag": 12
+  },
+  "auto_snow": {
+    "min_up": 0.6,
+    "default_snow": 0.5,
+    "textures": {
+      "liquids_c1": {"mode": "skip"},
+      "canal_water": {"mode": "skip"},
+      "canal_fog": {"mode": "skip"},
+      "canal_mud": {"mode": "skip"},
+      "_fog": {"mode": "skip"},
+      "skies_c1": {"mode": "skip"},
+      "venice_roof_c1/card_tile_rof1": {"mode": "overlay", "snow": 0.85, "crevice_bias": 0.5},
+      "venice_ase_c1/card_tile_rof1": {"mode": "overlay", "snow": 0.85, "crevice_bias": 0.5},
+      "venice_roof_c1/se_rof2": {"mode": "overlay", "snow": 0.8, "crevice_bias": 0.5},
+      "venice_wall_c1/er_white": {"mode": "overlay", "snow": 0.5, "crevice_bias": 0.8},
+      "venice_floor_c1/courtyard_brick2": {"mode": "overlay", "snow": 0.55, "crevice_bias": 0.8},
+      "venice_floor_c1/sn_grass1": {"mode": "overlay", "snow": 0.7, "crevice_bias": 0.5},
+      "venice_floor_c1/debris": {"mode": "overlay", "snow": 0.6, "crevice_bias": 0.7},
+      "venice_concrete_c1": {"mode": "overlay", "snow": 0.5, "crevice_bias": 0.8},
+      "venice_wood_c1": {"mode": "overlay", "snow": 0.45},
+      "metal_misc/ametal_m03": {"mode": "overlay", "snow": 0.45, "crevice_bias": 0.8},
+      "textures/props/box": {"mode": "overlay", "snow": 0.6},
+      "textures/props/barrel": {"mode": "overlay", "snow": 0.6},
+      "venice_canvas": {"mode": "overlay", "snow": 0.6},
+      "venice_props_c1/tarp": {"mode": "overlay", "snow": 0.6},
+      "venice_props_c1/piano_top": {"mode": "skip"},
+      "c1_xtile": {"mode": "skip"},
+      "office_tile_floor": {"mode": "skip"},
+      "office_wood_floor": {"mode": "skip"},
+      "card_tile_flr1": {"mode": "skip"},
+      "carpet": {"mode": "skip"},
+      "bedlinen": {"mode": "skip"},
+      "camp_map": {"mode": "skip"},
+      "chat/book": {"mode": "skip"},
+      "xpanel": {"mode": "skip"},
+      "mesh_c03": {"mode": "skip"}
+    }
+  },
+  "arches": {"min_width": 56, "max_width": 420, "min_height": 96, "max_height": 448},
+  "glow": {"radius": 175, "strength": 0.25},
+  "giftwrap": [
+    {"paper": "gift_red", "models": ["*45"]},
+    {"paper": "gift_green", "models": ["*58"]},
+    {"paper": "gift_gold", "models": ["*88"]},
+    {"paper": "candy_stripe", "models": ["*85"]},
+    {"paper": "gift_blue", "models": ["*71", "*92"]}
+  ],
+  "entity_edits": [
+    {"match": {"classname": "team_CTF_redflag"}, "set": {"message": "Santa's Relic"}},
+    {"match": {"scriptname": "relic_toi"}, "set": {"shortname": "Santa's Relic", "track": "Santa's Relic"}},
+    {"match": {"scriptname": "tank_build"}, "set": {"shortname": "Churchill Rudolph", "track": "the Churchill Rudolph"}},
+    {"match": {"scriptname": "boat_build"}, "set": {"shortname": "Santa's Speedboat", "track": "Santa's Speedboat"}},
+    {"match": {"scriptname": "libdoors_toi"}, "set": {"track": "the gift-wrapped Library Doors"}},
+    {"match": {"scriptname": "side_entrance_toi"}, "set": {"track": "the gift-wrapped Side Entrance"}},
+    {"match": {"scriptname": "lib_side_wall_toi"}, "set": {"track": "the gift-wrapped Library Side Wall"}},
+    {"match": {"scriptname": "tankbarrier_toi"}, "set": {"track": "the candy-striped Tank Barrier"}}
+  ],
+  "extra_seeds": [
+    [-3870, -926, -168],
+    [-2196, 2498, -202],
+    [-1846, 2398, -212],
+    [226, 1329, -160],
+    [2186, 998, -224],
+    [2836, 848, -224],
+    [3758, 3600, -224],
+    [4450, 4750, -200],
+    [4500, 4000, -216],
+    [4993, 2377, -240]
+  ],
+  "props": [
+    {"model": "models/mapobjects/xmasify/tree_plain.md3", "origin": [-3870, -926, -168], "angle": 270, "scale": 0.5},
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [-3820, -900, -168], "angle": 30},
+
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [-2196, 2498, -202], "angle": 300, "scale": 0.6},
+    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [-2130, 2470, -202], "angle": 80},
+    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [-1846, 2398, -212], "angle": 200},
+
+    {"model": "models/mapobjects/xmasify/tree_plain.md3", "origin": [2186, 998, -224], "angle": 45, "scale": 0.55},
+    {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [2236, 1020, -224], "angle": 120},
+
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [3758, 3600, -224], "angle": 180, "scale": 0.6},
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [3800, 3640, -224], "angle": 250},
+
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [4450, 4750, -200], "angle": 90, "scale": 0.6},
+    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [4400, 4720, -200], "angle": 15},
+    {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [4500, 4720, -200], "angle": 160}
+  ],
+  "auto_props": [
+    {"kind": "snowman", "models": ["models/mapobjects/xmasify/snowman.md3"],
+     "radius": 48, "height": 150, "spacing": 1100, "count": 6},
+    {"kind": "presents", "models": ["models/mapobjects/xmasify/presents1.md3",
+                                    "models/mapobjects/xmasify/presents2.md3",
+                                    "models/mapobjects/xmasify/presents3.md3"],
+     "radius": 56, "height": 60, "spacing": 550, "count": 20},
+    {"kind": "candycane", "models": ["models/mapobjects/xmasify/candycane.md3"],
+     "radius": 30, "height": 160, "spacing": 800, "count": 10, "yaw_offset": 90},
+    {"kind": "wreath", "models": ["models/mapobjects/xmasify/wreath.md3"],
+     "radius": 34, "height": 0, "mount_height": 120, "spacing": 380, "count": 40, "yaw_jitter": 0},
+    {"kind": "lights", "models": ["models/mapobjects/xmasify/lights.md3"],
+     "radius": 100, "height": 0, "mount_height": 190, "mount_half_height": 20, "spacing": 380, "count": 40,
+     "yaw_jitter": 0}
+  ],
+  "arena": {
+    "longname": "Venice ^1X^2m^1a^2s",
+    "briefing": "Venice by chavo one - Christmas edition.*It is Christmas Eve and snow is falling on the canals. The Axis and the Italians will exchange an ancient relic under the lantern-lit arches tonight.**^4Allies^7: drive the Churchill Rudolph through the snowy calli, unwrap the Library, take Santa's Relic and escape across the lagoon in Santa's Speedboat!**^1Axis^7: keep the relic under your tree and the lagoon frozen shut!",
+    "axiswintext": "The Allied spies are frozen out of Venice - they get coal this year!**^1Buon ^2Natale!",
+    "alliedwintext": "Santa's Speedboat races across the lagoon with the Relic - Christmas is saved!**^1Buon ^2Natale!"
+  },
+  "script_replace": {
+    "wm_set_round_timelimit\t30": "wm_set_round_timelimit\t30\n\t\twm_announce \"^1Buon ^2Natale ^7from Venice! ^3Santa's Relic waits in the Library.\"",
+    "wm_announce \"Allied team escaped with the Relic!\"": "wm_announce \"^1Ho ho ho! ^7Allied team escaped with Santa's Relic!\"",
+    "wm_announce \"Allied team has captured the Outpost!\"": "wm_announce \"Allied team has captured the Outpost - and its mulled wine!\"",
+    "wm_announce \"The Tank is past the Tank Barrier!\"": "wm_announce \"Rudolph the Churchill is past the Tank Barrier!\"",
+    "wm_announce \"The Tank has been repaired\"": "wm_announce \"The Churchill Rudolph has been repaired - his nose is glowing again!\"",
+    "wm_announce \"The Tank has been damaged\"": "wm_announce \"The Churchill Rudolph has been damaged!\"",
+    "wm_announce \"Allied team has destroyed the Library Doors!\"": "wm_announce \"Allied team has unwrapped the Library Doors!\"",
+    "wm_announce \"The Allies have stolen the boat!\"": "wm_announce \"The Allies have stolen Santa's Speedboat!\"",
+    "wm_announce \"Allied team has secured the Relic!\"": "wm_announce \"Allied team has loaded Santa's Relic into the sleigh... er, speedboat!\"",
+    "wm_announce\t\"Tank Barrier has been constructed.\"": "wm_announce\t\"Tank Barrier has been constructed. Bah, humbug!\"",
+    "wm_announce\t\"Tank Barrier has been destroyed.\"": "wm_announce\t\"The candy-striped Tank Barrier has been destroyed!\"",
+    "wm_announce \"Allies have destroyed the Side Entrance!\"": "wm_announce \"Allies have unwrapped the Side Entrance!\"",
+    "wm_announce \"Allies have destroyed the Library Side Wall!\"": "wm_announce \"Allies have unwrapped the Library Side Wall!\""
+  }
+}

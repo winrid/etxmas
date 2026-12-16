@@ -1,0 +1,126 @@
+{
+  "source_pk3": "~/Documents/ETLegacy/etmain/dlcache/supplydepot2.pk3",
+  "source_map": "supplydepot2",
+  "target_map": "supplydepot2_xmas",
+  "output": "~/Documents/ETLegacy/etmain/supplydepot2_xmas.pk3",
+  "seed": 7,
+  "seed_jitter": 2,
+  "santa": true,
+  "festive_coronas": true,
+  "trunk_lights": {"pattern": "trunk_temperate", "min_height": 100, "top_margin": 16, "turns_per_100": 1.2, "spacing": 12, "drape": {"pattern": "leaves_temperate"}},
+  "outline_lights": {
+    "regions": [
+      [-2420, -330, -1880, 420],
+      [2316, 588, 2828, 972],
+      [240, -1980, 1250, -960]
+    ],
+    "min_drop": 150
+  },
+  "path_lights": {"pattern": "radar/(border)?road", "post_spacing": 220, "sag": 16},
+  "lightmap_tint": [0.90, 0.96, 1.10],
+  "fog": [0.80, 0.84, 0.90, 17000],
+  "winter_sky": true,
+  "atmosphere": "T=SNOW,B=5 10,C=0.5,G=0.3 2,BV=50 50,GV=200 200,W=1 2,D=3000",
+  "auto_snow": {
+    "min_up": 0.6,
+    "default_snow": 0.55,
+    "textures": {
+      "common/": {"mode": "skip"},
+      "alpha/": {"mode": "skip"},
+      "xgrid": {"mode": "skip"},
+      "bedlinen": {"mode": "skip"},
+      "radar/road": {"mode": "skip"},
+      "radar/borderroad": {"mode": "skip"},
+      "ginc/grass": {"mode": "full"},
+      "temperate_sd/dirt3": {"mode": "overlay", "snow": 0.25, "crevice_bias": 0.8},
+      "temprock_clip": {"mode": "overlay", "snow": 0.8, "crevice_bias": 0.4},
+      "mroof_m01a": {"mode": "overlay", "snow": 0.8},
+      "castle_wood/cwood_c10": {"mode": "overlay", "snow": 0.6},
+      "wood/wood_": {"mode": "overlay", "snow": 0.6},
+      "props/box": {"mode": "overlay", "snow": 0.75},
+      "props/sho_box": {"mode": "overlay", "snow": 0.75},
+      "diamond_c_01b": {"mode": "overlay", "snow": 0.4},
+      "bunker_sd/girder03": {"mode": "overlay", "snow": 0.35},
+      "concrete_c07bcmp": {"mode": "overlay", "snow": 0.5, "crevice_bias": 0.8}
+    }
+  },
+  "arches": {"min_width": 56, "max_width": 448, "min_height": 96, "max_height": 448},
+  "glow": {"radius": 170, "strength": 0.22},
+  "giftwrap": [
+    {"paper": "gift_red", "models": ["*1"], "shader": "textures/miltary_door/mdoor_c03"},
+    {"paper": "gift_green", "models": ["*3"], "shader": "textures/miltary_door/mdoor_c03"},
+    {"paper": "gift_gold", "models": ["*10", "*11"], "shader": "textures/miltary_wall/concrete_c05"},
+    {"paper": "candy_stripe", "models": ["*16"], "shader": "textures/castle_wood/cwood_c10"},
+    {"paper": "candy_stripe", "models": ["*34"], "shader": "textures/miltary_wall/mroof_m01a"}
+  ],
+  "extra_seeds": [
+    [-1860, -110, 0],
+    [-1676, 328, 0],
+    [1460, -604, 0],
+    [2596, 396, 192],
+    [124, 2828, -128],
+    [-640, 1900, -128]
+  ],
+  "props": [
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [-1676, 328, 0], "angle": 200, "scale": 0.9},
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [1476, -620, 0], "angle": 225, "scale": 0.75},
+    {"model": "models/mapobjects/xmasify/tree_plain.md3", "origin": [2016, 524, 192], "angle": 300, "scale": 0.65},
+    {"model": "models/mapobjects/xmasify/tree_plain.md3", "origin": [124, 2828, -128], "angle": 250, "scale": 0.65},
+    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [-1860, -110, 0], "angle": 180},
+    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [2596, 396, 192], "angle": 90},
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [-2340, 154, 0], "angle": 0},
+    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [-2364, -38, 0], "angle": 30},
+    {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [820, -1664, -160], "angle": 90},
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [868, -1964, -160], "angle": 160},
+    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [-275, 2060, 240], "angle": 90},
+    {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [-275, 2684, 240], "angle": 270},
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [2230, 760, 192], "angle": 0},
+    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [40, 2780, -128], "angle": 45}
+  ],
+  "auto_props": [
+    {"kind": "tree", "models": ["models/mapobjects/xmasify/tree_plain.md3"],
+     "radius": 110, "height": 280, "scale": 0.6, "spacing": 1600, "count": 4},
+    {"kind": "snowman", "models": ["models/mapobjects/xmasify/snowman.md3"],
+     "radius": 48, "height": 150, "spacing": 1200, "count": 4},
+    {"kind": "presents", "models": ["models/mapobjects/xmasify/presents1.md3",
+                                    "models/mapobjects/xmasify/presents2.md3",
+                                    "models/mapobjects/xmasify/presents3.md3"],
+     "radius": 56, "height": 60, "spacing": 600, "count": 20},
+    {"kind": "candycane", "models": ["models/mapobjects/xmasify/candycane.md3"],
+     "radius": 30, "height": 160, "spacing": 800, "count": 10, "yaw_offset": 90},
+    {"kind": "wreath", "models": ["models/mapobjects/xmasify/wreath.md3"],
+     "radius": 34, "height": 0, "mount_height": 120, "spacing": 450, "count": 28, "yaw_jitter": 0},
+    {"kind": "lights", "models": ["models/mapobjects/xmasify/lights.md3"],
+     "radius": 100, "height": 0, "mount_height": 190, "mount_half_height": 20, "spacing": 450, "count": 26,
+     "yaw_jitter": 0}
+  ],
+  "entity_edits": [
+    {"match": {"scriptname": "truck_obj_inf"}, "set": {"track": "Santa's Truck"}},
+    {"match": {"classname": "trigger_objective_info", "track": "the Forward Bunker Gate"}, "set": {"track": "the gift-wrapped Forward Bunker Gate"}},
+    {"match": {"classname": "trigger_objective_info", "track": "the Depot Gate"}, "set": {"track": "the gift-wrapped Depot Gate"}}
+  ],
+  "arena": {
+    "longname": "^7Supply Depot ^1X^2m^1a^2s",
+    "briefing": "Christmas Eve on the German border. The Axis are hoarding a huge shipment of gold at a snowed-in supply depot - Santa's Gold, waiting under the crane like one giant present.*The Allies have to drive their truck through the snow, unwrap the depot, hoist the gold onto the truck with the crane and get away before morning. The Axis have to defend the Depot and keep their present for 15 minutes.**Map by ginc. Christmas edition.",
+    "axiswintext": "The Axis kept their present under the tree!**^1Frohe ^2Weihnachten!",
+    "alliedwintext": "The Allies delivered Santa's Gold - Christmas is saved!**^1Merry ^2Christmas!"
+  },
+  "script_replace": {
+    "\t\twm_teamvoiceannounce 1 \"allies_bunker_capture\"": "\t\twm_teamvoiceannounce 1 \"allies_bunker_capture\"\r\n\t\twm_announce \"^1Merry ^2Christmas ^7from the snowy Supply Depot!\"",
+    "\"The Axis have captured the forward bunker!\"": "\"The Axis have captured the forward bunker - back to the warm fire!\"",
+    "\"The Allies have captured the forward bunker!\"": "\"The Allies have captured the forward bunker and its hot cocoa!\"",
+    "\"The Allies have breached the Forward Bunker Gate!\"": "\"The Allies have unwrapped the Forward Bunker Gate - ho ho ho!\"",
+    "\"The Allies have breached the Depot Gate!\"": "\"The Allies have unwrapped the Depot Gate - Santa is coming in!\"",
+    "\"The Allies have breached the Depot's west wall!\"": "\"The Allies have unwrapped the Depot's west wall!\"",
+    "\"The Allies have breached the Depot's east wall!\"": "\"The Allies have unwrapped the Depot's east wall!\"",
+    "\"The Depot Fence has been constructed.\"": "\"The Depot Fence has been constructed - no peeking at the presents!\"",
+    "\"Allied Command Post constructed. Charge speed increased!\"": "\"Allied Command Post constructed - hot cocoa for everyone! Charge speed increased!\"",
+    "\"Axis Command Post constructed. Charge speed increased!\"": "\"Axis Command Post constructed - hot cocoa for everyone! Charge speed increased!\"",
+    "\"The Crane Controls have been constructed.\"": "\"The Crane Controls have been constructed - the elves are ready!\"",
+    "\"The Crane Controls have been destroyed.\"": "\"The Crane Controls have been destroyed - the elves are on strike!\"",
+    "\"The Allies have activated the crane!\"": "\"The Allies have activated the crane - the present is in the air!\"",
+    "\"The Allies have loaded the Gold Crate onto the Truck!\"": "\"The Allies have loaded ^3Santa's Gold^7 onto the Truck!\"",
+    "\"The Allied Truck is in position!\"": "\"The Allied Truck is in position under the crane!\"",
+    "\"The Allies have escaped with the Gold Crate!\"": "\"^1Ho ho ho! ^7The Allies have escaped with ^3Santa's Gold^7!\""
+  }
+}

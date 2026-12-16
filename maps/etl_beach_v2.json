@@ -1,0 +1,83 @@
+{
+  "source_pk3": "~/Documents/ETLegacy/etmain/dlcache/etl_beach_v2.pk3",
+  "source_map": "etl_beach",
+  "target_map": "etl_beach_xmas",
+  "output": "~/Documents/ETLegacy/etmain/etl_beach_xmas.pk3",
+  "seed": 5,
+  "seed_jitter": 2,
+  "santa": true,
+  "lightmap_tint": [0.98, 0.98, 1.0],
+  "fog": [0.14, 0.16, 0.22, 30000],
+  "winter_sky": false,
+  "atmosphere": "T=SNOW,B=5 10,C=0.5,G=0.3 2,BV=50 50,GV=200 200,W=1 2,D=4000",
+  "auto_snow": {
+    "min_up": 0.65,
+    "default_snow": 0.55,
+    "textures": {
+      "sanddark": {"mode": "skip"},
+      "mxsand0": {"mode": "skip"},
+      "water": {"mode": "skip"},
+      "paper_top": {"mode": "skip"},
+      "concrete_c07bcmp": {"mode": "overlay", "snow": 0.75},
+      "diamond_m_02": {"mode": "overlay", "snow": 0.6}
+    }
+  },
+  "arches": {"min_width": 56, "max_width": 320, "min_height": 96, "max_height": 320},
+  "glow": {"radius": 170, "strength": 0.25},
+  "giftwrap": {
+    "shader": "textures/assault_rock/concrete_cammo_m01_rf",
+    "paper": "gift_red",
+    "models": ["*6"]
+  },
+  "replace_models": {
+    "team_CTF_redflag": "models/mapobjects/xmasify/bauble.md3"
+  },
+  "floor_shaders": [
+    "textures/miltary_wall/concrete_c07bcmp",
+    "textures/assault_rock/ground_c07a"
+  ],
+  "extra_seeds": [
+    [3260, 1760, 470],
+    [3480, 1860, 530],
+    [2700, 1330, 910],
+    [2600, 3200, 1170],
+    [3300, 3080, 1170]
+  ],
+  "props": [
+    {"model": "models/mapobjects/xmasify/tree.md3", "origin": [-1220, -2320, 520], "angle": 45, "scale": 0.75},
+    {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [-1300, -2180, 520], "angle": 30},
+    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [-2400, 2074, 84], "angle": 0, "drop": false},
+    {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [-2181, 3489, 84], "angle": 135, "drop": false},
+    {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [3500, 1870, 530], "angle": 200},
+    {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [1866, 2192, 600], "angle": 0}
+  ],
+  "auto_props": [
+    {"kind": "presents", "models": ["models/mapobjects/xmasify/presents1.md3",
+                                    "models/mapobjects/xmasify/presents2.md3",
+                                    "models/mapobjects/xmasify/presents3.md3"],
+     "radius": 56, "height": 60, "spacing": 700, "count": 12},
+    {"kind": "candycane", "models": ["models/mapobjects/xmasify/candycane.md3"],
+     "radius": 30, "height": 160, "spacing": 900, "count": 6, "yaw_offset": 90},
+    {"kind": "wreath", "models": ["models/mapobjects/xmasify/wreath.md3"],
+     "radius": 34, "height": 0, "mount_height": 120, "spacing": 450, "count": 18, "yaw_jitter": 0},
+    {"kind": "lights", "models": ["models/mapobjects/xmasify/lights.md3"],
+     "radius": 100, "height": 0, "mount_height": 190, "mount_half_height": 20, "spacing": 450, "count": 18,
+     "yaw_jitter": 0}
+  ],
+  "arena": {
+    "longname": "^1ETL ^7Beach Invasion ^1X^2m^1a^2s",
+    "briefing": "Christmas Eve on the Atlantic Wall. Under cover of a blizzard the Allies raid the coast: unwrap the Sea Wall or Side Entrance, steal Santa's Naughty List and radio it to the North Pole. The Axis must keep the List safe.**Christmas edition of suber's ETL remaster.",
+    "axiswintext": "The Axis held the snowy Atlantic Wall and kept Santa's Naughty List locked away. The Allies get coal this year!**^1Merry ^2Christmas!",
+    "alliedwintext": "Fuelled by hot cocoa, the Allies radioed Santa's Naughty List to the North Pole. Every Axis name on it gets coal!**^1Merry ^2Christmas!"
+  },
+  "script_replace": {
+    "\"Allies have transmitted the Documents!\"": "\"^7Allies have radioed Santa's ^1Naughty List ^7to the North Pole!\"",
+    "\"The Side Wall has been breached!\"": "\"^7The Sea Wall has been ^1unwrapped^7!\"",
+    "\"The Side Entrance has been breached!\"": "\"^7The Side Entrance has been ^1unwrapped^7!\"",
+    "\"Documents dropped!\"": "\"^7The ^1Naughty List ^7has been dropped in the snow!\"",
+    "\"Axis reclaimed the Forward Bunker!\"": "\"^7Axis reclaimed the Forward Bunker - and the cocoa!\"",
+    "\"Allies captured the Forward Bunker!\"": "\"^7Allies captured the Forward Bunker - ^1Ho ho ho!\"",
+    "\"Allied Command Post constructed. Charge speed increased!\"": "\"Allied Command Post (and Santa's grotto) constructed. Charge speed increased!\"",
+    "\"Axis Command Post constructed. Charge speed increased!\"": "\"Axis Command Post (and Krampus' lair) constructed. Charge speed increased!\""
+  }
+}
