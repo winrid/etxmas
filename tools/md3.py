@@ -201,17 +201,17 @@ def sphere(shader, radius, segments=12, rings=8, z0=0.0):
 
 
 def bulb(shader, radius):
-    """A string-light bulb: an octahedron stretched along Z (6 verts, 8 tris). Maps carry tens of
-    thousands of bulbs, and a lathed sphere (35 verts) per bulb ran the 32-bit client out of memory."""
+    """A string-light bulb: a tetrahedron (4 verts, 4 tris), tip down like a hanging bulb.
+    Maps carry tens of thousands of bulbs, and ET copies all of a map's MD3 data into a 24 MB
+    model cache when the map ends (r_cache); a lathed sphere per bulb overflowed it."""
     m = Mesh(shader)
-    pts = [(radius, 0, 0), (0, radius, 0), (-radius, 0, 0), (0, -radius, 0)]
-    ring = [m.vert(p, p, (0.25 * k, 0.5)) for k, p in enumerate(pts)]
-    top = m.vert((0, 0, radius * 1.3), (0, 0, 1), (0.5, 0))
-    bot = m.vert((0, 0, -radius * 1.3), (0, 0, -1), (0.5, 1))
-    for k in range(4):
-        a, b = ring[k], ring[(k + 1) % 4]
-        m.tri(top, b, a)
-        m.tri(bot, a, b)
+    ring = [m.vert((radius * math.cos(a), radius * math.sin(a), radius * 0.4),
+                   (math.cos(a), math.sin(a), 0.3), (k / 3.0, 0.3))
+            for k, a in enumerate(2 * math.pi * k / 3 for k in range(3))]
+    tip = m.vert((0, 0, -radius * 1.4), (0, 0, -1), (0.5, 1))
+    for k in range(3):
+        m.tri(tip, ring[k], ring[(k + 1) % 3])
+    m.tri(ring[0], ring[2], ring[1])
     return m
 
 
@@ -231,6 +231,38 @@ def box(shader, sx, sy, sz, uv_mode="face"):
         ids = [m.vert(p, n, uv) for p, uv in zip(quad, [(0, 1), (1, 1), (1, 0), (0, 0)])]
         m.tri(ids[0], ids[2], ids[1])
         m.tri(ids[0], ids[3], ids[2])
+    return m
+
+
+def wire(shader, path, radius, v_per_unit=1 / 20.0):
+    """A light-string wire: a 3-sided tube with no UV seam (3 verts and 6 tris per knot; the
+    wire texture is plain, so the seam column of tube() is wasted)."""
+    m = Mesh(shader)
+    path = [np.array(p, float) for p in path]
+    rows, dist, side = [], 0.0, None
+    for k, p in enumerate(path):
+        t = path[min(k + 1, len(path) - 1)] - path[max(k - 1, 0)]
+        t /= np.linalg.norm(t)
+        if side is None:
+            ref = np.array([0, 0, 1.0]) if abs(t[2]) < 0.9 else np.array([1.0, 0, 0])
+            side = np.cross(t, ref)
+        else:
+            side = side - t * np.dot(side, t)
+        side /= np.linalg.norm(side)
+        up = np.cross(side, t)
+        if k:
+            dist += np.linalg.norm(p - path[k - 1])
+        row = []
+        for j in range(3):
+            a = 2 * math.pi * j / 3
+            n = side * math.cos(a) + up * math.sin(a)
+            row.append(m.vert(p + n * radius, n, (j / 3.0, dist * v_per_unit)))
+        rows.append(row)
+    for r0, r1 in zip(rows, rows[1:]):
+        for j in range(3):
+            a, b, c, d = r0[j], r0[(j + 1) % 3], r1[(j + 1) % 3], r1[j]
+            m.tri(a, b, c)
+            m.tri(a, c, d)
     return m
 
 

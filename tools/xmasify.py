@@ -33,6 +33,7 @@ import texgen as tg
 import towers
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+MD3_BUDGET_MB = 12.0  # of ET's 24 MB model cache; see the check after the pk3 is written
 PAK1 = os.path.join(os.path.dirname(tg.PAK0), "pak1.pk3")
 PAK2 = os.path.join(os.path.dirname(tg.PAK0), "pak2.pk3")
 
@@ -1027,6 +1028,11 @@ def run(cfg_path, out_path=None):
     out_path = out_path or cfg["output"]
     out.write(os.path.expanduser(out_path))
     print("wrote", out_path, "%.1f MB" % (os.path.getsize(os.path.expanduser(out_path)) / 1e6))
+    # when a map ends, ET copies every MD3 it used into a 24 MB model cache (r_cache); going
+    # over crashes the client with "VirtualAlloc commit failed". Stock player, weapon and item
+    # models need room too, so keep this map's own MD3s well under it.
+    md3_mb = sum(len(v) for k, v in out.files.items() if k.lower().endswith(".md3")) / 1e6
+    print("%sMD3 data: %.1f MB (ET's model cache is 24 MB)" % ("WARNING: " if md3_mb > MD3_BUDGET_MB else "", md3_mb))
 
 
 if __name__ == "__main__":

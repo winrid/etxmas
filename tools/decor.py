@@ -146,7 +146,7 @@ def _swag_string(points, hook_every, sag, bulb_spacing, kinds, light_size=20, bu
     seg = np.linalg.norm(np.diff(points, axis=0), axis=1)
     cum = np.concatenate([[0], np.cumsum(seg)])
     total = cum[-1]
-    s = np.linspace(0, total, max(4, int(total / 12)))  # wire knots; finer bloats the models
+    s = np.linspace(0, total, max(4, int(total / 20)))  # wire knots; finer bloats the models
     if hook_every is not None:  # knots on the hooks too, so the swags keep their sharp tops
         s = np.union1d(s, np.arange(0, total, hook_every))
     path = np.stack([np.interp(s, cum, points[:, k]) for k in range(3)], -1)
@@ -175,7 +175,7 @@ def _swag_string(points, hook_every, sag, bulb_spacing, kinds, light_size=20, bu
     path[:, 2] -= sag * span * 4 * t * (1 - t)
     origin = path.mean(0)
     local = path - origin
-    parts = [([md3.tube(props._sh("wire"), [tuple(p) for p in local], 0.8, 3, 1 / 20.0)], None)]
+    parts = [([md3.wire(props._sh("wire"), [tuple(p) for p in local], 0.8)], None)]
     pc = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(local, axis=0), axis=1))])
     bulbs = []
     for i, d in enumerate(np.arange(bulb_spacing / 2, pc[-1], bulb_spacing)):
@@ -655,7 +655,7 @@ def trunk_light_models(bsp, cfg, lib=None, log=print):
         # stop below the crown: palm trunks thin out where the fronds start
         z_lo, z_hi = cl[0, 0] + 6 + rng.uniform(0, 14), cl[-1, 0] - cfg.get("top_margin", 16)
         z_hi -= rng.uniform(0, 0.2) * (z_hi - z_lo)
-        zs = np.linspace(z_lo, z_hi, max(30, int((z_hi - z_lo) / 5)))
+        zs = np.linspace(z_lo, z_hi, max(24, int((z_hi - z_lo) / 9)))
         cx = np.interp(zs, cl[:, 0], cl[:, 1])
         cy = np.interp(zs, cl[:, 0], cl[:, 2])
         rr = np.interp(zs, cl[:, 0], cl[:, 3]) + 2.5
@@ -664,7 +664,7 @@ def trunk_light_models(bsp, cfg, lib=None, log=print):
         path = np.stack([cx + np.cos(ang) * rr, cy + np.sin(ang) * rr, zs], 1)
         origin = np.array([cx[0], cy[0], z_lo])
         local = path - origin
-        parts = [([md3.tube(props._sh("wire"), [tuple(p) for p in local], 0.7, 3, 1 / 20.0)], None)]
+        parts = [([md3.wire(props._sh("wire"), [tuple(p) for p in local], 0.7)], None)]
         cum = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(local, axis=0), axis=1))])
         tree_kinds = _scheme(rng, kinds)
         for i, s in enumerate(np.arange(3, cum[-1], spacing * rng.uniform(0.85, 1.25))):

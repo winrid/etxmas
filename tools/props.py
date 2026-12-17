@@ -300,11 +300,11 @@ def _drape(hooks, sag, spacing, kinds, r, bulbs, light_size=22):
     for a, b in zip(hooks, hooks[1:]):
         dist = np.linalg.norm(b - a)
         s = sag * r.uniform(0.6, 1.4) * dist / 60.0
-        for t in np.linspace(0, 1, max(4, int(dist / 12)))[:-1]:
+        for t in np.linspace(0, 1, max(4, int(dist / 20)))[:-1]:
             path.append(a + (b - a) * t - np.array([0, 0, s * 4 * t * (1 - t)]))
     path.append(hooks[-1])
     path = np.array(path)
-    parts = [([md3.tube(_sh("wire"), [tuple(p) for p in path], 0.7, 3, 1 / 20.0)], None)]
+    parts = [([md3.wire(_sh("wire"), [tuple(p) for p in path], 0.7)], None)]
     cum = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))])
     for i, s in enumerate(np.arange(spacing / 2, cum[-1], spacing)):
         p = np.array([np.interp(s, cum, path[:, k]) for k in range(3)]) - [0, 0, 2]
