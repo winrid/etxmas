@@ -300,16 +300,16 @@ def _drape(hooks, sag, spacing, kinds, r, bulbs, light_size=22):
     for a, b in zip(hooks, hooks[1:]):
         dist = np.linalg.norm(b - a)
         s = sag * r.uniform(0.6, 1.4) * dist / 60.0
-        for t in np.linspace(0, 1, max(4, int(dist / 6)))[:-1]:
+        for t in np.linspace(0, 1, max(4, int(dist / 12)))[:-1]:
             path.append(a + (b - a) * t - np.array([0, 0, s * 4 * t * (1 - t)]))
     path.append(hooks[-1])
     path = np.array(path)
-    parts = [([md3.tube(_sh("wire"), [tuple(p) for p in path], 0.7, 4, 1 / 20.0)], None)]
+    parts = [([md3.tube(_sh("wire"), [tuple(p) for p in path], 0.7, 3, 1 / 20.0)], None)]
     cum = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))])
     for i, s in enumerate(np.arange(spacing / 2, cum[-1], spacing)):
         p = np.array([np.interp(s, cum, path[:, k]) for k in range(3)]) - [0, 0, 2]
         kind = kinds[i % len(kinds)]
-        parts.append(([md3.sphere(bulb_shader(kind), 1.8, 6, 4)], transform(offset=tuple(p))))
+        parts.append(([md3.bulb(bulb_shader(kind), 1.8)], transform(offset=tuple(p))))
         parts.append(([md3.sprite_quad(_sh(kind), light_size)], transform(offset=tuple(p))))
         if bulbs is not None:
             bulbs.append((*p, *LIGHTS[kind][0], 0.4))
@@ -454,7 +454,7 @@ def xmas_tree(seed=1, height=380.0, with_gifts=True, bulbs=None, light_spacing=1
         side = np.array([-math.sin(yaw), math.cos(yaw), 0.0])
         p = p + side * r.uniform(-0.2, 0.2) * L * 0.5 + [0, 0, 2.5]
         kind = light_kinds[int(r.integers(len(light_kinds)))]
-        parts.append(([md3.sphere(bulb_shader(kind), 1.9, 6, 4)], transform(offset=tuple(p))))
+        parts.append(([md3.bulb(bulb_shader(kind), 1.9)], transform(offset=tuple(p))))
         parts.append(([md3.sprite_quad(_sh(kind), 24)], transform(offset=tuple(p))))
         if bulbs is not None:
             bulbs.append((*p, *LIGHTS[kind][0], 0.5))
@@ -579,7 +579,7 @@ def light_string(width=192.0, swags=3, sag=18.0, bulbs=None):
         t = (y - a) / (width / swags)
         z = -sag * 4 * t * (1 - t) - 3
         kind = light_kinds[i % len(light_kinds)]
-        parts.append(([md3.sphere(bulb_shader(kind), 1.8, 6, 4)], transform(offset=(4, y, z))))
+        parts.append(([md3.bulb(bulb_shader(kind), 1.8)], transform(offset=(4, y, z))))
         parts.append(([md3.sprite_quad(_sh(kind), 22)], transform(offset=(5, y, z))))
         if bulbs is not None:
             bulbs.append((5, y, z, *LIGHTS[kind][0], 1.0))

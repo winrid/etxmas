@@ -323,7 +323,7 @@ def light_string_model(arch, bulb_spacing=14.0, inset=5.0):
         t = (i + 0.5) * total / nb
         p = np.array([np.interp(t, cum, pts[:, j]) for j in range(3)]) + np.array([3.5, 0, 0])
         kind = kinds[i % len(kinds)]
-        parts.append(([md3.sphere(props.bulb_shader(kind), 1.8, 6, 4)], transform(offset=tuple(p))))
+        parts.append(([md3.bulb(props.bulb_shader(kind), 1.8)], transform(offset=tuple(p))))
         parts.append(([md3.sprite_quad(props._sh(kind), 22)], transform(offset=tuple(p + [1, 0, 0]))))
         bulbs.append((p, props.LIGHTS[kind][0]))
     for x, y, z in hooks:

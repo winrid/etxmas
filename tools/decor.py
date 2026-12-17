@@ -146,7 +146,9 @@ def _swag_string(points, hook_every, sag, bulb_spacing, kinds, light_size=20, bu
     seg = np.linalg.norm(np.diff(points, axis=0), axis=1)
     cum = np.concatenate([[0], np.cumsum(seg)])
     total = cum[-1]
-    s = np.linspace(0, total, max(4, int(total / 6)))
+    s = np.linspace(0, total, max(4, int(total / 12)))  # wire knots; finer bloats the models
+    if hook_every is not None:  # knots on the hooks too, so the swags keep their sharp tops
+        s = np.union1d(s, np.arange(0, total, hook_every))
     path = np.stack([np.interp(s, cum, points[:, k]) for k in range(3)], -1)
     if hook_every is None:
         swag = np.clip(np.searchsorted(cum, s, side="right") - 1, 0, len(seg) - 1)
@@ -173,13 +175,13 @@ def _swag_string(points, hook_every, sag, bulb_spacing, kinds, light_size=20, bu
     path[:, 2] -= sag * span * 4 * t * (1 - t)
     origin = path.mean(0)
     local = path - origin
-    parts = [([md3.tube(props._sh("wire"), [tuple(p) for p in local], 0.8, 4, 1 / 20.0)], None)]
+    parts = [([md3.tube(props._sh("wire"), [tuple(p) for p in local], 0.8, 3, 1 / 20.0)], None)]
     pc = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(local, axis=0), axis=1))])
     bulbs = []
     for i, d in enumerate(np.arange(bulb_spacing / 2, pc[-1], bulb_spacing)):
         p = np.array([np.interp(d, pc, local[:, k]) for k in range(3)]) - [0, 0, 2.5]
         kind = kinds[i % len(kinds)]
-        parts.append(([md3.sphere(props.bulb_shader(kind), bulb_r, 6, 4)], transform(offset=tuple(p))))
+        parts.append(([md3.bulb(props.bulb_shader(kind), bulb_r)], transform(offset=tuple(p))))
         parts.append(([md3.sprite_quad(props._sh(kind), light_size)], transform(offset=tuple(p))))
         bulbs.append((*(p + origin), *props.LIGHTS[kind][0], 0.6))
     return origin, props.collect(parts), bulbs
@@ -653,7 +655,7 @@ def trunk_light_models(bsp, cfg, lib=None, log=print):
         # stop below the crown: palm trunks thin out where the fronds start
         z_lo, z_hi = cl[0, 0] + 6 + rng.uniform(0, 14), cl[-1, 0] - cfg.get("top_margin", 16)
         z_hi -= rng.uniform(0, 0.2) * (z_hi - z_lo)
-        zs = np.linspace(z_lo, z_hi, max(40, int((z_hi - z_lo) / 3)))
+        zs = np.linspace(z_lo, z_hi, max(30, int((z_hi - z_lo) / 5)))
         cx = np.interp(zs, cl[:, 0], cl[:, 1])
         cy = np.interp(zs, cl[:, 0], cl[:, 2])
         rr = np.interp(zs, cl[:, 0], cl[:, 3]) + 2.5
@@ -662,13 +664,13 @@ def trunk_light_models(bsp, cfg, lib=None, log=print):
         path = np.stack([cx + np.cos(ang) * rr, cy + np.sin(ang) * rr, zs], 1)
         origin = np.array([cx[0], cy[0], z_lo])
         local = path - origin
-        parts = [([md3.tube(props._sh("wire"), [tuple(p) for p in local], 0.7, 4, 1 / 20.0)], None)]
+        parts = [([md3.tube(props._sh("wire"), [tuple(p) for p in local], 0.7, 3, 1 / 20.0)], None)]
         cum = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(local, axis=0), axis=1))])
         tree_kinds = _scheme(rng, kinds)
         for i, s in enumerate(np.arange(3, cum[-1], spacing * rng.uniform(0.85, 1.25))):
             p = np.array([np.interp(s, cum, local[:, k]) for k in range(3)])
             kind = tree_kinds[i % len(tree_kinds)]
-            parts.append(([md3.sphere(props.bulb_shader(kind), 1.8, 6, 4)], transform(offset=tuple(p))))
+            parts.append(([md3.bulb(props.bulb_shader(kind), 1.8)], transform(offset=tuple(p))))
             parts.append(([md3.sprite_quad(props._sh(kind), 22)], transform(offset=tuple(p))))
             bulbs.append((*(p + origin), *props.LIGHTS[kind][0], 0.6))
         pieces.append((origin, 0.0, props.collect(parts)))

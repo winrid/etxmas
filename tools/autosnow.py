@@ -295,6 +295,14 @@ def _brush_bounds(planes, sides, b):
     return lo, hi
 
 
+def fogvars(fog):
+    """fogvars line for [r, g, b, distance]. ET reads a value above 1 as linear fog out to that
+    distance, and then never draws the sky (the screen is cleared to the fog colour), so night
+    skies lost their stars and skyboxes went flat. Below 1 it is an exponential density and the
+    sky still draws; 2 / distance leaves ~86% fog at the configured distance."""
+    return "fogvars ( %.2f %.2f %.2f ) %.6f" % (fog[0], fog[1], fog[2], 2.0 / fog[3])
+
+
 WINTER_SKY = """%(name)s
 {
 	qer_editorimage textures/xmasify/sky_clouds.jpg
@@ -304,7 +312,7 @@ WINTER_SKY = """%(name)s
 	surfaceparm nodlight
 	nopicmip
 	skyparms - 512 -
-	fogvars ( %(fog)s ) %(dist)d
+	%(fogvars)s
 	{
 		map textures/xmasify/sky_base.jpg
 		tcMod scale 1 1
@@ -341,7 +349,7 @@ def fog_existing_sky(m, lib, dst, fog, orig_name, rename, log=print):
                 continue
             new = "%s%d" % (sky_name(dst), len(copies))
             body = re.sub(r"^[ \t]*fogvars[^\n]*\n", "", block, flags=re.I | re.M).rstrip()
-            body = body[:-1] + "\tfogvars ( %.2f %.2f %.2f ) %d\n}" % (fog[0], fog[1], fog[2], fog[3])
+            body = body[:-1] + "\t%s\n}" % fogvars(fog)
             out.append("%s\n%s\n" % (new, rename(body)))  # map-owned sky images were renamed too
             copies[s.name] = new
         s.name = copies[s.name]
@@ -404,8 +412,9 @@ NIGHT_SKY = """%(name)s
 	surfaceparm sky
 	surfaceparm nodlight
 	nopicmip
+	nomipmaps
 	skyparms - 512 -
-	fogvars ( %(fog)s ) %(dist)d
+	%(fogvars)s
 	{
 		map textures/xmasify/night_stars.jpg
 		tcMod scale 3 3
@@ -429,17 +438,20 @@ def night_sky(out, fog, dist, dst):
     stars = np.zeros((size, size))
     n = 900
     xs, ys = r.integers(0, size, n), r.integers(0, size, n)
-    stars[ys, xs] = r.uniform(0.4, 1.0, n) ** 2
+    # 2x2 texels at least: single texels were lost to JPEG and texture filtering
+    val = 0.35 + 0.65 * r.uniform(0.3, 1.0, n) ** 2
+    for x, y, v in zip(xs, ys, val):
+        stars[y:y + 2, x:x + 2] = np.maximum(stars[y:y + 2, x:x + 2], v)
     bright = r.choice(n, 60)  # a few bigger stars
     for i in bright:
-        stars[max(ys[i] - 1, 0):ys[i] + 2, max(xs[i] - 1, 0):xs[i] + 2] = np.maximum(
-            stars[max(ys[i] - 1, 0):ys[i] + 2, max(xs[i] - 1, 0):xs[i] + 2], 0.5)
+        stars[max(ys[i] - 1, 0):ys[i] + 3, max(xs[i] - 1, 0):xs[i] + 3] = np.maximum(
+            stars[max(ys[i] - 1, 0):ys[i] + 3, max(xs[i] - 1, 0):xs[i] + 3], 0.9)
     img = np.clip(base + stars[..., None] * np.array([0.95, 0.97, 1.0]), 0, 1)
     out.add_image("textures/xmasify/night_stars.jpg", img)
     haze = tg.fbm(256, 64, 4, 91)
     out.add_image("textures/xmasify/night_clouds.jpg",
                   np.clip((haze - 0.45) * 0.25, 0, 1)[..., None] * np.array([0.6, 0.7, 1.0]))
-    return NIGHT_SKY % {"name": sky_name(dst), "fog": "%.2f %.2f %.2f" % tuple(fog), "dist": dist}
+    return NIGHT_SKY % {"name": sky_name(dst), "fogvars": fogvars(list(fog) + [dist])}
 
 
 def sky_name(dst):
@@ -457,4 +469,4 @@ def winter_sky(out, fog, dist, dst):
     out.add_image("textures/xmasify/sky_clouds.jpg", clouds * alpha[..., None] + np.array([0.72, 0.76, 0.84]) * (1 - alpha[..., None]))
     n2 = tg.fbm(256, 40, 4, 77)
     out.add_image("textures/xmasify/sky_clouds2.jpg", np.clip(0.85 + 0.25 * n2, 0, 1)[..., None] * np.ones(3))
-    return WINTER_SKY % {"name": sky_name(dst), "fog": "%.2f %.2f %.2f" % tuple(fog), "dist": dist}
+    return WINTER_SKY % {"name": sky_name(dst), "fogvars": fogvars(list(fog) + [dist])}

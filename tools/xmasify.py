@@ -661,8 +661,7 @@ def run(cfg_path, out_path=None):
             if stock_pak and dst.lower() not in name.lower():
                 continue  # other stock shaders keep loading from the stock pak
             if name.lower().endswith("/skybox") and cfg.get("fog"):
-                r, g, b_, dist = cfg["fog"]
-                block = block.rstrip()[:-1] + "\tfogvars ( %.2f %.2f %.2f ) %d\n}" % (r, g, b_, dist)
+                block = block.rstrip()[:-1] + "\t%s\n}" % autosnow.fogvars(cfg["fog"])
                 block = block.replace("//	fogvars", "//	old_fogvars")
             shader_out.append(block.strip() + "\n\n")
     for p_name in papers:

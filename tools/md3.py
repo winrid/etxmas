@@ -200,6 +200,21 @@ def sphere(shader, radius, segments=12, rings=8, z0=0.0):
     return lathe(shader, prof, segments)
 
 
+def bulb(shader, radius):
+    """A string-light bulb: an octahedron stretched along Z (6 verts, 8 tris). Maps carry tens of
+    thousands of bulbs, and a lathed sphere (35 verts) per bulb ran the 32-bit client out of memory."""
+    m = Mesh(shader)
+    pts = [(radius, 0, 0), (0, radius, 0), (-radius, 0, 0), (0, -radius, 0)]
+    ring = [m.vert(p, p, (0.25 * k, 0.5)) for k, p in enumerate(pts)]
+    top = m.vert((0, 0, radius * 1.3), (0, 0, 1), (0.5, 0))
+    bot = m.vert((0, 0, -radius * 1.3), (0, 0, -1), (0.5, 1))
+    for k in range(4):
+        a, b = ring[k], ring[(k + 1) % 4]
+        m.tri(top, b, a)
+        m.tri(bot, a, b)
+    return m
+
+
 def box(shader, sx, sy, sz, uv_mode="face"):
     """Axis-aligned box from (-sx/2,-sy/2,0) to (sx/2,sy/2,sz); each face maps 0..1."""
     m = Mesh(shader)

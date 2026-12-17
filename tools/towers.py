@@ -193,7 +193,7 @@ def line_models(pts, bulb_spacing=22.0, chunk=700.0):
             p = np.array([np.interp(t, cum, pts[:, j]) for j in range(3)]) - origin - [0, 0, 4]
             kind = kinds[bulb_i % len(kinds)]
             bulb_i += 1
-            parts.append(([md3.sphere(props.bulb_shader(kind), 2.6, 6, 4)], transform(offset=tuple(p))))
+            parts.append(([md3.bulb(props.bulb_shader(kind), 2.6)], transform(offset=tuple(p))))
             parts.append(([md3.sprite_quad(props._sh(kind), 26)], transform(offset=tuple(p))))
             bulbs.append((p, props.LIGHTS[kind][0]))
         out.append((origin, props.collect(parts), bulbs))
