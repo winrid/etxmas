@@ -528,6 +528,16 @@ def gamemodel(model, origin, yaw, scale=1.0, lift=2.0):
     return e
 
 
+def bot_name(e):
+    """The name Omni-bot knows an entity by (ET: Legacy's _GetEntityName): its goals, map
+    scripts and triggers use it, so edits must not change it."""
+    keys = {k.lower(): v for k, v in e}
+    name = next((keys[k] for k in ("track", "scriptname", "targetname", "shortname", "message") if keys.get(k)), "")
+    name = re.sub(r"\^.", "", name).replace("-", "_")
+    name = re.sub(r"[\[\]#!*`^&<>+=|'%.:/()]", "", name)
+    return name[4:] if name[:4].lower() == "the " else name
+
+
 # ------------------------------------------------------------------ main
 
 def run(cfg_path, out_path=None):
@@ -836,11 +846,20 @@ def run(cfg_path, out_path=None):
         if not hits:
             print("WARNING: entity_edits matched nothing for", edit["match"])
         for e in hits:
+            name = bot_name(e)
             for k, v in edit.get("set", {}).items():
                 old = B.ent_get(e, k)
+                if k == "track":
+                    continue  # bot goal names and dynamite/construction triggers come from it
                 if k == "description" and B.ent_get(e, "classname") == "team_WOLF_objective" and old and old != v:
                     spawn_renames[old] = v
                 B.ent_set(e, k, v)
+                if bot_name(e) != name:  # e.g. a flag with no scriptname is named by its message
+                    print("entity_edits: kept %s %r, Omni-bot names %s by it" % (k, old, edit["match"]))
+                    if old is None:
+                        e[:] = [kv for kv in e if kv[0] != k]
+                    else:
+                        B.ent_set(e, k, old)
 
     # props
     rng = np.random.default_rng(cfg.get("seed", 1))
