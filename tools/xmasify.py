@@ -996,7 +996,8 @@ def run(cfg_path, out_path=None):
         arena = '{\n\tmap\t\t"%s"\n\tlongname\t"%s"\n\ttype\t\t"wolfmp"\n}\n' % (dst, dst)
     for key, val in cfg.get("arena", {}).items():
         val = val.replace("\r", "").replace("\n", "*")  # arena strings can't span lines; ET uses '*'
-        arena, n = re.subn(r'(\n\s*%s\s+)"[^"]*"' % key, lambda mm: mm.group(1) + '"%s"' % val, arena)
+        # a value may be several quoted strings in a row, one per line; replace all of them
+        arena, n = re.subn(r'(\n\s*%s\s+)"[^"]*"(?:\s*"[^"]*")*' % key, lambda mm: mm.group(1) + '"%s"' % val, arena)
         if not n:
             arena = arena.replace("{", '{\n\t%s\t"%s"' % (key, val), 1)
     out.add("scripts/%s.arena" % dst, arena.encode("latin1"))
