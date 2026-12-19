@@ -27,15 +27,17 @@ are edited directly, and all props / textures are generated procedurally.
 | `frost_foliage`, `frost_amount` | frosted copies of see-through plant textures (default on when `auto_snow` is on) |
 | `path_clearance` | how far auto props keep from vehicle routes (path_corner / spline entities), default 260 |
 | `santa` | map-only reskins via `remapshader`: Santa helmets, snowball grenades, gift-wrapped health/ammo packs, covert-ops caps. Auto-fits ET's 32-slot shader table |
-| `arches` | `{"min_width","max_width","min_height","max_height"}` finds doorways/archways and drapes light swags across each |
+| `arches` | `{"min_width","max_width","min_height","max_height"}` finds doorways/archways and drapes light swags across each; `"tail"` (default 90, 0 for none) caps the loose ends hanging down the sides |
+| `spans` | `[{"from":[x,y,z], "to":[x,y,z], "sag":0.05}]` festoon strings hung across a square or canal between two facades; each end is pulled onto the wall it is near, `sag` is the mid-span droop as a share of the length. Spans that would run into the map are skipped with a warning |
+| `string_colors` | `[{"box":[x0,y0,z0,x1,y1,z1], "colors":["light_red","light_green"]}]` arch, outline and span strings centred in a box use only those bulb colours, in turn |
 | `tower_lines` | `{"center":[x,y], "rings":[...], "sag":0.08, "clearance":180}` finds round towers and strings a big light line from each to the next wall inward |
-| `outline_lights` | `{"regions":[[x0,y0,x1,y1],...], "min_drop":150, "hook_every":96, "sag":12, "min_points":5, "exclude":[[x0,y0,x1,y1],...]}` strings lights along wall / roof top edges inside each region. `exclude` drops any string whose centre falls in one of the boxes, for example short straight runs across pointed wall tips |
+| `outline_lights` | `{"regions":[[x0,y0,x1,y1],...], "min_drop":150, "hook_every":96, "sag":12, "min_points":5, "exclude":[[x0,y0,x1,y1],...]}` strings lights along wall / roof top edges inside each region. `exclude` drops any string whose centre falls in one of the boxes, for example short straight runs across pointed wall tips. `shaders` (regex) keeps only edges whose top surface matches, e.g. roofs and not cliff tops |
 | `glow` | `{"radius":170, "strength":0.22}` bakes coloured bulb light into the lightmaps |
 | `props` | hand-placed: `[{"model","origin":[x,y,z],"angle","scale"}]` (z is dropped to the floor; `"drop": false` keeps it, for things hung on walls or bed ends) |
 | `auto_props` | auto-placed along walls near spawns/objectives: `kind, models, radius, height, spacing, count, scale, yaw_offset`, and for wall-hung items `mount_height`, `mount_half_height`. Per-kind rules, each overridable per entry: `require_sky` (default on for `snowman`: the whole footprint must see sky straight up, so they only stand outdoors where it snows), `corners` (default on for `presents`: only in square floor corners with level floor, no stairs or drop nearby and room in front; `corner_open`, default 176, is the free floor needed in front), `spawn_clearance` (default 320 for snowmen, 512 for presents: XY distance kept from every spawn point on the same level, which keeps them out of spawn rooms and their exits) |
 | `extra_seeds` | extra floor points `[x,y,z]` the auto placement / arch finder should start from |
 | `floor_shaders` | restrict floor props to these surfaces |
-| `arena`, `script_replace`, `levelshot` | longname / briefing / win texts, script text swaps, loading screen image |
+| `arena`, `script_replace`, `levelshot` | longname / briefing / win texts, script text swaps, loading screen image (default `levelshots/<target_map>.jpg`, centre-cropped square; every briefing opens with a WinrickLabs greeting) |
 
 ### Prop models (`models/mapobjects/xmasify/`)
 

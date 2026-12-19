@@ -267,9 +267,10 @@ def find(placer, seeds, cfg, log=print):
     return [arches[i] for i in sorted(kept)]
 
 
-def _draped_path(arch, inset, swag_span=80.0, head_clearance=104.0):
+def _draped_path(arch, inset, swag_span=80.0, head_clearance=104.0, max_tail=90.0):
     """Hooks along the top edge of the opening with the string sagging between them,
-    plus loose tails hanging from the two top corners. Returns (path, hooks) in (x, y, z)."""
+    plus loose tails (up to max_tail long, 0 for none) hanging from the two top corners.
+    Returns (path, hooks) in (x, y, z)."""
     prof = np.array(arch.profile)
     left, right = prof[0, 0] + inset, prof[-1, 0] - inset
     edge = lambda y: np.interp(y, prof[:, 0], prof[:, 1]) - inset
@@ -278,8 +279,8 @@ def _draped_path(arch, inset, swag_span=80.0, head_clearance=104.0):
     hz = edge(hy)
     path = []
     # left tail: hangs from the corner, bowing slightly into the opening
-    tail = min(hz[0] * 0.45, 90.0)
-    for t in np.linspace(1, 0, 8)[:-1]:
+    tail = min(hz[0] * 0.45, max_tail)
+    for t in (np.linspace(1, 0, 8)[:-1] if tail > 0 else []):
         path.append((0.0, hy[0] + 8 * math.sin(math.pi * t), hz[0] - tail * t))
     for i in range(n_swags):
         span = hy[i + 1] - hy[i]
@@ -292,16 +293,17 @@ def _draped_path(arch, inset, swag_span=80.0, head_clearance=104.0):
             z = min(edge(y), hz[i] + (hz[i + 1] - hz[i]) * t) - sag * 4 * t * (1 - t)
             path.append((0.0, y, z))
     path.append((0.0, hy[-1], hz[-1]))
-    for t in np.linspace(0, 1, 8)[1:]:
+    for t in (np.linspace(0, 1, 8)[1:] if tail > 0 else []):
         path.append((0.0, hy[-1] - 8 * math.sin(math.pi * t), hz[-1] - tail * t))
     hooks = [(0.0, y, z) for y, z in zip(hy, hz)]
     return path, hooks
 
 
-def light_string_model(arch, bulb_spacing=14.0, inset=5.0):
+def light_string_model(arch, bulb_spacing=14.0, inset=5.0, kinds=None, max_tail=90.0):
     """Returns (meshes, bulbs, zoff). Local frame: +X out of the wall, +Y across the
-    opening, origin zoff units above the floor (the entity origin must be raised to match)."""
-    path, hooks = _draped_path(arch, inset)
+    opening, origin zoff units above the floor (the entity origin must be raised to match).
+    `kinds` are the bulb colours in order (default: all of props.LIGHTS)."""
+    path, hooks = _draped_path(arch, inset, max_tail=max_tail)
     # resample evenly so bulbs are spaced nicely
     pts = np.array(path)
     seg = np.linalg.norm(np.diff(pts, axis=0), axis=1)
@@ -317,7 +319,7 @@ def light_string_model(arch, bulb_spacing=14.0, inset=5.0):
 
     parts = [([md3.tube(props._sh("needles"), [tuple(p) for p in even], 3.0, 6, 1 / 10.0)], None)]
     bulbs = []
-    kinds = list(props.LIGHTS)
+    kinds = kinds or list(props.LIGHTS)
     nb = int(total / bulb_spacing)
     for i in range(nb):
         t = (i + 0.5) * total / nb

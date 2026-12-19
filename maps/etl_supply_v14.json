@@ -25,7 +25,8 @@
       "town_wood/trenchwood": {"mode": "overlay", "snow": 0.6}
     }
   },
-  "arches": {"min_width": 56, "max_width": 480, "min_height": 96, "max_height": 512},
+  "outline_lights": {"regions": [[-3328, -3328, 3584, 3584]], "shaders": "town_roof/|mroof|concrete_m02|concrete_cammo_m01_rf",
+                     "min_drop": 120, "hook_every": 96, "sag": 10},
   "glow": {"radius": 170, "strength": 0.22},
   "giftwrap": {
     "shader": "textures/props/sho_box_c03",
@@ -64,10 +65,7 @@
     {"kind": "candycane", "models": ["models/mapobjects/xmasify/candycane.md3"],
      "radius": 30, "height": 160, "spacing": 800, "count": 10, "yaw_offset": 90},
     {"kind": "wreath", "models": ["models/mapobjects/xmasify/wreath.md3"],
-     "radius": 34, "height": 0, "mount_height": 120, "spacing": 450, "count": 28, "yaw_jitter": 0},
-    {"kind": "lights", "models": ["models/mapobjects/xmasify/lights.md3"],
-     "radius": 100, "height": 0, "mount_height": 190, "mount_half_height": 20, "spacing": 450, "count": 28,
-     "yaw_jitter": 0}
+     "radius": 34, "height": 0, "mount_height": 120, "spacing": 450, "count": 28, "yaw_jitter": 0}
   ],
   "arena": {
     "longname": "^1ETL ^7Supply Depot ^1X^2m^1a^2s",

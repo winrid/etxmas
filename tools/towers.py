@@ -198,3 +198,42 @@ def line_models(pts, bulb_spacing=22.0, chunk=700.0):
             bulbs.append((p, props.LIGHTS[kind][0]))
         out.append((origin, props.collect(parts), bulbs))
     return out
+
+
+def _wall_point(bsp, p, toward):
+    """Where a string anchored near p meets its wall: from the other end, trace across to p and
+    a little beyond, and stop 4 units short of the first face hit (p itself if nothing is hit)."""
+    d = p - toward
+    d[2] = 0.0
+    d /= np.linalg.norm(d) + 1e-9
+    start = p - d * 160
+    f, hit, _, _ = bsp.trace(start, p + d * 160, 1)
+    return hit - d * 4 if f < 1.0 else p
+
+
+def span_models(bsp, cfg, log=print):
+    """Festoon strings hung across open space (a square, a canal) between two facades.
+    cfg['spans']: [{"from": [x, y, z], "to": [x, y, z], "sag": 0.05}]; each end is pulled onto
+    the facade it is near, and `sag` is the droop at mid span as a share of the span's length.
+    Returns (pieces, bulbs) like decor's light builders."""
+    import decor
+    pieces, bulbs, built = [], [], 0
+    for i, s in enumerate(cfg["spans"]):
+        a, b = np.asarray(s["from"], float), np.asarray(s["to"], float)
+        a, b = _wall_point(bsp, a, b), _wall_point(bsp, b, a)
+        span = np.linalg.norm(b - a)
+        pts = _curve(a, b, s.get("sag", 0.05) * span, n=max(8, int(span / 16)))
+        hit = next((k for k, (p, q) in enumerate(zip(pts[2:-3], pts[3:-2])) if bsp.trace(p, q, 1)[0] < 1.0), None)
+        if hit is not None:
+            log("WARNING: span %d from %s to %s runs into the map at %s, skipped"
+                % (i, a.astype(int), b.astype(int), pts[hit + 2].astype(int)))
+            continue
+        kinds = decor.string_kinds(cfg, pts.mean(0), list(props.LIGHTS))
+        for piece in decor._split_long(pts, 600.0):
+            origin, meshes, b_ = decor._swag_string(piece, None, 0.0, cfg.get("spacing", 16.0), kinds,
+                                                    rng=decor._rng_at(pts[0], 7 + i))
+            pieces.append((origin, 0.0, meshes))
+            bulbs += b_
+        built += 1
+    log("span lights: %d of %d spans" % (built, len(cfg["spans"])))
+    return pieces, bulbs

@@ -87,6 +87,19 @@ def radial_glow(size, color, falloff=2.2, core=0.25):
     return rgb
 
 
+def glow_sprite(size, color, falloff=2.2, core=0.25):
+    """radial_glow split into (rgb, alpha) for a `blendFunc GL_SRC_ALPHA GL_ONE` sprite: alpha
+    carries the glow's shape and rgb its colour, so rgb * alpha is the additive glow. Additive
+    (`blendFunc add`) glows go wrong in ET's distance fog: GL fog pulls every fragment towards the
+    fog colour before it is added, so the black corners of the sprite light up as a square. With the
+    shape in alpha, a fogged corner still adds nothing. Fully transparent texels keep the glow colour
+    so filtering never darkens the edge."""
+    glow = radial_glow(size, color, falloff, core)
+    alpha = glow.max(-1)
+    rgb = np.where(alpha[..., None] > 1e-3, glow / np.maximum(alpha[..., None], 1e-3), np.array(color)[None, None, :])
+    return np.clip(rgb, 0, 1), np.clip(alpha, 0, 1)
+
+
 def gift_paper(size, base, accent, ribbon, pattern="dots", seed=0, ribbon_width=0.13, ribbons=True):
     """Wrapping paper with a ribbon cross through the middle of the tile."""
     y, x = np.mgrid[0:size, 0:size] / size

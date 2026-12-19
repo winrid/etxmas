@@ -39,6 +39,7 @@
   },
   "arches": {"min_width": 56, "max_width": 420, "min_height": 96, "max_height": 448},
   "glow": {"radius": 180, "strength": 0.26},
+  "string_colors": [{"box": [220, 1480, 300, 660, 1860, 1500], "colors": ["light_red", "light_green"]}],
   "giftwrap": [
     {"paper": "gift_red", "shader": "textures/metal_misc/ametal_m02", "models": ["*14"]},
     {"paper": "gift_gold", "models": ["*43"]},

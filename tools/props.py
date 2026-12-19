@@ -65,12 +65,15 @@ def build_textures(root):
         n = tg.fbm(64, 16, 2, 3)
         tg.save(np.ones((64, 64, 3)) * np.array(c) * (0.9 + 0.1 * n[..., None]), p(M + "/%s.jpg" % name))
     for name, (c, _) in LIGHTS.items():
-        # wide soft halo with a hot core: reads as a lit bulb even in daylight
-        tg.save(tg.radial_glow(64, c, falloff=1.4, core=0.35), p(M + "/%s.jpg" % name))
+        # wide soft halo with a hot core: reads as a lit bulb even in daylight. Shape in alpha
+        # (see texgen.glow_sprite): an additive jpg showed its square outline in distance fog
+        rgb, alpha = tg.glow_sprite(64, c, falloff=1.4, core=0.35)
+        tg.save(rgb, p(M + "/%s.tga" % name), alpha)
         bulb = np.clip(np.array(c) * 1.1 + 0.25, 0, 1)
         tg.save(np.ones((16, 16, 3)) * bulb, p(M + "/%s.jpg" % name.replace("light_", "bulb_")))
     tg.save(np.ones((16, 16, 3)) * np.array([0.04, 0.12, 0.05]), p(M + "/wire.jpg"))
-    tg.save(tg.radial_glow(128, (1.0, 0.85, 0.4), falloff=1.6, core=0.2), p(M + "/star_glow.jpg"))
+    rgb, alpha = tg.glow_sprite(128, (1.0, 0.85, 0.4), falloff=1.6, core=0.2)
+    tg.save(rgb, p(M + "/star_glow.tga"), alpha)
     tg.save(np.ones((32, 32, 3)) * np.array([1.0, 0.80, 0.25]), p(M + "/star.jpg"))
     tg.save(tg.candy_stripes(128), p(M + "/candy.jpg"))
     snow = tg.snow_layer(128, 5)
@@ -168,8 +171,8 @@ def shader_text():
 	surfaceparm nomarks
 	deformVertexes autosprite
 	{
-		map %s/%s.jpg
-		blendFunc add
+		map %s/%s.tga
+		blendFunc GL_SRC_ALPHA GL_ONE
 		rgbGen wave sin 1.0 0.3 %.2f 0.6
 	}
 }
@@ -197,8 +200,8 @@ def shader_text():
 	surfaceparm nonsolid
 	deformVertexes autosprite
 	{
-		map %s/star_glow.jpg
-		blendFunc add
+		map %s/star_glow.tga
+		blendFunc GL_SRC_ALPHA GL_ONE
 		rgbGen wave sin 0.8 0.2 0 0.3
 	}
 }

@@ -18,31 +18,37 @@ from md3 import transform
 TRUNK = r"palm_trunk|trunk|bark"
 
 
-def find_trunks(bsp, pattern=TRUNK, min_height=100.0, merge_dist=48.0):
-    """Return a list of trunks, each an (N,3) array of its vertices (world space)."""
+def find_trunks(bsp, pattern=TRUNK, min_height=100.0, merge_dist=48.0, tris=False):
+    """Return a list of trunks, each an (N,3) array of its vertices (world space); with `tris`,
+    (vertices, (T,3) triangle indexes into them) pairs instead."""
     rx = re.compile(pattern, re.I)
     idx = [i for i, s in enumerate(bsp.shaders) if rx.search(s.name)]
+    indexes = np.frombuffer(bsp.raw["drawindexes"], "<i4")
     pieces = []
     for s in bsp.surfaces:
         if int(s["shader"]) in idx:
             v = bsp.drawverts[s["firstVert"]:s["firstVert"] + s["numVerts"]]["xyz"].astype(np.float64)
             if len(v):
-                pieces.append(v)
+                n = int(s["numIndexes"]) // 3 * 3
+                t = indexes[s["firstIndex"]:s["firstIndex"] + n].reshape(-1, 3).astype(np.int64)
+                pieces.append((v, t[(t >= 0).all(1) & (t < len(v)).all(1)]))
     # merge surfaces that belong to the same tree (overlapping footprints)
     trunks = []
-    for v in pieces:
+    for v, t in pieces:
         lo, hi = v.min(0), v.max(0)
-        for t in trunks:
-            tlo, thi = t["lo"], t["hi"]
+        for tr in trunks:
+            tlo, thi = tr["lo"], tr["hi"]
             if (lo[0] - merge_dist <= thi[0] and tlo[0] - merge_dist <= hi[0] and
                     lo[1] - merge_dist <= thi[1] and tlo[1] - merge_dist <= hi[1] and
                     lo[2] - merge_dist <= thi[2] and tlo[2] - merge_dist <= hi[2]):
-                t["v"] = np.vstack([t["v"], v])
-                t["lo"], t["hi"] = np.minimum(tlo, lo), np.maximum(thi, hi)
+                tr["t"] = np.vstack([tr["t"], t + len(tr["v"])])
+                tr["v"] = np.vstack([tr["v"], v])
+                tr["lo"], tr["hi"] = np.minimum(tlo, lo), np.maximum(thi, hi)
                 break
         else:
-            trunks.append({"v": v, "lo": lo, "hi": hi})
-    return [t["v"] for t in trunks if t["hi"][2] - t["lo"][2] >= min_height]
+            trunks.append({"v": v, "t": t, "lo": lo, "hi": hi})
+    keep = [tr for tr in trunks if tr["hi"][2] - tr["lo"][2] >= min_height]
+    return [(tr["v"], tr["t"]) for tr in keep] if tris else [tr["v"] for tr in keep]
 
 
 def centerline(verts, slice_h=20.0):
@@ -201,14 +207,28 @@ def _split_long(chain, max_len=700.0):
     return out
 
 
+def string_kinds(cfg, p, kinds):
+    """The bulb colours for a light string centred at p: cfg['string_colors'] is a list of
+    {"box": [x0, y0, z0, x1, y1, z1], "colors": ["light_red", "light_green"]}; the first box
+    holding p wins, otherwise `kinds`."""
+    for rule in cfg.get("string_colors", []):
+        x0, y0, z0, x1, y1, z1 = rule["box"]
+        if x0 <= p[0] <= x1 and y0 <= p[1] <= y1 and z0 <= p[2] <= z1:
+            return list(rule["colors"])
+    return kinds
+
+
 def outline_light_models(bsp, cfg, log=print):
     """Light strings along the top edges of buildings / walls inside cfg['regions'].
     An edge is where the top surface drops by more than min_drop to the next cell.
     cfg['exclude'] is an optional list of [x0, y0, x1, y1] boxes: a string whose centre lies in
-    one is dropped (e.g. short straight runs across a pointed wall tip). Other strings are unchanged."""
+    one is dropped (e.g. short straight runs across a pointed wall tip). Other strings are unchanged.
+    cfg['shaders'] is an optional regex: only edges whose top surface's shader matches it get lights
+    (roofs, not the cliff tops and terrain steps of an outdoor map)."""
     kinds = list(props.LIGHTS)
     step = cfg.get("step", 32.0)
     exclude = cfg.get("exclude", [])
+    roof = re.compile(cfg["shaders"], re.I) if cfg.get("shaders") else None
     pieces, bulbs = [], []
     for region in cfg["regions"]:
         xs, ys, H, S = _grid(bsp, region, step)
@@ -224,6 +244,8 @@ def outline_light_models(bsp, cfg, log=print):
             for i in range(1, len(xs) - 1):
                 h = Hm[j, i]
                 if h < -1e8 or Hf[j, i] < h - 40:  # only cells that are themselves on the top
+                    continue
+                if roof and not roof.search(S[j, i] or ""):
                     continue
                 for dj, di in ((0, 1), (0, -1), (1, 0), (-1, 0)):
                     if h - Hf[j + dj, i + di] > drop:
@@ -247,7 +269,8 @@ def outline_light_models(bsp, cfg, log=print):
                     continue
                 for piece in _split_long(chain):
                     origin, meshes, b = _swag_string(piece, cfg.get("hook_every", 96.0), cfg.get("sag", 12.0),
-                                                     cfg.get("spacing", 14.0), kinds, rng=_rng_at(piece[0], 1))
+                                                     cfg.get("spacing", 14.0), string_kinds(cfg, piece.mean(0), kinds),
+                                                     rng=_rng_at(piece[0], 1))
                     pieces.append((origin, 0.0, meshes))
                     bulbs += b
     log("outline lights: %d strings (%d bulbs)" % (len(pieces), len(bulbs)))
@@ -556,12 +579,15 @@ def _tree_envelope(near, c, na=24, q=0.95):
     return zs, R
 
 
-def _branch_drapes(cl, branch, cfg, rng, kinds):
-    """One light string wound round a tree the way a person would do it: starting near the top,
-    round and round down to the skirt, the wire resting on the outline of the foliage a little
-    inside the branch tips, each row a fairly even distance below the last, sagging between
-    hooks. Returns [(origin, meshes, bulbs)]."""
-    c = cl[:, 1:3].mean(0)
+def _branch_drapes(cl, branch, cfg, rng, kinds, centre=None):
+    """One light string laid over a tree the way a person does it from a ladder: starting near the
+    top and going round and round down to the skirt, the wire resting on the leaves themselves.
+    Every hook is a real point of the visible foliage near the outline, so the string sits on the
+    canopy instead of floating in the air outside it (a smoothed outline of sparse winter cards
+    put the old loops well clear of any leaf), and it drops steadily with an uneven pitch, so it
+    reads as a loose spiral over the tree rather than a stack of level rings.
+    Returns [(origin, meshes, bulbs)]."""
+    c = cl[:, 1:3].mean(0) if centre is None else np.asarray(centre, float)
     if len(branch) < 20:  # no foliage of its own (a palm, a bare trunk)
         return []
     rad = np.linalg.norm(branch[:, :2] - c, axis=1)
@@ -571,11 +597,14 @@ def _branch_drapes(cl, branch, cfg, rng, kinds):
     zs, R = _tree_envelope(near, c, q=cfg.get("percentile", 0.95))
     na = R.shape[1]
     Rz = R.mean(1)
-    z_lo = zs[0] + (zs[-1] - zs[0]) * 0.06
-    # stop where the tree gets too thin to hold a loop (a pine's bare tip)
+    # only where the crown is full enough to carry a loop: not a pine's bare tip, nor the few
+    # stray cards under a deciduous crown
     thr = max(30.0, 0.18 * Rz.max())
-    i = np.nonzero(Rz >= thr)[0].max()
-    z_hi = zs[i] if i == len(zs) - 1 else np.interp(thr, [Rz[i + 1], Rz[i]], [zs[i + 1], zs[i]])
+    ok = np.nonzero(Rz >= thr)[0]
+    i0, i1 = ok.min(), ok.max()
+    z_hi = zs[i1] if i1 == len(zs) - 1 else np.interp(thr, [Rz[i1 + 1], Rz[i1]], [zs[i1 + 1], zs[i1]])
+    z_lo = zs[i0] if i0 == 0 else np.interp(thr, [Rz[i0 - 1], Rz[i0]], [zs[i0 - 1], zs[i0]])
+    z_lo = max(z_lo, zs[0] + (zs[-1] - zs[0]) * 0.06)
     if z_hi - z_lo < 40:
         return []
 
@@ -587,38 +616,246 @@ def _branch_drapes(cl, branch, cfg, rng, kinds):
         i1 = min(i0 + 1, len(zs) - 1)
         row = R[i0] * (1 - fi) + R[i1] * fi
         return row[j0] * (1 - fj) + row[(j0 + 1) % na] * fj
-    lo, hi = cfg.get("loops", (3, 5))
-    pitch = (z_hi - z_lo) / int(rng.integers(lo, hi + 1))
-    level = 0.0 if rng.random() < 0.45 else rng.uniform(0.6, 0.75)  # steady spiral or level rows
+    rel = near[:, :2] - c
+    pang, prad = np.arctan2(rel[:, 1], rel[:, 0]), np.linalg.norm(rel, axis=1)
+    lo, hi = cfg.get("loops", (1.8, 3.2))  # few turns: a steep helix, not a stack of rings
+    pitch = (z_hi - z_lo) / rng.uniform(lo, hi)
     sign = 1 if rng.random() < 0.5 else -1
-    inset, reach = rng.uniform(0.84, 0.94), rng.uniform(55, 75)
-    a, s, hooks = rng.uniform(0, 2 * math.pi), 0.0, []
-    while True:
-        z = z_hi - props.string_height(s, pitch, level)
-        if z < z_lo:
-            break
-        r = env(z, a) * inset * rng.uniform(0.96, 1.04)
-        hooks.append((c[0] + math.cos(a) * r, c[1] + math.sin(a) * r, z + rng.uniform(-4, 4)))
-        step = np.clip(reach / max(r, 1.0), 0.2, 1.2)  # about an arm's reach round the tree
+    inset, reach = rng.uniform(0.86, 0.96), rng.uniform(50, 70)
+    a, z, drop, gap = rng.uniform(0, 2 * math.pi), z_hi, 1.0, 0.0
+    hooks, used = [], set()
+    while z >= z_lo:
+        # the wanted spot: on the outline here, pulled towards the all-round profile so the loop
+        # stays roundish where a few sparse cards make the outline jagged
+        want = (0.6 * env(z, a) + 0.4 * np.interp(z, zs, Rz)) * inset
+        # the leaf nearest the wanted spot on the outline. A little below or inside it is fine
+        # (the wire lies over the leaf), outside it or far off the row is not
+        da = np.abs((pang - a + math.pi) % (2 * math.pi) - math.pi)
+        dz, dr = near[:, 2] - z, prad - want
+        cost = ((da / 0.3) ** 2 + (dz / (0.18 * pitch)) ** 2 +
+                np.where(dr > 0, dr / (0.08 * want + 5), dr / (0.2 * want + 6)) ** 2)
+        if used:
+            cost[list(used)] = np.inf
+        k = int(np.argmin(cost))
+        if cost[k] < 3.0:
+            used.add(k)
+            hooks.append((near[k, 0], near[k, 1], near[k, 2] + 2.0))
+            gap = 0.0
+        elif gap > 1.0:  # a long way since the last leaf: hang it a little inside the outline
+            r = want * 0.9
+            hooks.append((c[0] + math.cos(a) * r, c[1] + math.sin(a) * r, z))
+            gap = 0.0
+        step = np.clip(reach / max(want, 1.0), 0.2, 1.2)  # about an arm's reach round the tree
         a += sign * step
-        s += step / (2 * math.pi)
+        gap += step
+        # an uneven pitch: now and then the string drops faster or dawdles for a while
+        drop = float(np.clip(drop + rng.normal(0, 0.15), 0.6, 1.5))
+        z -= pitch * drop * step / (2 * math.pi)
     if len(hooks) < 5:
         return []
     return [_swag_string(np.array(hooks), None, cfg.get("sag", 14.0), cfg.get("spacing", 16.0),
                          kinds, 22, 1.8, rng=rng)]
 
 
+def _dijkstra(n, adj, sources):
+    """Shortest path lengths over a weighted graph (adj[i] = [(j, w), ...]) from a set of source
+    vertices. Returns (dist, parent), parent -1 at the sources and wherever nothing is reachable."""
+    import heapq
+    dist, parent = np.full(n, np.inf), np.full(n, -1)
+    heap = [(0.0, int(s)) for s in sources]
+    dist[list(sources)] = 0.0
+    heapq.heapify(heap)
+    while heap:
+        d, i = heapq.heappop(heap)
+        if d > dist[i]:
+            continue
+        for j, w in adj[i]:
+            if d + w < dist[j]:
+                dist[j], parent[j] = d + w, i
+                heapq.heappush(heap, (d + w, j))
+    return dist, parent
+
+
+def _trunk_skeleton(verts, tris, n_limbs=3, min_limb=60.0):
+    """Centre lines of a tree's trunk and main limbs from its trunk mesh: a list of (points (M,3),
+    radii (M,)) polylines. The first runs up the trunk from the ground and on out along the biggest
+    limb to its tip; each of the others runs from where it leaves the trunk (or another limb) to
+    its own tip. None if the mesh gives no usable path.
+    The mesh is walked as a graph from its lowest ring; the vertex farthest along it is the first
+    tip, and after that whichever vertex is farthest from the paths found so far. Each path is then
+    re-centred on the ring of vertices round it to get the limb's axis and thickness, which the
+    per-slice averages of all the trunk's vertices could not give: around the fork, the ends of the
+    limbs made the old centre line wander and its radius balloon, so the string wound round it
+    flared out into wide rings hanging in the air."""
+    if len(verts) < 6 or not len(tris):
+        return None
+    # weld coincident vertices (UV seams, limbs modelled as separate surfaces) into one graph
+    _, uniq, inv = np.unique(np.round(verts * 2).astype(np.int64), axis=0, return_index=True, return_inverse=True)
+    inv = inv.ravel()
+    V = verts[uniq]
+    n = len(V)
+    t = inv[tris]
+    pairs = np.vstack([t[:, [0, 1]], t[:, [1, 2]], t[:, [2, 0]]])
+    pairs = np.unique(np.sort(pairs[pairs[:, 0] != pairs[:, 1]], 1), axis=0)
+    adj = [[] for _ in range(n)]
+
+    def add_edge(i, j):
+        w = float(np.linalg.norm(V[i] - V[j]))
+        adj[i].append((j, w))
+        adj[j].append((i, w))
+    for i, j in pairs:
+        add_edge(int(i), int(j))
+    z0, z1 = V[:, 2].min(), V[:, 2].max()
+    base = np.nonzero(V[:, 2] <= z0 + max(8.0, (z1 - z0) * 0.05))[0]
+    dist, parent = _dijkstra(n, adj, base)
+    # pieces not stitched to the rest: join each to its nearest reached vertex, if it is close
+    # enough to be the same tree
+    for _ in range(12):
+        far = np.nonzero(~np.isfinite(dist))[0]
+        if not len(far):
+            break
+        ok = np.nonzero(np.isfinite(dist))[0]
+        dd = np.linalg.norm(V[far][:, None] - V[ok][None], axis=2)
+        k = np.unravel_index(np.argmin(dd), dd.shape)
+        if dd[k] > 64:
+            break
+        add_edge(int(far[k[0]]), int(ok[k[1]]))
+        dist, parent = _dijkstra(n, adj, base)
+    reach = np.where(np.isfinite(dist), dist, -1.0)
+    chains, on_path = [], np.zeros(n, bool)
+    for k in range(1 + n_limbs):
+        tip = int(np.argmax(reach))
+        if reach[tip] < (min_limb if k else 0.5 * (z1 - z0)):
+            break
+        chain = [tip]
+        while parent[chain[-1]] >= 0 and not on_path[chain[-1]]:
+            chain.append(int(parent[chain[-1]]))
+        chain = chain[::-1]  # from the ground (or the fork) out to the tip
+        on_path[chain] = True
+        chains.append(chain)
+        reach, _ = _dijkstra(n, adj, np.nonzero(on_path)[0])
+        reach = np.where(np.isfinite(reach), reach, -1.0)
+    if not chains:
+        return None
+    # re-centre each chain vertex on the ring of vertices round it: the mesh path runs along the
+    # bark, zigzagging round each ring, and the ring's centroid is the axis
+    bc = V[base].mean(0)
+    r_base = max(2.0, float(np.linalg.norm(V[base][:, :2] - bc[:2], axis=1).mean()))
+    out = []
+    for chain in chains:
+        pts, rads, r_prev = [], [], r_base
+        for i in chain:
+            sel = V[np.linalg.norm(V - V[i], axis=1) <= max(14.0, 2.4 * r_prev)]
+            cen = sel.mean(0)
+            if pts and np.linalg.norm(cen - pts[-1]) < 3.0:
+                continue
+            pts.append(cen)
+            rads.append(r_prev)
+        pts = np.array(pts)
+        if len(pts) < 2:
+            continue
+        # thickness: mean distance of the ring vertices from the axis, measured across it
+        for m, p in enumerate(pts):
+            tangent = pts[min(m + 1, len(pts) - 1)] - pts[max(m - 1, 0)]
+            tangent /= max(np.linalg.norm(tangent), 1e-6)
+            rel = V - p
+            along = rel @ tangent
+            perp = np.linalg.norm(rel - along[:, None] * tangent, axis=1)
+            ring = perp[(np.abs(along) < 6.0) & (perp < max(14.0, 2.4 * (rads[m - 1] if m else r_base)))]
+            rads[m] = float(ring.mean()) if len(ring) >= 3 else (rads[m - 1] if m else r_base)
+        rads = np.array(rads)
+        # a limb's mesh path reaches the ground down its own column of trunk vertices without
+        # ever touching the first path's: it only becomes a limb where it leaves the trunk (or the
+        # limb it grows from), so cut away the part that runs inside an earlier path
+        if out:
+            prev, prev_r = [], []
+            for p, r in out:  # earlier axes, densified
+                cum = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))])
+                s = np.linspace(0, cum[-1], max(2, int(cum[-1] / 4)))
+                prev.append(np.stack([np.interp(s, cum, p[:, k]) for k in range(3)], 1))
+                prev_r.append(np.interp(s, cum, r))
+            prev, prev_r = np.vstack(prev), np.concatenate(prev_r)
+            d = np.linalg.norm(pts[:, None] - prev[None], axis=2)
+            near = np.argmin(d, 1)
+            free = np.nonzero(d[np.arange(len(pts)), near] > np.maximum(prev_r[near], rads) * 1.5 + 4)[0]
+            if not len(free):
+                continue
+            m = max(int(free[0]) - 1, 0)
+            pts, rads = pts[m:], rads[m:]
+            if len(pts) < 2 or np.linalg.norm(pts[-1] - pts[0]) < 24:
+                continue
+        out.append((pts, rads))
+    return out or None
+
+
+def _spiral_along(axis, radii, turns_per_100, rng, phase=None):
+    """Points of a string wound round a limb: `axis` (M,3) is its centre line, `radii` its thickness
+    there. The string sits a little proud of the bark, winds at `turns_per_100` per 100 units of
+    length with a little unevenness, and its frame is carried along the axis so it follows bends."""
+    seg = np.linalg.norm(np.diff(axis, axis=0), axis=1)
+    cum = np.concatenate([[0], np.cumsum(seg)])
+    s = np.linspace(0, cum[-1], max(12, int(cum[-1] / 6)))
+    p = np.stack([np.interp(s, cum, axis[:, k]) for k in range(3)], 1)
+    r = np.interp(s, cum, radii) + 2.5
+    tan = np.gradient(p, axis=0)
+    tan /= np.maximum(np.linalg.norm(tan, axis=1), 1e-6)[:, None]
+    ref = np.array([1.0, 0, 0]) if abs(tan[0, 0]) < 0.9 else np.array([0, 1.0, 0])
+    u = np.cross(tan[0], ref)
+    us = []
+    for t in tan:  # parallel transport: no sudden twists of the spiral at bends
+        u = u - t * (u @ t)
+        u /= max(np.linalg.norm(u), 1e-6)
+        us.append(u)
+    us = np.array(us)
+    vs = np.cross(tan, us)
+    phase = rng.uniform(0, 2 * math.pi) if phase is None else phase
+    ang = (phase + 2 * math.pi * turns_per_100 * s / 100.0 +
+           0.45 * np.sin(s / rng.uniform(18, 45) + rng.uniform(0, 2 * math.pi)))
+    return p + us * (np.cos(ang) * r)[:, None] + vs * (np.sin(ang) * r)[:, None]
+
+
+def _cut_axis(pts, rads, s1, z_min, z_max):
+    """The first `s1` (fraction) of a limb's length, resampled, less whatever lies below z_min at
+    its start, and cut off where it first rises above z_max. None if too little is left."""
+    seg = np.linalg.norm(np.diff(pts, axis=0), axis=1)
+    cum = np.concatenate([[0], np.cumsum(seg)])
+    if cum[-1] < 1:
+        return None
+    s = np.linspace(0, cum[-1] * s1, max(4, int(cum[-1] * s1 / 4)))
+    p = np.stack([np.interp(s, cum, pts[:, k]) for k in range(3)], 1)
+    r = np.interp(s, cum, rads)
+    above = np.nonzero(p[:, 2] >= z_min)[0]
+    if not len(above):
+        return None
+    p, r = p[above[0]:], r[above[0]:]
+    high = np.nonzero(p[:, 2] > z_max)[0]
+    if len(high):
+        p, r = p[:high[0]], r[:high[0]]
+    if len(p) < 2 or np.linalg.norm(p[-1] - p[0]) < 12:
+        return None
+    return p, r
+
+
 def trunk_light_models(bsp, cfg, lib=None, log=print):
     """Returns ([(origin, yaw, meshes)], [bulb tuples]) for every trunk found. `lib` (a
     ShaderLibrary) lets the drape read the leaf textures' alpha to find the visible foliage."""
-    trunks = find_trunks(bsp, cfg.get("pattern", TRUNK), cfg.get("min_height", 100.0))
+    trunks = find_trunks(bsp, cfg.get("pattern", TRUNK), cfg.get("min_height", 100.0), tris=True)
     kinds = list(props.LIGHTS)
     pieces, bulbs = [], []
     drape = cfg.get("drape")
-    lines = [cl for cl in (centerline(v) for v in trunks) if len(cl) >= 3]
+    trees = []  # (centre line of the whole trunk mesh, skeleton of trunk + limbs or None)
+    for v, t in trunks:
+        cl = centerline(v)
+        if len(cl) >= 3:
+            trees.append((cl, _trunk_skeleton(v, t, cfg.get("limbs", 3))))
+    lines = [cl for cl, _ in trees]
+    # a tree's centre is where its trunk forks (the crown sits round that), or without a usable
+    # skeleton the mean of the trunk's slices
+    centres = np.array([(min((sk[k][0][0] for k in range(1, len(sk))), key=lambda p: p[2])[:2]
+                         if len(sk) > 1 else sk[0][0][-1][:2]) if sk else cl[:, 1:3].mean(0)
+                        for cl, sk in trees]).reshape(-1, 2)
     owner = branch = None
     if drape and lines:
-        centres = np.array([cl[:, 1:3].mean(0) for cl in lines])
         mids = np.array([(cl[0, 0] + cl[-1, 0]) / 2 for cl in lines])
         branch, owner = [], []
         for p in _foliage_points(bsp, drape["pattern"], lib):
@@ -639,10 +876,11 @@ def trunk_light_models(bsp, cfg, lib=None, log=print):
             branch = None
     per_100 = cfg.get("turns_per_100", 1.2)
     spacing = cfg.get("spacing", 12.0)
-    wrapped = 0
-    for ti, cl in enumerate(lines):
+    wrapped = limbs = 0
+    for ti, (cl, sk) in enumerate(trees):
         if branch is not None:
-            for o, meshes, b in _branch_drapes(cl, branch[owner == ti], drape, _rng_at(cl[0, 1:3], 7), kinds):
+            for o, meshes, b in _branch_drapes(cl, branch[owner == ti], drape, _rng_at(cl[0, 1:3], 7), kinds,
+                                               centre=centres[ti]):
                 pieces.append((o, 0.0, meshes))
                 bulbs += b
         if not cfg.get("wrap", True):  # loops over the branches only, trunk left bare
@@ -654,26 +892,45 @@ def trunk_light_models(bsp, cfg, lib=None, log=print):
         turns = per_100 * rng.uniform(0.7, 1.4) * (1 if rng.random() < 0.5 else -1)
         # stop below the crown: palm trunks thin out where the fronds start
         z_lo, z_hi = cl[0, 0] + 6 + rng.uniform(0, 14), cl[-1, 0] - cfg.get("top_margin", 16)
-        z_hi -= rng.uniform(0, 0.2) * (z_hi - z_lo)
-        zs = np.linspace(z_lo, z_hi, max(24, int((z_hi - z_lo) / 9)))
-        cx = np.interp(zs, cl[:, 0], cl[:, 1])
-        cy = np.interp(zs, cl[:, 0], cl[:, 2])
-        rr = np.interp(zs, cl[:, 0], cl[:, 3]) + 2.5
-        ang = (rng.uniform(0, 2 * math.pi) + 2 * math.pi * turns * (zs - z_lo) / 100.0 +
-               0.45 * np.sin((zs - z_lo) / rng.uniform(18, 45) + rng.uniform(0, 2 * math.pi)))
-        path = np.stack([cx + np.cos(ang) * rr, cy + np.sin(ang) * rr, zs], 1)
-        origin = np.array([cx[0], cy[0], z_lo])
-        local = path - origin
-        parts = [([md3.wire(props._sh("wire"), [tuple(p) for p in local], 0.7)], None)]
-        cum = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(local, axis=0), axis=1))])
+        paths = []
+        if sk:
+            # one string up the trunk and on out along its biggest limb, stopping short of the tip,
+            # then one from the fork out along each other main limb
+            r_trunk = max(1.0, float(np.median(sk[0][1])))
+            for k, (pts, rads) in enumerate(sk):
+                cut = _cut_axis(pts, rads, rng.uniform(0.8, 1.0) if k == 0 else rng.uniform(0.7, 0.92),
+                                z_lo if k == 0 else -np.inf, z_hi)
+                if cut is None:
+                    continue
+                limbs += k > 0
+                tight = turns * np.clip(r_trunk / max(1.0, float(np.median(cut[1]))), 1.0, 2.0)
+                paths.append(_spiral_along(cut[0], cut[1], tight, rng))
+        else:  # no mesh to walk: a spiral round the slice-average centre line
+            z_hi -= rng.uniform(0, 0.2) * (z_hi - z_lo)
+            zs = np.linspace(z_lo, z_hi, max(24, int((z_hi - z_lo) / 9)))
+            cx = np.interp(zs, cl[:, 0], cl[:, 1])
+            cy = np.interp(zs, cl[:, 0], cl[:, 2])
+            rr = np.interp(zs, cl[:, 0], cl[:, 3]) + 2.5
+            ang = (rng.uniform(0, 2 * math.pi) + 2 * math.pi * turns * (zs - z_lo) / 100.0 +
+                   0.45 * np.sin((zs - z_lo) / rng.uniform(18, 45) + rng.uniform(0, 2 * math.pi)))
+            paths.append(np.stack([cx + np.cos(ang) * rr, cy + np.sin(ang) * rr, zs], 1))
+        if not paths:
+            wrapped -= 1
+            continue
         tree_kinds = _scheme(rng, kinds)
-        for i, s in enumerate(np.arange(3, cum[-1], spacing * rng.uniform(0.85, 1.25))):
-            p = np.array([np.interp(s, cum, local[:, k]) for k in range(3)])
-            kind = tree_kinds[i % len(tree_kinds)]
-            parts.append(([md3.bulb(props.bulb_shader(kind), 1.8)], transform(offset=tuple(p))))
-            parts.append(([md3.sprite_quad(props._sh(kind), 22)], transform(offset=tuple(p))))
-            bulbs.append((*(p + origin), *props.LIGHTS[kind][0], 0.6))
-        pieces.append((origin, 0.0, props.collect(parts)))
-    log("trunk lights: wrapped %d trunks, %d draped strings (%d bulbs)" %
-        (wrapped, len(pieces) - wrapped, len(bulbs)))
+        bulb_every = spacing * rng.uniform(0.85, 1.25)
+        for path in paths:
+            origin = path[0].copy()
+            local = path - origin
+            parts = [([md3.wire(props._sh("wire"), [tuple(p) for p in local], 0.7)], None)]
+            cum = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(local, axis=0), axis=1))])
+            for i, s in enumerate(np.arange(3, cum[-1], bulb_every)):
+                p = np.array([np.interp(s, cum, local[:, k]) for k in range(3)])
+                kind = tree_kinds[i % len(tree_kinds)]
+                parts.append(([md3.bulb(props.bulb_shader(kind), 1.8)], transform(offset=tuple(p))))
+                parts.append(([md3.sprite_quad(props._sh(kind), 22)], transform(offset=tuple(p))))
+                bulbs.append((*(p + origin), *props.LIGHTS[kind][0], 0.6))
+            pieces.append((origin, 0.0, props.collect(parts)))
+    log("trunk lights: wrapped %d trunks (%d limbs), %d draped strings (%d bulbs)" %
+        (wrapped, limbs, len(pieces) - wrapped - limbs, len(bulbs)))
     return pieces, bulbs

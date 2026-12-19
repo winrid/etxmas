@@ -1,4 +1,5 @@
 [
+  {"name": "square", "pos": [4400, 2700, 0], "yaw": 90, "pitch": -12},
   {"name": "tree_plain", "pos": [-4032, -1207, -88], "yaw": 60, "pitch": -3},
   {"name": "gate", "pos": [4295, 3760, -144], "yaw": 60, "pitch": -8},
   {"name": "tree", "pos": [3579, 3290, -144], "yaw": 60, "pitch": -6},

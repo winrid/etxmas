@@ -242,6 +242,10 @@ class Placer:
         if p is None:
             return None
         center = p + np.array([0, 0, mount_height])
+        # under a low ceiling the mount height lands in the room above, on its floor
+        top = center + np.array([0, 0, half_height])
+        if self.bsp.trace(p + np.array([0, 0, 8.0]), top, B.CONTENTS_SOLID)[0] < 1.0:
+            return None
         dists = []
         for off in (0, half_width, -half_width):
             for dz in (-half_height, half_height):
@@ -892,7 +896,9 @@ def run(cfg_path, out_path=None):
             uniq.setdefault(tuple((s // arch_cfg.get("seed_cell", 200)).astype(int)), s)
         found = arches.find(placer, list(uniq.values()), arch_cfg)
         for i, arch in enumerate(found):
-            meshes, arch_bulbs, zoff = arches.light_string_model(arch)
+            meshes, arch_bulbs, zoff = arches.light_string_model(
+                arch, kinds=decor.string_kinds(cfg, arch.origin, list(props.LIGHTS)),
+                max_tail=arch_cfg.get("tail", 90.0))
             arch.origin = arch.origin + np.array([0, 0, zoff])
             generated.append((arch.origin, arch.yaw, meshes))
             placer.placed.append((arch.origin, "arch"))
@@ -926,7 +932,7 @@ def run(cfg_path, out_path=None):
     # decorations derived from the map's own geometry. They analyse a pristine copy of the
     # BSP: by now auto_snow has renamed outdoor textures, which path detection relies on.
     if (cfg.get("trunk_lights") is not None or cfg.get("outline_lights") or cfg.get("path_lights") or
-            cfg.get("ring_wall_lights")):
+            cfg.get("ring_wall_lights") or cfg.get("spans")):
         pristine = B.BSP(tmp_in)
         if cfg.get("trunk_lights") is not None and cfg.get("trunk_lights") is not False:
             tl_cfg = cfg["trunk_lights"] if isinstance(cfg["trunk_lights"], dict) else {}
@@ -934,7 +940,13 @@ def run(cfg_path, out_path=None):
             generated += pieces
             bulbs += extra
         if cfg.get("outline_lights"):
-            pieces, extra = decor.outline_light_models(pristine, cfg["outline_lights"])
+            pieces, extra = decor.outline_light_models(
+                pristine, dict(cfg["outline_lights"], string_colors=cfg.get("string_colors", [])))
+            generated += pieces
+            bulbs += extra
+        if cfg.get("spans"):
+            pieces, extra = towers.span_models(pristine, {"spans": cfg["spans"],
+                                                          "string_colors": cfg.get("string_colors", [])})
             generated += pieces
             bulbs += extra
         if cfg.get("path_lights"):
@@ -1039,14 +1051,21 @@ def run(cfg_path, out_path=None):
             print("WARNING: no game_manager spawn block found; reskins not applied")
     out.add("maps/%s.script" % dst, script.encode("latin1"))
 
-    # levelshot override
-    shot = os.path.join(os.path.dirname(os.path.abspath(cfg_path)), cfg.get("levelshot", ""))
-    if cfg.get("levelshot") and os.path.exists(shot):
-        im = Image.open(shot).convert("RGB").resize((512, 512))
+    # levelshot: the loading screen's picture; without one the renamed original (no snow) shows
+    shot = os.path.join(os.path.dirname(os.path.abspath(cfg_path)),
+                        cfg.get("levelshot", "../levelshots/%s.jpg" % dst))
+    if os.path.exists(shot):
+        im = Image.open(shot).convert("RGB")
+        side = min(im.size)  # ET draws it square: crop a wide screenshot rather than squash it
+        left, top = (im.size[0] - side) // 2, (im.size[1] - side) // 2
+        im = im.crop((left, top, left + side, top + side)).resize((512, 512), Image.LANCZOS)
         buf = io.BytesIO()
         im.save(buf, "JPEG", quality=90)
-        out.files.pop("levelshots/%s.tga" % dst, None)
+        for ext in ("tga", "jpg"):
+            out.files.pop("levelshots/%s.%s" % (dst, ext), None)
         out.add("levelshots/%s.jpg" % dst, buf.getvalue())
+    else:
+        print("WARNING: no levelshot %s, the loading screen shows the original map" % shot)
 
     out_path = out_path or cfg["output"]
     out.write(os.path.expanduser(out_path))
