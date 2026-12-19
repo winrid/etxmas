@@ -36,6 +36,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 MD3_BUDGET_MB = 12.0  # of ET's 24 MB model cache; see the check after the pk3 is written
 PAK1 = os.path.join(os.path.dirname(tg.PAK0), "pak1.pk3")
 PAK2 = os.path.join(os.path.dirname(tg.PAK0), "pak2.pk3")
+GREETING = "Merry Christmas from WinrickLabs!"  # opens every map's briefing
 
 
 # ------------------------------------------------------------------ shaders
@@ -1014,6 +1015,8 @@ def run(cfg_path, out_path=None):
     except KeyError:  # some maps ship no arena file; give it a minimal one so it shows in menus
         arena = '{\n\tmap\t\t"%s"\n\tlongname\t"%s"\n\ttype\t\t"wolfmp"\n}\n' % (dst, dst)
     for key, val in cfg.get("arena", {}).items():
+        if key == "briefing":  # first, so the loading screen's briefing box never cuts it off
+            val = GREETING + "**" + val
         val = val.replace("\r", "").replace("\n", "*")  # arena strings can't span lines; ET uses '*'
         # a value may be several quoted strings in a row, one per line; replace all of them
         arena, n = re.subn(r'(\n\s*%s\s+)"[^"]*"(?:\s*"[^"]*")*' % key, lambda mm: mm.group(1) + '"%s"' % val, arena)
