@@ -145,6 +145,7 @@ class Placer:
         self.cfg = cfg
         self.spawns = []
         self.avoid = []  # (xyz, radius)
+        self.fire = []  # (xyz, radius) mounted guns' fields of fire: nothing may stand there
         for e in bsp.entities:
             cls = B.ent_get(e, "classname")
             org = B.ent_get(e, "origin")
@@ -159,6 +160,11 @@ class Placer:
                 self.avoid.append((p, 220.0))
             elif cls in ("path_corner", "path_corner_2", "info_train_spline_main", "info_train_spline_control"):
                 self.avoid.append((p, cfg.get("path_clearance", 260.0)))  # vehicle routes
+            elif cls in ("misc_mg42", "misc_aagun"):
+                # its field of fire: a cone out in front of the gun, widening with distance
+                yaw = math.radians(float(B.ent_get(e, "angle") or 0))
+                d = np.array([math.cos(yaw), math.sin(yaw), 0.0])
+                self.fire += [(p + d * k, 64.0 + k * 0.45) for k in range(0, 1201, 96)]
         # vehicle routes: also block the stretch between consecutive path points
         paths = {B.ent_get(e, "targetname"): e for e in bsp.entities
                  if (B.ent_get(e, "classname") or "").startswith(("path_corner", "info_train_spline"))}
@@ -209,8 +215,10 @@ class Placer:
         f, _, _, _ = self.bsp.trace(p + [0, 0, 8], p + [0, 0, height])
         return f >= 1.0
 
-    def ok_spacing(self, p, kind, spacing):
-        for q, r in self.avoid:
+    def ok_spacing(self, p, kind, spacing, standing=True):
+        """standing: the prop stands on the floor, so it must also stay out of fields of fire
+        (things hung flat on a wall block no one's view)."""
+        for q, r in self.avoid + (self.fire if standing else []):
             if np.linalg.norm((q - p)[:2]) < r and abs(q[2] - p[2]) < 200:
                 return False
         for q, k in self.placed:
@@ -408,7 +416,7 @@ class Placer:
             for spot, yaw in spots:
                 if mount_height is not None:
                     org = self.wall_mount(spot, yaw, mount_height, radius, half_height or radius)
-                    if org is None or not self.ok_spacing(org, kind, spacing):
+                    if org is None or not self.ok_spacing(org, kind, spacing, standing=False):
                         continue
                     self.placed.append((org, kind))
                     results.append((org, yaw))
@@ -932,7 +940,7 @@ def run(cfg_path, out_path=None):
     # decorations derived from the map's own geometry. They analyse a pristine copy of the
     # BSP: by now auto_snow has renamed outdoor textures, which path detection relies on.
     if (cfg.get("trunk_lights") is not None or cfg.get("outline_lights") or cfg.get("path_lights") or
-            cfg.get("ring_wall_lights") or cfg.get("spans")):
+            cfg.get("ring_wall_lights") or cfg.get("spans") or cfg.get("canal_spans")):
         pristine = B.BSP(tmp_in)
         if cfg.get("trunk_lights") is not None and cfg.get("trunk_lights") is not False:
             tl_cfg = cfg["trunk_lights"] if isinstance(cfg["trunk_lights"], dict) else {}
@@ -944,8 +952,9 @@ def run(cfg_path, out_path=None):
                 pristine, dict(cfg["outline_lights"], string_colors=cfg.get("string_colors", [])))
             generated += pieces
             bulbs += extra
-        if cfg.get("spans"):
-            pieces, extra = towers.span_models(pristine, {"spans": cfg["spans"],
+        if cfg.get("spans") or cfg.get("canal_spans"):
+            pieces, extra = towers.span_models(pristine, {"spans": cfg.get("spans", []),
+                                                          "canal_spans": cfg.get("canal_spans"),
                                                           "string_colors": cfg.get("string_colors", [])})
             generated += pieces
             bulbs += extra

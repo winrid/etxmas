@@ -43,6 +43,7 @@ LIGHTS = {
     "light_gold": ((1.0, 0.75, 0.25), 0.5),
     "light_blue": ((0.25, 0.45, 1.0), 0.75),
 }
+GLOWS = set(LIGHTS) | {"star_glow"}  # additive sprites, see _sh
 
 
 # ---------------------------------------------------------------- textures
@@ -68,12 +69,12 @@ def build_textures(root):
         # wide soft halo with a hot core: reads as a lit bulb even in daylight. Shape in alpha
         # (see texgen.glow_sprite): an additive jpg showed its square outline in distance fog
         rgb, alpha = tg.glow_sprite(64, c, falloff=1.4, core=0.35)
-        tg.save(rgb, p(M + "/%s.tga" % name), alpha)
+        tg.save(rgb, p(_sh(name) + ".tga"), alpha)
         bulb = np.clip(np.array(c) * 1.1 + 0.25, 0, 1)
         tg.save(np.ones((16, 16, 3)) * bulb, p(M + "/%s.jpg" % name.replace("light_", "bulb_")))
     tg.save(np.ones((16, 16, 3)) * np.array([0.04, 0.12, 0.05]), p(M + "/wire.jpg"))
     rgb, alpha = tg.glow_sprite(128, (1.0, 0.85, 0.4), falloff=1.6, core=0.2)
-    tg.save(rgb, p(M + "/star_glow.tga"), alpha)
+    tg.save(rgb, p(_sh("star_glow") + ".tga"), alpha)
     tg.save(np.ones((32, 32, 3)) * np.array([1.0, 0.80, 0.25]), p(M + "/star.jpg"))
     tg.save(tg.candy_stripes(128), p(M + "/candy.jpg"))
     snow = tg.snow_layer(128, 5)
@@ -162,7 +163,7 @@ def shader_text():
 		rgbGen const ( 0.5 0.5 0.5 )
 	}""" % (M, o))
     for name, (_, phase) in LIGHTS.items():
-        out.append("""%s/%s
+        out.append("""%s
 {
 	cull disable
 	nopicmip
@@ -171,12 +172,12 @@ def shader_text():
 	surfaceparm nomarks
 	deformVertexes autosprite
 	{
-		map %s/%s.tga
+		map %s.tga
 		blendFunc GL_SRC_ALPHA GL_ONE
 		rgbGen wave sin 1.0 0.3 %.2f 0.6
 	}
 }
-""" % (M, name, M, name, phase))
+""" % (_sh(name), _sh(name), phase))
         # the bulb itself: full-bright, ignores the map's lighting so it always looks lit
         bulb = name.replace("light_", "bulb_")
         out.append("""%s/%s
@@ -192,7 +193,7 @@ def shader_text():
 }
 """ % (M, bulb, M, bulb))
     lit("wire", M + "/wire.jpg")
-    out.append("""%s/star_glow
+    out.append("""%s
 {
 	cull disable
 	nopicmip
@@ -200,12 +201,12 @@ def shader_text():
 	surfaceparm nonsolid
 	deformVertexes autosprite
 	{
-		map %s/star_glow.tga
+		map %s.tga
 		blendFunc GL_SRC_ALPHA GL_ONE
 		rgbGen wave sin 0.8 0.2 0 0.3
 	}
 }
-""" % (M, M))
+""" % (_sh("star_glow"), _sh("star_glow")))
     lit("star", M + "/star.jpg", """
 	{
 		map textures/effects/envmap_ice2.tga
@@ -221,7 +222,9 @@ def shader_text():
 # ---------------------------------------------------------------- models
 
 def _sh(name):
-    return "%s/%s" % (M, name)
+    # the glow sprites changed from additive jpgs to alpha tgas: they get new names, because
+    # shaders are global and an older Christmas map pk3 alongside would redefine the old ones
+    return "%s/%s%s" % (M, name, "_a" if name in GLOWS else "")
 
 
 def gift(kind, sx, sy, sz, bow=True):

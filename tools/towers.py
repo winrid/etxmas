@@ -200,40 +200,128 @@ def line_models(pts, bulb_spacing=22.0, chunk=700.0):
     return out
 
 
-def _wall_point(bsp, p, toward):
+def _wall_point(bsp, p, toward, max_drop=320):
     """Where a string anchored near p meets its wall: from the other end, trace across to p and
-    a little beyond, and stop 4 units short of the first face hit (p itself if nothing is hit)."""
+    a little beyond, and stop 4 units short of the first face hit. Above a sloping wall top (a
+    pediment, a gable) the trace misses, so it is retried lower until it meets the wall; None
+    when there is no wall within max_drop below p."""
     d = p - toward
     d[2] = 0.0
     d /= np.linalg.norm(d) + 1e-9
-    start = p - d * 160
-    f, hit, _, _ = bsp.trace(start, p + d * 160, 1)
-    return hit - d * 4 if f < 1.0 else p
+    for drop in np.arange(0, max_drop + 1, 16):
+        q = p - [0, 0, drop]
+        f, hit, n, _ = bsp.trace(q - d * 160, q + d * 160, 1)
+        if f < 1.0 and n is not None and abs(n[2]) < 0.5:
+            return hit - d * 4
+    return None
+
+
+def _span_string(bsp, a, b, sag, cfg, salt):
+    """A sagging string from a to b as (pieces, bulbs), or the point where it runs into the map."""
+    import decor
+    span = np.linalg.norm(b - a)
+    pts = _curve(a, b, sag * span, n=max(8, int(span / 16)))
+    for p, q in zip(pts[2:-3], pts[3:-2]):
+        if bsp.trace(p, q, 1)[0] < 1.0:
+            return None, p
+    kinds = decor.string_kinds(cfg, pts.mean(0), list(props.LIGHTS))
+    pieces, bulbs = [], []
+    for piece in decor._split_long(pts, 600.0):
+        origin, meshes, b_ = decor._swag_string(piece, None, 0.0, cfg.get("spacing", 16.0), kinds,
+                                                rng=decor._rng_at(pts[0], salt))
+        pieces.append((origin, 0.0, meshes))
+        bulbs += b_
+    return (pieces, bulbs), None
 
 
 def span_models(bsp, cfg, log=print):
     """Festoon strings hung across open space (a square, a canal) between two facades.
     cfg['spans']: [{"from": [x, y, z], "to": [x, y, z], "sag": 0.05}]; each end is pulled onto
-    the facade it is near, and `sag` is the droop at mid span as a share of the span's length.
-    Returns (pieces, bulbs) like decor's light builders."""
-    import decor
-    pieces, bulbs, built = [], [], 0
-    for i, s in enumerate(cfg["spans"]):
-        a, b = np.asarray(s["from"], float), np.asarray(s["to"], float)
-        a, b = _wall_point(bsp, a, b), _wall_point(bsp, b, a)
-        span = np.linalg.norm(b - a)
-        pts = _curve(a, b, s.get("sag", 0.05) * span, n=max(8, int(span / 16)))
-        hit = next((k for k, (p, q) in enumerate(zip(pts[2:-3], pts[3:-2])) if bsp.trace(p, q, 1)[0] < 1.0), None)
-        if hit is not None:
-            log("WARNING: span %d from %s to %s runs into the map at %s, skipped"
-                % (i, a.astype(int), b.astype(int), pts[hit + 2].astype(int)))
+    the facade it is near (down a sloping top such as a pediment until it meets it), and `sag`
+    is the droop at mid span as a share of the span's length. cfg['canal_spans'] adds strings
+    across waterways, see canal_spans. Returns (pieces, bulbs) like decor's light builders."""
+    pieces, bulbs, mids = [], [], []
+    for i, s in enumerate(cfg.get("spans", [])):
+        a0, b0 = np.asarray(s["from"], float), np.asarray(s["to"], float)
+        a, b = _wall_point(bsp, a0, b0), _wall_point(bsp, b0, a0)
+        if a is None or b is None:
+            log("WARNING: span %d: no wall near %s, skipped" % (i, (a0 if a is None else b0).astype(int)))
             continue
-        kinds = decor.string_kinds(cfg, pts.mean(0), list(props.LIGHTS))
-        for piece in decor._split_long(pts, 600.0):
-            origin, meshes, b_ = decor._swag_string(piece, None, 0.0, cfg.get("spacing", 16.0), kinds,
-                                                    rng=decor._rng_at(pts[0], 7 + i))
-            pieces.append((origin, 0.0, meshes))
-            bulbs += b_
-        built += 1
-    log("span lights: %d of %d spans" % (built, len(cfg["spans"])))
+        made, hit = _span_string(bsp, a, b, s.get("sag", 0.05), cfg, 7 + i)
+        if made is None:
+            log("WARNING: span %d from %s to %s runs into the map at %s, skipped"
+                % (i, a.astype(int), b.astype(int), hit.astype(int)))
+            continue
+        pieces += made[0]
+        bulbs += made[1]
+        mids.append((a + b) / 2)
+    log("span lights: %d of %d spans" % (len(mids), len(cfg.get("spans", []))))
+    if cfg.get("canal_spans"):
+        p, b_ = canal_spans(bsp, dict(cfg["canal_spans"], string_colors=cfg.get("string_colors", [])), mids, log)
+        pieces += p
+        bulbs += b_
+    return pieces, bulbs
+
+
+def canal_spans(bsp, cfg, taken=(), log=print):
+    """Strings across waterways, hung from the buildings on either bank.
+    cfg: {"floor": regex of the canal bed's shader, "every": 650 (spacing along the canals),
+    "lift": 420 (anchor height above the bed), "skew": 25 (degrees off square across, so they
+    don't read as stamped-out rungs), "max_span": 900, "sag": 0.05}. Starting from canal-bed
+    cells, it finds the narrowest way across, turns it by +-skew, and keeps it when both ends
+    meet a wall that stands at least 24 units above the anchor."""
+    import re
+    import decor
+    floor = re.compile(cfg["floor"], re.I)
+    every, lift, max_span = cfg.get("every", 650.0), cfg.get("lift", 420.0), cfg.get("max_span", 900.0)
+    m = bsp.models[0]
+    xs, ys, H, S = decor._grid(bsp, (m["mins"][0], m["mins"][1], m["maxs"][0], m["maxs"][1]), 64.0)
+    bed = [np.array([xs[i], ys[j], H[j, i]]) for j in range(len(ys)) for i in range(len(xs))
+           if S[j, i] and floor.search(S[j, i])]
+    rng = np.random.default_rng(cfg.get("seed", 3))
+    rng.shuffle(bed)
+    taken = [np.asarray(t, float) for t in taken]
+    pieces, bulbs, made = [], [], 0
+
+    def across(c, ang):
+        """Both wall hits from c along ang (degrees), or None."""
+        d = np.array([math.cos(math.radians(ang)), math.sin(math.radians(ang)), 0.0])
+        ends = []
+        for s in (1, -1):
+            f, hit, n, _ = bsp.trace(c, c + s * d * max_span, 1)
+            if f >= 1.0 or n is None or abs(n[2]) > 0.5:
+                return None
+            ends.append(hit - s * d * 4)
+        return ends
+
+    for c in bed:
+        anchor = c + [0, 0, lift]
+        if any(np.linalg.norm((anchor - t)[:2]) < every for t in taken):
+            continue
+        widths = [(np.linalg.norm(e[0] - e[1]), ang) for ang in range(0, 180, 15)
+                  for e in [across(anchor, ang)] if e is not None]
+        if not widths:
+            continue
+        _, square = min(widths)
+        for skew in sorted((cfg.get("skew", 25), -cfg.get("skew", 25)), key=lambda _: rng.random()):
+            ends = across(anchor, square + skew)
+            if ends is None or not 150 < np.linalg.norm(ends[0] - ends[1]) < max_span:
+                continue
+            # each end must hang on a wall, not past the top of a low parapet
+            tops = []
+            for e in ends:
+                inward = (e - anchor) / (np.linalg.norm(e - anchor) + 1e-9)
+                tops.append(decor.top_hit(bsp, *(e + inward * 16)[:2], e[2] + 2000, e[2] - 100)[0])
+            if any(t is None or t < anchor[2] + 24 for t in tops):
+                continue
+            mid = (ends[0] + ends[1]) / 2
+            got, _ = _span_string(bsp, ends[0], ends[1], cfg.get("sag", 0.05), cfg, 31 + made)
+            if got is None:
+                continue
+            pieces += got[0]
+            bulbs += got[1]
+            taken.append(mid)
+            made += 1
+            break
+    log("canal spans: %d strings across the water" % made)
     return pieces, bulbs

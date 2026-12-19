@@ -249,7 +249,11 @@ def outline_light_models(bsp, cfg, log=print):
                     continue
                 for dj, di in ((0, 1), (0, -1), (1, 0), (-1, 0)):
                     if h - Hf[j + dj, i + di] > drop:
-                        pts.append((xs[i] + di * step * 0.5, ys[j] + dj * step * 0.5, h - 6))
+                        # hang it at the surface just inside the edge: h is the highest of the
+                        # neighbours (crenel fill), which on a sloping roof is the cell uphill
+                        x, y = xs[i] + di * (step * 0.5 - 3), ys[j] + dj * (step * 0.5 - 3)
+                        z, _ = top_hit(bsp, x, y, h + 64, h - 200)
+                        pts.append((x, y, (z if z is not None else Hf[j, i]) - 4))
                         break
         # thin to one point per ~step so chains are clean
         thin = {}
