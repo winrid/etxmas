@@ -165,6 +165,7 @@ class Placer:
                 yaw = math.radians(float(B.ent_get(e, "angle") or 0))
                 d = np.array([math.cos(yaw), math.sin(yaw), 0.0])
                 self.fire += [(p + d * k, 64.0 + k * 0.45) for k in range(0, 1201, 96)]
+                self.fire.append((p, 300.0))  # and the space round it, where the gunner walks up
         # vehicle routes: also block the stretch between consecutive path points
         paths = {B.ent_get(e, "targetname"): e for e in bsp.entities
                  if (B.ent_get(e, "classname") or "").startswith(("path_corner", "info_train_spline"))}
