@@ -60,8 +60,7 @@
     [-1880, 1650, 0],
     [-936, 1339, 11],
     [-1070, 2545, 0],
-    [-566, 2616, 0],
-    [548, 3364, 331]
+    [-566, 2616, 0]
   ],
   "props": [
     {"model": "models/mapobjects/xmasify/tree.md3", "origin": [1080, -205, -210], "angle": 225, "scale": 0.7},
@@ -78,9 +77,6 @@
     {"model": "models/mapobjects/xmasify/tree_plain.md3", "origin": [-1070, 2545, 0], "angle": 315, "scale": 0.65},
     {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [-1070, 2460, 0], "angle": 90},
     {"model": "models/mapobjects/xmasify/presents1.md3", "origin": [-990, 2545, 0], "angle": 180},
-
-    {"model": "models/mapobjects/xmasify/tree_plain.md3", "origin": [548, 3364, 331], "angle": 225, "scale": 0.6},
-    {"model": "models/mapobjects/xmasify/presents3.md3", "origin": [470, 3364, 331], "angle": 10},
 
     {"model": "models/mapobjects/xmasify/presents2.md3", "origin": [1395, -1370, -168], "angle": 135},
     {"model": "models/mapobjects/xmasify/snowman.md3", "origin": [20, -2000, -168], "angle": 45}
@@ -102,7 +98,7 @@
   ],
   "arena": {
     "longname": "^w=^qF^w|^qA^w= ^fItaly ^1X^2m^1a^2s",
-    "briefing": "^4Allies^0: It is Christmas Eve in the snowed-in Italian town. Drive Santa's Jeep through the lantern-lit streets and get Santa's gold out of the hands of the Axis.**^1Axis^0: Keep Santa's gold under your tree. Damage their Jeep, and don't let them unwrap our barriers!**^pRemake by *^w=^qF^w|^qA^w=^fSmiley. ^0and ^==^2F^0|^2A^==^xC^2!^0t^o0 - Christmas edition.***^pVisit Our Forums At www.fearless-assassins.com",
+    "briefing": "^4Allies^0: It is Christmas Eve in the snowed-in Italian town. Drive Santa's Jeep through the lantern-lit streets and get Santa's gold out of the hands of the Axis.**^1Axis^0: Keep Santa's gold under your tree. Damage their Jeep, and don't let them unwrap our barriers!**^pRemake by *^w=^qF^w|^qA^w=^fSmiley. ^0and ^==^2F^0|^2A^==^xC^2!^0t^o0*^7Christmas edition by WinrickLabs.***^pVisit Our Forums At www.fearless-assassins.com",
     "axiswintext": "The Axis kept Santa's gold under their tree - the Allies get coal this year!**^1Buon ^2Natale!",
     "alliedwintext": "The Allies have stolen Santa's gold - Christmas is saved!**^1Buon ^2Natale!"
   },

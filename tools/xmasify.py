@@ -482,11 +482,26 @@ def merge_generated(pieces, dst, out, bsp_map, cell=1024.0, scale=3.0):
     1/scale and the entity is drawn at `scale`, tripling MD3's +-511 coordinate range.
 
     The model is anchored on one of its own pieces, never the cell centre: the client culls
-    a static model whose origin is in solid (or above the sky), which a cell centre often is."""
-    cells = {}
+    a static model whose origin is in solid (or above the sky), which a cell centre often is.
+    Pieces are also grouped by their own vis cluster: the whole model is culled when the
+    anchor's cluster is out of view, so a tunnel string sharing a model with a rooftop one
+    would blink in and out as the player walks through the tunnel."""
+    def cluster(o):
+        for lift in (2.0, 16.0, 48.0):
+            c = bsp_map.point_cluster(o + [0, 0, lift])
+            if c >= 0:
+                return c
+        return -1
+    tagged = []
     for origin, yaw, meshes in pieces:
-        key = tuple((np.asarray(origin) // cell).astype(int))
-        cells.setdefault(key, []).append((np.asarray(origin, float), yaw, meshes))
+        o = np.asarray(origin, float)
+        tagged.append((tuple((o // cell).astype(int)), cluster(o), o, yaw, meshes))
+    cells = {}
+    for c, cl, o, yaw, meshes in tagged:
+        if cl < 0:  # origin buried in solid: ride along with the nearest visible piece of the cell
+            near = [(np.linalg.norm(o2 - o), cl2) for c2, cl2, o2, _, _ in tagged if c2 == c and cl2 >= 0]
+            cl = min(near)[1] if near else -1
+        cells.setdefault(c + (cl,), []).append((o, yaw, meshes))
     ents = []
     for n, (key, items) in enumerate(sorted(cells.items())):
         origins = np.array([o for o, _, _ in items])
