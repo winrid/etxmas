@@ -39,8 +39,16 @@ def ssh(cmd):
 
 
 def scp(srcs, dst):
+    # Windows scp names the remote file after everything past the last "/", so a path with
+    # backslashes ("..\shots\00.jpg") would arrive as a file literally called that; and
+    # "C:/..." could be taken for a host. So run it from the local folder with bare names.
+    local = [p for p in list(srcs) + [dst] if not p.startswith(HOST)]
+    cwd = os.path.dirname(os.path.abspath(local[0]))
+    assert all(os.path.dirname(os.path.abspath(p)) == cwd for p in local), "local files must share a folder"
+    srcs = [s if s.startswith(HOST) else os.path.basename(s) for s in srcs]
+    dst = dst if dst.startswith(HOST) else os.path.basename(dst)
     for attempt in range(3):
-        if subprocess.call(["scp", "-q"] + OPTS + list(srcs) + [dst]) == 0:
+        if subprocess.call(["scp", "-q"] + OPTS + srcs + [dst], cwd=cwd) == 0:
             return
     raise SystemExit("scp failed: %s -> %s" % (srcs, dst))
 
