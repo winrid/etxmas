@@ -539,6 +539,35 @@ def merge_generated(pieces, dst, out, bsp_map, cell=1024.0, scale=3.0):
     return ents
 
 
+def rename_model_shaders(data, rename):
+    """Run rename over the shader names stored in an MD3 / MDC model's surfaces. The map's own
+    models point at its own textures ("textures/baserace/matbox_red.tga"); those files are
+    renamed in the new pk3, so unrenamed models only look right on clients that also have
+    the original map's pk3, and show untextured otherwise."""
+    import struct
+    data = bytearray(data)
+    ident = bytes(data[:4])
+    if ident == b"IDP3":    # surfaces: count at 84, offset at 100; shaders: count at 76, offset at 92
+        n_surf, ofs_surf, n_sh_at, ofs_sh_at = struct.unpack_from("<i", data, 84)[0], struct.unpack_from("<i", data, 100)[0], 76, 92
+    elif ident == b"IDPC":  # MDC: an extra tag-names offset shifts the surface offset to 104
+        n_surf, ofs_surf, n_sh_at, ofs_sh_at = struct.unpack_from("<i", data, 84)[0], struct.unpack_from("<i", data, 104)[0], 80, 96
+    else:
+        return bytes(data), 0
+    changed = 0
+    for _ in range(n_surf):
+        n_sh, ofs_sh = struct.unpack_from("<i", data, ofs_surf + n_sh_at)[0], struct.unpack_from("<i", data, ofs_surf + ofs_sh_at)[0]
+        for k in range(n_sh):
+            at = ofs_surf + ofs_sh + k * 68
+            old = bytes(data[at:at + 64]).split(b"\0")[0].decode("latin1")
+            new = rename(old)
+            if new != old:
+                assert len(new) <= 63, "renamed model shader too long: %s" % new
+                data[at:at + 64] = new.encode("latin1").ljust(64, b"\0")
+                changed += 1
+        ofs_surf += struct.unpack_from("<i", data, ofs_surf + (104 if ident == b"IDP3" else 120))[0]
+    return bytes(data), changed
+
+
 def gamemodel(model, origin, yaw, scale=1.0, lift=2.0):
     """misc_gamemodel entity. The origin is lifted off the floor a little: the client only
     draws static models whose origin is in a visible part of the map, and a point exactly
@@ -662,8 +691,12 @@ def run(cfg_path, out_path=None):
             else:
                 out.add_image(os.path.splitext(target)[0] + ".jpg", rgb)
             continue
-        if low.endswith((".sounds", ".soundscript", ".objdata", ".cfg", ".voice", ".campaign")):
+        if low.endswith((".sounds", ".soundscript", ".objdata", ".cfg", ".voice", ".campaign", ".skin")):
             data = rename(data.decode("latin1")).encode("latin1")  # paths inside point at renamed files
+        if low.endswith((".md3", ".mdc")):
+            data, changed = rename_model_shaders(data, rename)
+            if changed:
+                print("model shaders: renamed %d in %s" % (changed, n))
         out.add(rename(n), data)
 
     # generated full-snow textures (e.g. replacing grass)
