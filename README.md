@@ -68,3 +68,16 @@ Per-map design notes from the idea agents are in `ideas/` (including features no
 `tools/prep.py <pk3> <dir>` builds an analysis pack (shader usage, entities, camera views).
 `tools/shots.py <home> <map> <outdir> <views.json>` starts etl.exe in an isolated homepath,
 flies to each view and screenshots it.
+
+## Screenshots for the website, gallery and forum
+
+    python tools/shoot_all.py <home> <pk3_dir> <shots_dir> [target_map...]
+    python tools/publish_shots.py <shots_dir> <merged_dir> [--forum <submit_dir>] [target_map...]
+
+Hand-taken shots always win over the automated ones. `tools/import_shots.py <target_map>`
+copies the in-game screenshots (game keybind, `Documents/ETLegacy/legacy/screenshots/*/`) into
+`shots_override/<target_map>/`; `shots_override/<target_map>/tile.json` picks the three pictures
+on the website tile, first one large. `publish_shots.py` then uses the override for that map on
+the website (setting its tile picks in the server's `maps.json`), in the forum folder and in
+`<merged_dir>` for the gallery. Replaced pictures are moved aside, never deleted.
+Hide the HUD for hand-taken shots with `/cg_draw2d 0`.
